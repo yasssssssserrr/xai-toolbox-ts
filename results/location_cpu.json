@@ -1,0 +1,818 @@
+{
+ "s0013_liver": {
+  "gradcam_decoder": {
+   "location_share": 0.08525762211054609,
+   "residual_corr_trained_vs_randomised": -0.018640001981392613,
+   "plain_corr_trained_vs_randomised": -0.0046709121881984995
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.16770043649438288,
+   "residual_corr_trained_vs_randomised": 0.03315776708408392,
+   "plain_corr_trained_vs_randomised": 0.1073556213741138
+  },
+  "integrated_gradients": {
+   "location_share": 4.4302925149049244e-05,
+   "residual_corr_trained_vs_randomised": 0.0004912635335437921,
+   "plain_corr_trained_vs_randomised": 0.0005909241003081947
+  },
+  "occlusion": {
+   "location_share": 0.2762257739749455
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.34438655628288
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.16434954853881448
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.25345732814203414
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.08526201122854052
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.0290266216989863
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.24557004533156784
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.06455145894497584
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.1751124342507446
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.16978780335036878
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.18026469612376486
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9998551241456867
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9998748912430301
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.16798452604167108
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.1212966389629919
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.2588979643231941
+  },
+  "expected_gradients": {
+   "location_share": 0.000609362942907108
+  }
+ },
+ "s0013_pancreas": {
+  "gradcam_decoder": {
+   "location_share": 0.18019501676675392,
+   "residual_corr_trained_vs_randomised": -0.07814328417829412,
+   "plain_corr_trained_vs_randomised": -0.15867290026392372
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.029859659739332387,
+   "residual_corr_trained_vs_randomised": 0.09987385566610665,
+   "plain_corr_trained_vs_randomised": 0.12698963451001768
+  },
+  "integrated_gradients": {
+   "location_share": 0.00014257959206585036,
+   "residual_corr_trained_vs_randomised": 0.00320766778528124,
+   "plain_corr_trained_vs_randomised": 0.0031109652374923407
+  },
+  "occlusion": {
+   "location_share": 0.3035885886374193
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.38733408900644084
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.06601469401886144
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.23465261901980272
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.1800365825571893
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.07939861971676127
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.27384823272322895
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.06783116380619184
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.04225138308108558
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.24668276902183506
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.235026344276917
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9999992702729573
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9999992190934873
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.029826322109301903
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.07202671067972342
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.193234798818518
+  },
+  "expected_gradients": {
+   "location_share": 0.0029448376052108433
+  }
+ },
+ "s0029_liver": {
+  "gradcam_decoder": {
+   "location_share": 0.17212303429864184,
+   "residual_corr_trained_vs_randomised": 0.24459770859659596,
+   "plain_corr_trained_vs_randomised": 0.3016709957939378
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.03900778187308978,
+   "residual_corr_trained_vs_randomised": -0.010273363067540755,
+   "plain_corr_trained_vs_randomised": 0.03064625625003512
+  },
+  "integrated_gradients": {
+   "location_share": 5.444280590339594e-05,
+   "residual_corr_trained_vs_randomised": -0.0029976434946173643,
+   "plain_corr_trained_vs_randomised": -0.003194190227840123
+  },
+  "occlusion": {
+   "location_share": 0.2743475886365413
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.2966014939548462
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.07915604304556663
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.29853397622510314
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.1720882858490542
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.025843789198797224
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.2739164498079889
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.18525073543939788
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.1589578844230581
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.2548787565856346
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.36148147248752127
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9997109413136329
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9997462442414744
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.03958652540416914
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.07459884030505627
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.175062190734581
+  },
+  "expected_gradients": {
+   "location_share": 0.004592860168653877
+  }
+ },
+ "s0029_pancreas": {
+  "gradcam_decoder": {
+   "location_share": 0.031027941411404036,
+   "residual_corr_trained_vs_randomised": 0.07274294113502602,
+   "plain_corr_trained_vs_randomised": 0.10749682521225962
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.019095241564294797,
+   "residual_corr_trained_vs_randomised": -0.06332789806333892,
+   "plain_corr_trained_vs_randomised": -0.05298244662186319
+  },
+  "integrated_gradients": {
+   "location_share": 0.00012436560517339887,
+   "residual_corr_trained_vs_randomised": -0.0007235133047591469,
+   "plain_corr_trained_vs_randomised": -0.0006844335891330491
+  },
+  "occlusion": {
+   "location_share": 0.16025621657311687
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.3668961233440835
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.025706624868325954
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.2009699171085046
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.031002052470116434
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.059152942523119804
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.21078470349449305
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.06918102869383642
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.03317655244149724
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.23114328623519093
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.2261875089083473
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9999997638777383
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9999998506450927
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.0190935593573054
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.029922114904027738
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.12878351226348309
+  },
+  "expected_gradients": {
+   "location_share": 0.0019728015890578443
+  }
+ },
+ "s0038_liver": {
+  "gradcam_decoder": {
+   "location_share": 0.16541936509206037,
+   "residual_corr_trained_vs_randomised": -0.19366650039060568,
+   "plain_corr_trained_vs_randomised": -0.13292861764986835
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.22062195804831278,
+   "residual_corr_trained_vs_randomised": 0.19752190818157625,
+   "plain_corr_trained_vs_randomised": 0.28842119070186745
+  },
+  "integrated_gradients": {
+   "location_share": 7.94338422488556e-05,
+   "residual_corr_trained_vs_randomised": -0.00401463447424999,
+   "plain_corr_trained_vs_randomised": -0.004364889592012987
+  },
+  "occlusion": {
+   "location_share": 0.3709624089456509
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.2840562960833003
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.18425201919295067
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.2791261016349993
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.16548766959973654
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.04034157624196711
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.30668636882698935
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.10979061821866856
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.1943552068964221
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.21125911155741783
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.24117962601651788
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.999745011772413
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9997899196818523
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.22093462787548737
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.10441415376088302
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.07016142751699976
+  },
+  "expected_gradients": {
+   "location_share": 0.0026219410152313986
+  }
+ },
+ "s0038_pancreas": {
+  "gradcam_decoder": {
+   "location_share": 0.19130671793670087,
+   "residual_corr_trained_vs_randomised": 0.16640409955199026,
+   "plain_corr_trained_vs_randomised": 0.09789813809221941
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.20699973255520754,
+   "residual_corr_trained_vs_randomised": 0.17009884426863664,
+   "plain_corr_trained_vs_randomised": 0.27847278307998624
+  },
+  "integrated_gradients": {
+   "location_share": 0.00017991073532637502,
+   "residual_corr_trained_vs_randomised": -0.004317448524999747,
+   "plain_corr_trained_vs_randomised": -0.004246055723686668
+  },
+  "occlusion": {
+   "location_share": 0.29175894573523664
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.5258993835467471
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.07854050268723281
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.21425459152510393
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.19193230733046396
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.10235878465058777
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.266081033139476
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.040288594817954756
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.03267159940916143
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.23861823612873995
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.20656360768499252
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9999995503217994
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9999996014423511
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.2075479973028416
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.1354927627437951
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.17646620641308472
+  },
+  "expected_gradients": {
+   "location_share": 0.0023749894026260285
+  }
+ },
+ "s0040_liver": {
+  "gradcam_decoder": {
+   "location_share": 0.13960546383743686,
+   "residual_corr_trained_vs_randomised": 0.10741773820689646,
+   "plain_corr_trained_vs_randomised": 0.15437775878782037
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.008656462055612029,
+   "residual_corr_trained_vs_randomised": 0.12011755497808023,
+   "plain_corr_trained_vs_randomised": 0.12285022906355729
+  },
+  "integrated_gradients": {
+   "location_share": 0.0001353352487273384,
+   "residual_corr_trained_vs_randomised": -0.0024682357185066314,
+   "plain_corr_trained_vs_randomised": -0.0028618302032459306
+  },
+  "occlusion": {
+   "location_share": 0.29848471246923397
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.2538747394287055
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.060623140521991796
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.2135295300676199
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.13963703644381584
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.022222650259830938
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.21687429117481893
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.1383834569022216
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.1743797437718132
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.18929986373325783
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.24039357461631036
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9998003992880502
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9998338115106215
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.008582038486353137
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.021941808643198422
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.06691517866662684
+  },
+  "expected_gradients": {
+   "location_share": 0.005409640929131462
+  }
+ },
+ "s0040_pancreas": {
+  "gradcam_decoder": {
+   "location_share": 0.0790433224282297,
+   "residual_corr_trained_vs_randomised": 0.05732990082484644,
+   "plain_corr_trained_vs_randomised": 0.017596434654888447
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.01788935667844325,
+   "residual_corr_trained_vs_randomised": 0.04510980050335542,
+   "plain_corr_trained_vs_randomised": 0.023737003215998722
+  },
+  "integrated_gradients": {
+   "location_share": 0.00031233953338913794,
+   "residual_corr_trained_vs_randomised": 0.00200513275683316,
+   "plain_corr_trained_vs_randomised": 0.0020314854881921906
+  },
+  "occlusion": {
+   "location_share": 0.2965456421369726
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.3350146091527619
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.10070006318689202
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.2295996570216707
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.0798711143633175
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.05827122959208807
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.2231724696201275
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.06541081676697415
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.027164291301125302
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.23047710926257706
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.1729041674515931
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9999990578999095
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9999991214231233
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.017917088961673218
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.0394522534566522
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.11646684695607543
+  },
+  "expected_gradients": {
+   "location_share": 0.002254675847280476
+  }
+ },
+ "s0119_liver": {
+  "gradcam_decoder": {
+   "location_share": 0.10959438978761328,
+   "residual_corr_trained_vs_randomised": 0.22829929705868146,
+   "plain_corr_trained_vs_randomised": 0.25398438658524447
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.01753970033827779,
+   "residual_corr_trained_vs_randomised": 0.021127502077100076,
+   "plain_corr_trained_vs_randomised": 0.011522231329004765
+  },
+  "integrated_gradients": {
+   "location_share": 0.0001976007443354432,
+   "residual_corr_trained_vs_randomised": -0.0035603159073963994,
+   "plain_corr_trained_vs_randomised": -0.004598329063277383
+  },
+  "occlusion": {
+   "location_share": 0.24658814620924974
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.1909251666775441
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.0866961208360475
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.25624242268552483
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.1096478519698613
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.027608928989304317
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.24669688895363673
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.05522024923118374
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.20134891048554643
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.20833939245318533
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.3034815570577542
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9996843661540805
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9997555184325055
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.01735714795393026
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.05686181150018586
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.10913685638532673
+  },
+  "expected_gradients": {
+   "location_share": 0.0044575237278907985
+  }
+ },
+ "s0119_pancreas": {
+  "gradcam_decoder": {
+   "location_share": 0.03957638531059264,
+   "residual_corr_trained_vs_randomised": 0.06401017250305466,
+   "plain_corr_trained_vs_randomised": 0.10042376794287639
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.15479492438048043,
+   "residual_corr_trained_vs_randomised": -0.06410886391255458,
+   "plain_corr_trained_vs_randomised": 0.03507423657698709
+  },
+  "integrated_gradients": {
+   "location_share": 0.00014761688379241346,
+   "residual_corr_trained_vs_randomised": -0.0003441350447445462,
+   "plain_corr_trained_vs_randomised": -0.0002793561322556434
+  },
+  "occlusion": {
+   "location_share": 0.21603030614039154
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.4115203011491774
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.12449476105689172
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.2802379595389969
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.0399845643578026
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.0720891357253435
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.29632716432357953
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.061842815523509315
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.05922178563928856
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.26578932227929836
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.284603996279945
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9999995629899885
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9999994868429856
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.1538429570771271
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.17215593291695863
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.24421396674573473
+  },
+  "expected_gradients": {
+   "location_share": 0.002790799066518582
+  }
+ },
+ "s0235_liver": {
+  "gradcam_decoder": {
+   "location_share": 0.15047379297344238,
+   "residual_corr_trained_vs_randomised": 0.09138958965609123,
+   "plain_corr_trained_vs_randomised": 0.06265408886634176
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.13944672076752287,
+   "residual_corr_trained_vs_randomised": -0.11461611672501543,
+   "plain_corr_trained_vs_randomised": -0.01772281253811468
+  },
+  "integrated_gradients": {
+   "location_share": 3.8829503499838926e-05,
+   "residual_corr_trained_vs_randomised": -0.0022308237913139296,
+   "plain_corr_trained_vs_randomised": -0.002699234497030026
+  },
+  "occlusion": {
+   "location_share": 0.2548452453527476
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.3526107474931955
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.14988195518353026
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.260146430807574
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.15047013641977425
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.03449918938152369
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.2744424311564039
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.11797052593854622
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.24256942993653308
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.21943214613008158
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.24454576034237197
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9996657209151597
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.99973966444994
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.1394261666241381
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.07223830801224
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.13552363517046634
+  },
+  "expected_gradients": {
+   "location_share": 0.001961850199822633
+  }
+ },
+ "s0235_pancreas": {
+  "gradcam_decoder": {
+   "location_share": 0.0467117663104301,
+   "residual_corr_trained_vs_randomised": 0.10077817892495448,
+   "plain_corr_trained_vs_randomised": 0.07216894956527899
+  },
+  "gradcam_bottleneck": {
+   "location_share": 0.1206341676580227,
+   "residual_corr_trained_vs_randomised": 0.023447180904001705,
+   "plain_corr_trained_vs_randomised": 0.029452962687936603
+  },
+  "integrated_gradients": {
+   "location_share": 6.303758928199783e-05,
+   "residual_corr_trained_vs_randomised": -0.0008569434911720574,
+   "plain_corr_trained_vs_randomised": -0.000863403996860907
+  },
+  "occlusion": {
+   "location_share": 0.22853681798838438
+  },
+  "gradcam/decoder.stages.0": {
+   "location_share": 0.42720236002727274
+  },
+  "hirescam/decoder.stages.0": {
+   "location_share": 0.09427960959379758
+  },
+  "layercam/decoder.stages.0": {
+   "location_share": 0.21468213041661693
+  },
+  "gradcam/decoder.stages.1": {
+   "location_share": 0.046703667207644184
+  },
+  "hirescam/decoder.stages.1": {
+   "location_share": 0.11137724700558055
+  },
+  "layercam/decoder.stages.1": {
+   "location_share": 0.2456457789278849
+  },
+  "gradcam/decoder.stages.2": {
+   "location_share": 0.04635818161206622
+  },
+  "hirescam/decoder.stages.2": {
+   "location_share": 0.025699668549524053
+  },
+  "layercam/decoder.stages.2": {
+   "location_share": 0.2302730639568875
+  },
+  "gradcam/decoder.stages.3": {
+   "location_share": 0.206953593563914
+  },
+  "hirescam/decoder.stages.3": {
+   "location_share": 0.9999997829940696
+  },
+  "layercam/decoder.stages.3": {
+   "location_share": 0.9999996284079761
+  },
+  "gradcam/encoder.stages.4": {
+   "location_share": 0.12076966125761385
+  },
+  "hirescam/encoder.stages.4": {
+   "location_share": 0.08285660357648814
+  },
+  "layercam/encoder.stages.4": {
+   "location_share": 0.21909659420947206
+  },
+  "expected_gradients": {
+   "location_share": 0.0014116983881832588
+  }
+ }
+}
