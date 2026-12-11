@@ -35,8 +35,8 @@ with the trained-model map after all weights are randomised.
 
 Stage 3 vs distance, per case: liver deletion lower in 5/6 (by 0.05–0.11, higher by 0.13 in the sixth),
 liver insertion within ±0.07, pancreas within ±0.02 (deletion) and ±0.09 (insertion). Stage 3 maps
-correlate 0.90–0.98 (Spearman) with the organ's logit map. The tables below use stage 1, the layer of the
-first draft (see Methods).
+correlate 0.90–0.98 (Spearman) with the organ's logit map. In the tables below, "Grad-CAM, decoder" is stage 1,
+the layer of the first draft (see Methods), unless marked otherwise.
 
 **Sanity checks.** Spearman rank correlation of each map with the trained-model map (1 = unchanged, 0 = no rank relation, negative = inverted ranking).
 
@@ -154,9 +154,10 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   trained-model maps, about as much as the input term |x − baseline| alone does (0.62–0.66). Much of an IG
   map's ranking is image structure, not model behaviour. Explaining another class over the same mask
   barely changes it either (0.73–0.74).
-- **Against organ location**, Integrated Gradients is worse on deletion (liver 0.92 vs 0.48, pancreas
-  0.70 vs 0.02) and better on insertion (0.48 vs 0.40, 0.52 vs 0.40). Occlusion equals location on liver
-  deletion (0.48) and is worse on the pancreas (0.22 vs 0.02); it also uses the same perturbation
+- **Against organ location**, Integrated Gradients is worse on deletion in every case (liver 0.92 vs
+  0.48, pancreas 0.70 vs 0.02) and better on insertion in 11/12 (0.48 vs 0.40, 0.52 vs 0.40). Occlusion
+  matches location on liver deletion on average (0.48 vs 0.48; lower in 5/6 cases) and is worse on the
+  pancreas in every case (deletion 0.22 vs 0.02, insertion 0.33 vs 0.40); it also uses the same perturbation
   (mean-value fill) as the deletion test, and its maps are coarse (48 mm).
 - **Context.** For these cases the model needs surrounding anatomy: with only the organ visible it
   segments nothing in either organ. The liver needs about 15 mm of context; the pancreas needs about

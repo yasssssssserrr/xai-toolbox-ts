@@ -67,7 +67,8 @@ def summarise(rs: list[dict]) -> dict:
 
 
 def markdown(summary: dict) -> str:
-    lines = []
+    lines = ["gradcam_decoder = Grad-CAM on decoder.stages.1 (1/4 resolution, the first draft's layer); "
+             "all decoder stages are compared at the end.", ""]
     for organ, s in summary.items():
         n = s["n_cases"]
         lines += [f"### {organ} (n = {n} cases: {', '.join(s['cases'])})", "",

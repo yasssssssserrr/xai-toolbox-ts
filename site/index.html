@@ -58,7 +58,7 @@
   <h2>Findings in these 6 cases</h2>
   <ul>
     <li><strong>No tested Grad-CAM layer explains more than where the organ is:</strong> the best layer (the last decoder stage) beats random order and passes the randomisation test, but ranking voxels only by their distance to the organ does as well. The maps below use decoder stage 1, the layer of the first draft, which is no better than random; see the README for all layers.</li>
-    <li><strong>Integrated Gradients mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone. It beats organ location on insertion but not on deletion.</li>
+    <li><strong>Integrated Gradients mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone. Against ranking by distance to the organ it is better on insertion in 11 of 12 cases and worse on deletion in all 12.</li>
     <li><strong>A zero baseline does not work for this network:</strong> instance normalisation makes the output almost independent of input scale, so the baseline is a blurred image instead.</li>
     <li><strong>The model needs context:</strong> with only the organ visible it segments nothing; the pancreas needs about 60 mm of surrounding anatomy.</li>
   </ul>

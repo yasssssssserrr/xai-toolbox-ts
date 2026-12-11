@@ -1,3 +1,5 @@
+gradcam_decoder = Grad-CAM on decoder.stages.1 (1/4 resolution, the first draft's layer); all decoder stages are compared at the end.
+
 ### liver (n = 6 cases: s0013, s0029, s0038, s0040, s0119, s0235)
 
 Dice of the prediction vs reference (3 mm grid): 0.982 ± 0.011.  
