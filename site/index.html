@@ -55,6 +55,14 @@
   prediction depends on, and what does the model rely on?</p>
   <p class="muted" id="scope"></p>
 
+  <h2>Findings</h2>
+  <ul>
+    <li><strong>Grad-CAM passes the randomisation test but is not faithful:</strong> its maps change completely when the weights are randomised, yet adding voxels in Grad-CAM order restores the prediction no better than random order.</li>
+    <li><strong>Integrated Gradients is faithful but mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone.</li>
+    <li><strong>A zero baseline does not work for this network:</strong> instance normalisation makes the output almost independent of input scale, so the baseline is a blurred image instead.</li>
+    <li><strong>The model needs context:</strong> with only the organ visible it segments nothing; the pancreas needs about 60 mm of surrounding anatomy.</li>
+  </ul>
+
   <h2>Results over all cases</h2>
   <div id="summary"></div>
 
@@ -78,7 +86,7 @@
 
   <h2>What this does and does not show</h2>
   <ul>
-    <li>Few cases (see counts), one model (<code>--fast</code>, 3 mm), one centred patch per organ, CPU. Numbers describe these cases, not TotalSegmentator in general.</li>
+    <li>Few cases (see counts), one model (<code>--fast</code>, 3 mm), one centred patch per organ. Numbers describe these cases, not TotalSegmentator in general.</li>
     <li>The cases are from the public test split of the TotalSegmentator dataset; they are very likely, but not confirmed, held out of the released weights. All come from Siemens scanners.</li>
     <li>Removed voxels are set to the dataset mean intensity (about −50 HU). Other fill values can change deletion curves.</li>
     <li>Not for clinical use.</li>
