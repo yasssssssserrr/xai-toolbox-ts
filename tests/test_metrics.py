@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from xai_ts.metrics import auc, dice, importance_order, perturbation_curve, rank_corr, ssim
+from xai_ts.metrics import dice, importance_order, perturbation_curve, rank_corr, ssim
 from xai_ts.volume import crop, patch_around
 
 
@@ -31,31 +31,42 @@ def test_ssim_identical_is_one_and_constant_map_is_safe():
 
 
 def test_importance_order_puts_largest_first():
-    assert importance_order(np.array([[0.1, 3.0], [-5.0, 2.0]])).tolist() == [1, 3, 0, 2]
+    assert importance_order(np.array([[0.1, 3.0], [-5.0, 2.0]]), np.random.default_rng(0)).tolist() == [1, 3, 0, 2]
+
+
+def test_importance_order_breaks_ties_randomly():
+    zeros = np.zeros(1000)
+    zeros[0] = 1.0
+    order = importance_order(zeros, np.random.default_rng(0))
+    assert order[0] == 0
+    assert not np.array_equal(order[1:20], np.arange(1, 20))  # not raster order
+
+
+def test_ssim_is_low_for_a_shuffled_heavy_tailed_map():
+    rng = np.random.default_rng(3)
+    a = rng.standard_cauchy((24, 24, 24))
+    assert ssim(a, rng.permutation(a.ravel()).reshape(a.shape)) < 0.3
 
 
 def test_deletion_curve_drops_faster_for_true_order_than_reverse():
     # score = sum of the image; the "true" explanation is the image itself
     x = np.random.default_rng(2).random((6, 6, 6))
     fr = np.linspace(0, 1, 11)
-    good = perturbation_curve(x, importance_order(x), fr, np.sum, "deletion")
-    bad = perturbation_curve(x, importance_order(-x), fr, np.sum, "deletion")
+    rng = np.random.default_rng(0)
+    good = perturbation_curve(x, importance_order(x, rng), fr, np.sum, "deletion")
+    bad = perturbation_curve(x, importance_order(-x, rng), fr, np.sum, "deletion")
     assert good[0] == pytest.approx(x.sum()) and good[-1] == 0.0
-    assert auc(fr, good) < auc(fr, bad)
+    assert good.mean() < bad.mean()
 
 
 def test_insertion_curve_is_mirror_of_deletion():
     x = np.arange(10.0)
     fr = np.array([0.0, 0.3, 1.0])
-    ins = perturbation_curve(x, importance_order(x), fr, np.sum, "insertion")
+    order = importance_order(x, np.random.default_rng(0))
+    ins = perturbation_curve(x, order, fr, np.sum, "insertion")
     assert ins.tolist() == [0.0, 9 + 8 + 7, 45.0]
     with pytest.raises(ValueError):
-        perturbation_curve(x, importance_order(x), fr, np.sum, "other")
-
-
-def test_auc_of_constant_one_is_one():
-    fr = np.linspace(0, 1, 5)
-    assert auc(fr, np.ones(5)) == pytest.approx(1.0)
+        perturbation_curve(x, order, fr, np.sum, "other")
 
 
 def test_patch_around_stays_inside_when_volume_is_large_enough():

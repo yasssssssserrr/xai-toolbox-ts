@@ -19,26 +19,30 @@ def fmt(d: dict, digits: int = 2) -> str:
 
 
 def curve_mean(r: dict, key: str, mode: str) -> float:
-    """Mean organ probability over the perturbation steps (area under the curve on a step axis)."""
-    return float(np.mean([p for p, _dice in r["curves"][key][mode]]))
+    """Mean organ probability over the interior steps (0.1% ... 50% of voxels; the steps are roughly evenly
+    spaced on a log axis, so this is an area on a log-fraction axis). The 0% and 100% end points are equal
+    for every order and are left out."""
+    return float(np.mean([p for p, _dice in r["curves"][key][mode][1:-1]]))
 
 
-def random_mean(r: dict, mode: str) -> float:
-    return float(np.mean([curve_mean(r, k, mode) for k in r["curves"] if k.startswith("random_")]))
+def random_curves(r: dict, mode: str) -> list[float]:
+    return [curve_mean(r, k, mode) for k in r["curves"] if k.startswith("random_")]
 
 
 def summarise(rs: list[dict]) -> dict:
     s = {"n_cases": len(rs), "cases": sorted(r["case"] for r in rs),
          "dice_pred_vs_gt": ms([r["dice_pred_vs_gt"] for r in rs]),
          "ig_completeness_error": ms([r["ig_completeness_error"] for r in rs]),
+         "ig_vs_input_term_spearman": ms([r["ig_vs_input_term_spearman"] for r in rs]),
          "score_ratio_0.01x": ms([r["score_vs_input_scale"]["0.01"] / r["score_vs_input_scale"]["1.0"] for r in rs]),
          "faithfulness": {}, "sanity": {}, "target_randomisation": {}, "context": {}}
     for mode in ("deletion", "insertion"):
-        rnd = [random_mean(r, mode) for r in rs]
-        s["faithfulness"][mode] = {"random": ms(rnd)}
+        rnd = [random_curves(r, mode) for r in rs]
+        s["faithfulness"][mode] = {"random": ms([np.mean(x) for x in rnd])}
         for m in METHODS:
             vals = [curve_mean(r, m, mode) for r in rs]
-            better = sum((v < b) if mode == "deletion" else (v > b) for v, b in zip(vals, rnd))
+            # strict: better than every one of the random orders of that case
+            better = sum((v < min(b)) if mode == "deletion" else (v > max(b)) for v, b in zip(vals, rnd))
             s["faithfulness"][mode][m] = {**ms(vals), "better_than_random": f"{better}/{len(rs)}"}
     stages = [c["stage"] for c in rs[0]["cascade"]]
     for m in SANITY_METHODS:
@@ -57,8 +61,9 @@ def markdown(summary: dict) -> str:
         lines += [f"### {organ} (n = {n} cases: {', '.join(s['cases'])})", "",
                   f"Dice of the prediction vs reference (3 mm grid): {fmt(s['dice_pred_vs_gt'], 3)}.  ",
                   f"Integrated Gradients completeness error (blurred baseline, 32 steps): {fmt(s['ig_completeness_error'])}.  ",
+                  f"Spearman of IG with its input term |x - baseline| alone: {fmt(s['ig_vs_input_term_spearman'])}.  ",
                   f"Target score at 1% input scale / at full scale: {fmt(s['score_ratio_0.01x'], 3)}.", "",
-                  "| method | deletion ↓ | better than random | insertion ↑ | better than random |", "|---|---|---|---|---|"]
+                  "| method | deletion ↓ | better than all random orders | insertion ↑ | better than all random orders |", "|---|---|---|---|---|"]
         f = s["faithfulness"]
         for m in METHODS:
             lines.append(f"| {m} | {fmt(f['deletion'][m])} | {f['deletion'][m]['better_than_random']} "

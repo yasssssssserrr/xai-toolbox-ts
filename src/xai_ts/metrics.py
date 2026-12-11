@@ -20,20 +20,25 @@ def rank_corr(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def ssim(a: np.ndarray, b: np.ndarray) -> float:
-    """SSIM of absolute attributions, each scaled to [0, 1] (works for 2D and 3D)."""
+    """SSIM of absolute attributions, each clipped at its 99.5th percentile and scaled to [0, 1].
+    Clipping matters: heavy-tailed maps scaled by their max are ~0 almost everywhere, which makes SSIM high
+    for any pair of maps."""
     def scale(m: np.ndarray) -> np.ndarray:
         m = np.abs(m).astype(np.float64)
-        return m / m.max() if m.max() > 0 else m
+        top = np.percentile(m, 99.5)
+        return np.clip(m / top, 0, 1) if top > 0 else m
     return float(structural_similarity(scale(a), scale(b), data_range=1.0))
 
 
-def importance_order(attr: np.ndarray) -> np.ndarray:
-    """Flat voxel indices, most important (largest positive attribution) first; ties broken by index."""
-    return np.argsort(-attr.ravel(), kind="stable")
+def importance_order(attr: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Flat voxel indices, most important (largest attribution) first; ties broken at random, so the
+    zeros of a sparse map (e.g. outside the occlusion box) are not removed in raster order."""
+    a = attr.ravel()
+    return np.lexsort((rng.random(a.size), -a))
 
 
 def perturbation_curve(
-    x: np.ndarray, order: np.ndarray, fractions: np.ndarray, score: Callable[[np.ndarray], float],
+    x: np.ndarray, order: np.ndarray, fractions: np.ndarray, score: Callable[[np.ndarray], float | tuple],
     mode: str, fill: float = 0.0,
 ) -> np.ndarray:
     """Deletion: replace the first k voxels of `order` with `fill`. Insertion: start from all `fill`
@@ -53,7 +58,3 @@ def perturbation_curve(
         out.append(score(xk.reshape(x.shape)))
     return np.asarray(out, dtype=np.float64)
 
-
-def auc(fractions: np.ndarray, values: np.ndarray) -> float:
-    """Area under a curve sampled at `fractions` (trapezoid rule)."""
-    return float(np.trapezoid(values, fractions))

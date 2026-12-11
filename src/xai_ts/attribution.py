@@ -48,16 +48,16 @@ def integrated_gradients(score: OrganScore, x: torch.Tensor, baseline: torch.Ten
 
 @torch.no_grad()
 def occlusion(score: OrganScore, x: torch.Tensor, box: tuple[slice, ...], block: int, fill: float = 0.0) -> np.ndarray:
-    """Patch occlusion inside `box`: each block x block x block cube is set to `fill`; the drop of the
-    target score is spread evenly over the cube's voxels. Voxels outside `box` get 0."""
+    """Patch occlusion inside `box`: non-overlapping cubes (clipped to the box) are set to `fill`; the drop
+    of the target score is spread evenly over the cube's voxels. Voxels outside `box` get 0."""
     s0 = score(x).item()
     attr = np.zeros(x.shape[2:], np.float32)
     starts = [range(s.start, s.stop, block) for s in box]
     for i in starts[0]:
         for j in starts[1]:
             for k in starts[2]:
-                cube = (slice(i, i + block), slice(j, j + block), slice(k, k + block))
+                cube = tuple(slice(a, min(a + block, s.stop)) for a, s in zip((i, j, k), box))
                 xo = x.clone()
                 xo[(0, 0, *cube)] = fill
-                attr[cube] = (s0 - score(xo).item()) / block**3
+                attr[cube] = (s0 - score(xo).item()) / attr[cube].size
     return attr

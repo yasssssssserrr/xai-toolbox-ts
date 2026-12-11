@@ -68,7 +68,7 @@
     from the output layer down to the first layer. A map that does not change does not depend on the weights.</p>
     <div id="cascade"></div>
     <h3>Deletion and insertion</h3>
-    <p class="muted">Mean predicted organ probability as the most important voxels are removed (deletion, lower is better)
+    <p class="muted">Predicted organ probability (mean over the organ mask) as the most important voxels are removed (deletion, lower is better)
     or restored (insertion, higher is better), compared with random order. The x axis is the fraction of the
     112×112×128 patch, in uneven steps.</p>
     <div class="charts" id="curves"></div>
@@ -130,9 +130,9 @@ function renderSummary(S) {
   let html = "";
   for (const [organ, s] of Object.entries(S)) {
     const F = s.faithfulness;
-    html += `<h3>${organ} — n = ${s.n_cases} cases</h3>`;
-    html += `<p class="muted">Prediction vs reference Dice ${pm(s.dice_pred_vs_gt)}. Integrated Gradients completeness error ${pm(s.ig_completeness_error)} (blurred baseline).</p>`;
-    html += table(["Method", "Deletion ↓", "beats random", "Insertion ↑", "beats random"],
+    html += `<h3>${esc(organ)} — n = ${s.n_cases} cases</h3>`;
+    html += `<p class="muted">Prediction vs reference Dice ${pm(s.dice_pred_vs_gt)}. Integrated Gradients completeness error ${pm(s.ig_completeness_error)} (blurred baseline); Spearman of IG with its input term |x − baseline| alone: ${pm(s.ig_vs_input_term_spearman)}.</p>`;
+    html += table(["Method", "Deletion ↓", "beats all random orders", "Insertion ↑", "beats all random orders"],
       METHODS.map(m => [NAMES[m], pm(F.deletion[m]), F.deletion[m].better_than_random, pm(F.insertion[m]), F.insertion[m].better_than_random])
         .concat([[NAMES.random, pm(F.deletion.random), "", pm(F.insertion.random), ""]]));
     const stages = Object.keys(s.sanity.gradcam_decoder);
@@ -141,7 +141,7 @@ function renderSummary(S) {
       keys.map(k => ({ key: k, label: NAMES[k], values: [1, ...stages.map(t => s.sanity[k][t].spearman.mean)] })), -1)}${legend(keys)}
       <p class="muted">Spearman rank correlation, mean over ${s.n_cases} cases; layers randomised cumulatively from the output (left) to the input (right). Near 0 = the map changed completely.</p></div></div>` +
       `<h3>Target randomisation</h3>` + table(["Method", "Spearman with the map for another class"], keys.map(k => [NAMES[k], pm(s.target_randomisation[k].spearman)])) +
-      `<h3>Context and robustness</h3>` + table(["Input change", "Dice vs reference"], Object.entries(s.context).map(([k, v]) => [k.replaceAll("_", " "), pm(v)]));
+      `<h3>Context and robustness</h3>` + table(["Input change", "Dice vs reference"], Object.entries(s.context).map(([k, v]) => [esc(k.replaceAll("_", " ")), pm(v)]));
   }
   const el = document.getElementById("summary"); el.innerHTML = html; bindTips(el);
 }
@@ -153,7 +153,7 @@ function renderCase(c) {
     fig(c.images.masks, `<span class="swatch" style="background:var(--s3)"></span>reference <span class="swatch" style="background:var(--s1)"></span>prediction`) +
     METHODS.map(m => fig(c.images[m], NAMES[m])).join("");
   document.getElementById("cascade").innerHTML = Object.entries(c.cascade).map(([m, row]) =>
-    `<p style="margin:.5rem 0 .25rem"><strong>${NAMES[m]}</strong></p><div class="strip">${row.map(r => fig(r.img, r.stage === "original" ? "trained" : `up to ${r.stage.replace("seg_layers", "output")}`)).join("")}</div>`).join("");
+    `<p style="margin:.5rem 0 .25rem"><strong>${NAMES[m]}</strong></p><div class="strip">${row.map(r => fig(r.img, r.stage === "original" ? "trained" : `up to ${esc(r.stage.replace("seg_layers", "output"))}`)).join("")}</div>`).join("");
   const xl = c.fractions.map(f => f === 0 ? "0" : f < .01 ? (f * 100).toFixed(1) + "%" : Math.round(f * 100) + "%");
   const randomKeys = Object.keys(c.curves).filter(k => k.startsWith("random_"));
   const rnd = mode => c.fractions.map((_, i) => randomKeys.reduce((a, k) => a + c.curves[k][mode][i], 0) / randomKeys.length);
@@ -163,7 +163,7 @@ function renderCase(c) {
     `<div style="grid-column:1/-1">${legend([...METHODS, "random"])}</div>`;
   bindTips(cur);
   document.getElementById("ctx").innerHTML = table(["Input change", "Dice vs reference", "Dice vs unperturbed prediction"],
-    Object.entries(c.context).map(([k, v]) => [k.replaceAll("_", " "), v.dice_vs_gt.toFixed(3), v.dice_vs_unperturbed.toFixed(3)]));
+    Object.entries(c.context).map(([k, v]) => [esc(k.replaceAll("_", " ")), v.dice_vs_gt.toFixed(3), v.dice_vs_unperturbed.toFixed(3)]));
 }
 
 fetch("data.json").then(r => r.json()).then(D => {
@@ -171,7 +171,7 @@ fetch("data.json").then(r => r.json()).then(D => {
   document.getElementById("scope").textContent = `${n} CT cases × ${new Set(D.cases.map(c => c.organ)).size} organs. TotalSegmentator 2.18.0, --fast network, one organ-centred 112×112×128 patch (3 mm voxels).`;
   renderSummary(D.summary);
   const pick = document.getElementById("pick");
-  pick.innerHTML = D.cases.map((c, i) => `<option value="${i}">${c.case} · ${c.organ}</option>`).join("");
+  pick.innerHTML = D.cases.map((c, i) => `<option value="${i}">${esc(c.case)} · ${esc(c.organ)}</option>`).join("");
   pick.addEventListener("change", () => renderCase(D.cases[+pick.value]));
   renderCase(D.cases[0]);
 }).catch(e => { document.getElementById("summary").textContent = "Could not load data.json: " + e; });

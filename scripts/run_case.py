@@ -22,7 +22,7 @@ FRACTIONS = np.array([0, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1
 IG_STEPS, IG_STEPS_SANITY = 32, 8
 IG_BASELINE_BLUR_VOX = 5  # Gaussian sigma, 15 mm
 OCC_BLOCK = 16  # voxels = 48 mm at 3 mm spacing; box = organ bbox + half a block
-N_RANDOM_ORDERS = 3
+N_RANDOM_ORDERS = 5
 GRADCAM_LAYERS = {"gradcam_decoder": "decoder.stages.1", "gradcam_bottleneck": "encoder.stages.4"}
 N_CLASSES = 118
 
@@ -45,10 +45,16 @@ def explain(score: OrganScore, xt: torch.Tensor, base: torch.Tensor, ig_steps: i
 def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out: Path) -> None:
     t0, timing = time.time(), {}
     c, net, hu_std = CLASS_IDS[organ], p.network, p.plans_manager.foreground_intensity_properties_per_channel["0"]["std"]
+    if not (gt_full == c).any():
+        print(f"{case.name} {organ}: organ absent in the reference, skipped", flush=True)
+        return
     sl = patch_around(gt_full.shape, np.argwhere(gt_full == c).mean(0), tuple(p.configuration_manager.patch_size))
     x, gt = crop(x_full, sl)[0], crop(gt_full, sl) == c
     labels = predict(net, x[None]).argmax(0).numpy()
     mask = labels == c
+    if not mask.any():
+        print(f"{case.name} {organ}: organ not predicted in the patch, skipped", flush=True)
+        return
     score = OrganScore(net, c, mask)
     xt = torch.from_numpy(x)[None, None]
     base = torch.from_numpy(gaussian_filter(x, IG_BASELINE_BLUR_VOX).astype(np.float32))[None, None]
@@ -69,6 +75,8 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
     t = time.time()
     maps = {k: grad_cam(score, module(net, layer), xt) for k, layer in GRADCAM_LAYERS.items()}
     maps["integrated_gradients"], res["ig_completeness_error"] = integrated_gradients(score, xt, base, IG_STEPS)
+    # IG = (x - baseline) * mean path gradient; how much of its ranking the input term alone explains:
+    res["ig_vs_input_term_spearman"] = rank_corr(maps["integrated_gradients"], x - base.numpy()[0, 0])
     zz, yy, xx = np.nonzero(mask)
     box = tuple(slice(max(0, lo - OCC_BLOCK // 2), min(n, hi + 1 + OCC_BLOCK // 2))
                 for lo, hi, n in zip((zz.min(), yy.min(), xx.min()), (zz.max(), yy.max(), xx.max()), x.shape))
@@ -78,7 +86,7 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
     # 2. faithfulness: deletion / insertion vs random orderings
     t = time.time()
     rng = np.random.default_rng(SEED)
-    orders = {k: importance_order(v) for k, v in maps.items()}
+    orders = {k: importance_order(v, rng) for k, v in maps.items()}
     orders |= {f"random_{i}": rng.permutation(x.size) for i in range(N_RANDOM_ORDERS)}
     res["fractions"] = FRACTIONS.tolist()
     res["curves"] = {k: {m: perturbation_curve(x, o, FRACTIONS, seg_metrics, m, ctx.FILL).tolist()
@@ -92,7 +100,7 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
     rscore = OrganScore(rnet, c, mask)
     res["cascade"], cascade_maps = [], {}
     for i, (stage, prefixes) in enumerate(CASCADE):
-        randomise_(rnet, prefixes, SEED + i)
+        assert randomise_(rnet, prefixes, SEED + i) > 0, stage
         m = explain(rscore, xt, base, IG_STEPS_SANITY)
         res["cascade"].append({"stage": stage, **{k: {"spearman": rank_corr(ref[k], v), "ssim": ssim(ref[k], v)}
                                                   for k, v in m.items()}})
@@ -122,8 +130,10 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
 
     res["timing_s"] = {**{k: round(v, 1) for k, v in timing.items()}, "total": round(time.time() - t0, 1)}
     out.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(out / "maps.npz", x=x.astype(np.float16), gt=gt, mask=mask, labels=labels.astype(np.uint8),
-                        **{k: v.astype(np.float16) for k, v in (maps | {f"cascade/{k}": v for k, v in cascade_maps.items()}).items()})
+    # main maps in float32 (logit-sum attributions overflow float16); cascade maps only feed the viewer,
+    # so they are stored scaled by their own max-abs in float16
+    np.savez_compressed(out / "maps.npz", x=x, gt=gt, mask=mask, labels=labels.astype(np.uint8), **maps,
+                        **{f"cascade/{k}": (v / max(np.abs(v).max(), 1e-12)).astype(np.float16) for k, v in cascade_maps.items()})
     (out / "results.json").write_text(json.dumps(res, indent=1))
     print(f"{case.name} {organ}: done in {res['timing_s']}", flush=True)
 
