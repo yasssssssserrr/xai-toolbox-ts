@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import binary_dilation
 
 RUNS, OUT = Path("runs"), Path("results")
 METHODS = ["gradcam_decoder", "gradcam_bottleneck", "integrated_gradients", "occlusion"]
@@ -29,13 +30,24 @@ def random_curves(r: dict, mode: str) -> list[float]:
     return [curve_mean(r, k, mode) for k in r["curves"] if k.startswith("random_")]
 
 
+def top_share(run: str, method: str, near_vox: int = 5) -> tuple[float, float]:
+    """Share of the map's top 1% voxels inside the predicted organ, and within `near_vox` voxels (15 mm) of it."""
+    z = np.load(RUNS / run / "maps.npz")
+    a, m = z[method].ravel(), z["mask"]
+    top = np.argsort(-a)[: a.size // 100]
+    return float(m.ravel()[top].mean()), float(binary_dilation(m, iterations=near_vox).ravel()[top].mean())
+
+
 def summarise(rs: list[dict]) -> dict:
     s = {"n_cases": len(rs), "cases": sorted(r["case"] for r in rs),
          "dice_pred_vs_gt": ms([r["dice_pred_vs_gt"] for r in rs]),
          "ig_completeness_error": ms([r["ig_completeness_error"] for r in rs]),
          "ig_vs_input_term_spearman": ms([r["ig_vs_input_term_spearman"] for r in rs]),
          "score_ratio_0.01x": ms([r["score_vs_input_scale"]["0.01"] / r["score_vs_input_scale"]["1.0"] for r in rs]),
-         "faithfulness": {}, "sanity": {}, "target_randomisation": {}, "context": {}}
+         "faithfulness": {}, "sanity": {}, "target_randomisation": {}, "context": {}, "top1pct": {}}
+    for m in METHODS:
+        shares = [top_share(f"{r['case']}_{r['organ']}", m) for r in rs]
+        s["top1pct"][m] = {"in_organ": ms([a for a, _ in shares]), "within_15mm": ms([b for _, b in shares])}
     for mode in ("deletion", "insertion"):
         rnd = [random_curves(r, mode) for r in rs]
         s["faithfulness"][mode] = {"random": ms([np.mean(x) for x in rnd])}
@@ -75,6 +87,9 @@ def markdown(summary: dict) -> str:
             first, last = next(iter(st.values())), list(st.values())[-1]
             lines.append(f"| {m} | {fmt(first['spearman'])} | {fmt(last['spearman'])} "
                          f"| {fmt(s['target_randomisation'][m]['spearman'])} |")
+        lines += ["", "Share of each map's top 1% voxels inside the organ / within 15 mm of it:", "",
+                  "| method | in organ | within 15 mm |", "|---|---|---|"]
+        lines += [f"| {m} | {fmt(v['in_organ'])} | {fmt(v['within_15mm'])} |" for m, v in s["top1pct"].items()]
         lines += ["", "Context and robustness, Dice vs reference:", "", "| input | Dice |", "|---|---|"]
         lines += [f"| {k} | {fmt(v)} |" for k, v in s["context"].items()]
         lines.append("")

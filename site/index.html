@@ -55,10 +55,10 @@
   prediction depends on, and what does the model rely on?</p>
   <p class="muted" id="scope"></p>
 
-  <h2>Findings</h2>
+  <h2>Findings in these 6 cases</h2>
   <ul>
-    <li><strong>Grad-CAM passes the randomisation test but is not faithful:</strong> its maps change completely when the weights are randomised, yet adding voxels in Grad-CAM order restores the prediction no better than random order.</li>
-    <li><strong>Integrated Gradients is faithful but mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone.</li>
+    <li><strong>Grad-CAM passes the randomisation test but is not faithful:</strong> its maps change completely when the weights are randomised, yet adding voxels in Grad-CAM order restores the prediction worse than random order in every case.</li>
+    <li><strong>Integrated Gradients beats random order in most cases but mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone.</li>
     <li><strong>A zero baseline does not work for this network:</strong> instance normalisation makes the output almost independent of input scale, so the baseline is a blurred image instead.</li>
     <li><strong>The model needs context:</strong> with only the organ visible it segments nothing; the pancreas needs about 60 mm of surrounding anatomy.</li>
   </ul>
@@ -147,7 +147,7 @@ function renderSummary(S) {
     const keys = Object.keys(s.sanity);
     html += `<div class="charts"><div>${lineChart("Rank correlation with trained-model map", ["trained", ...stages.map(t => t.replace("seg_layers", "output"))],
       keys.map(k => ({ key: k, label: NAMES[k], values: [1, ...stages.map(t => s.sanity[k][t].spearman.mean)] })), -1)}${legend(keys)}
-      <p class="muted">Spearman rank correlation, mean over ${s.n_cases} cases; layers randomised cumulatively from the output (left) to the input (right). Near 0 = the map changed completely.</p></div></div>` +
+      <p class="muted">Spearman rank correlation, mean over ${s.n_cases} cases; layers randomised cumulatively from the output (left) to the input (right). 0 = no rank relation, negative = inverted ranking.</p></div></div>` +
       `<h3>Target randomisation</h3>` + table(["Method", "Spearman with the map for another class"], keys.map(k => [NAMES[k], pm(s.target_randomisation[k].spearman)])) +
       `<h3>Context and robustness</h3>` + table(["Input change", "Dice vs reference"], Object.entries(s.context).map(([k, v]) => [esc(k.replaceAll("_", " ")), pm(v)]));
   }

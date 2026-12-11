@@ -16,7 +16,7 @@ Not for clinical use.
 
 6 test-split CTs × 2 organs, mean ± SD over the 6 cases. Full tables: [results/results.md](results/results.md).
 
-**Sanity checks.** Spearman rank correlation of each map with the trained-model map (1 = unchanged, 0 = unrelated).
+**Sanity checks.** Spearman rank correlation of each map with the trained-model map (1 = unchanged, 0 = no rank relation, negative = inverted ranking).
 
 | method | liver: all layers randomised | liver: other class | pancreas: all layers randomised | pancreas: other class |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ is better) or restored (insertion, higher is better); in brackets, the cases in 
 | organ + 60 mm kept | 0.98 ± 0.01 | 0.86 ± 0.06 |
 | all other predicted structures removed | 0.97 ± 0.01 | 0.80 ± 0.06 |
 | noise σ = 100 / 200 HU | 0.96 / 0.95 | 0.81 / 0.70 |
-| intensity shift ±100 HU | 0.98 | 0.90 |
+| intensity shift ±100 HU (removed by instance normalisation) | 0.98 | 0.90 |
 | resolution 2× / 3× lower | 0.97 / 0.94 | 0.86 / 0.75 |
 
 Also measured: Integrated Gradients completeness error 0.14 ± 0.11 (liver) and 0.14 ± 0.10 (pancreas);
@@ -82,7 +82,7 @@ target score at 1% of the input intensity / at full intensity 1.000 ± 0.001 and
 the network is almost invariant to scaling the input: the target at 1% of the input intensity is
 within 0.5% of the target at full intensity (see Results). Along the usual path from an all-zero
 baseline the gradients therefore vanish, and the attributions sum to about 0 instead of
-F(x) − F(0) (completeness error ≈ 1.0 on case s0013). A blurred baseline avoids this.
+F(x) − F(0) (completeness error ≈ 1.0 on case s0013 pancreas, in a pilot run that is not part of the saved results). A blurred baseline avoids this.
 
 **Sanity checks.** Cascading randomisation re-initialises layers (their default initialisation,
 seeded) cumulatively from the output layer to the first encoder stage, in 10 steps. Each map is
@@ -103,12 +103,19 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
 
 ## What the results do and do not show
 
-- **Passing the randomisation test does not make a map faithful.** Both Grad-CAM variants change
-  completely when the weights are randomised, as a model-dependent explanation should. Yet ranking voxels
-  by Grad-CAM removes or restores the organ evidence no better than random order (insertion 0/6 in
-  every Grad-CAM row; decoder Grad-CAM is positive almost everywhere in the patch).
-- **Integrated Gradients is faithful but mostly fails the randomisation test.** It beats random order in
-  almost every case, but after all weights are randomised its maps still correlate 0.65–0.68 with the
+- **Passing the randomisation test does not make a map faithful.** Both Grad-CAM variants lose their
+  ranking when all weights are randomised (Spearman 0.04–0.11), as a model-dependent explanation should.
+  But restoring voxels in Grad-CAM order brings the organ back worse than random order in every case
+  (insertion 0/6 in all four Grad-CAM rows). Deletion is mixed: bottleneck Grad-CAM beats random for the
+  liver in 6/6 cases, the others in 0–3 of 6. Decoder Grad-CAM is positive in 99% of the patch, and none of
+  its top 1% voxels lie inside the organ or within 15 mm of it (results/results.md).
+- **Partial randomisation and another target can invert a map.** With only the output layer randomised,
+  or with another class as target, decoder Grad-CAM for the liver correlates about −0.66 with the original:
+  the ranking flips rather than vanishing. For the pancreas these values vary widely between cases
+  (other class 0.25 ± 0.46).
+- **Integrated Gradients beats random order in most cases but mostly fails the randomisation test.** It
+  beats all random orders in 12/12 deletion and 11/12 insertion curves (with a small margin for liver
+  deletion: 0.92 vs 0.97), but after all weights are randomised its maps still correlate 0.65–0.68 with the
   trained-model maps, about as much as the input term |x − baseline| alone does (0.62–0.66). Much of an IG
   map's ranking is image structure, not model behaviour. Explaining another class over the same mask
   barely changes it either (0.73–0.74).
@@ -119,8 +126,11 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   60 mm, and removing the other predicted structures lowers pancreas Dice from 0.90 to 0.80. Masked
   inputs are far from the training distribution, so this shows dependence on context, not which context
   the model uses.
-- **Robustness.** Global intensity shifts of ±100 HU have no effect; noise and lower resolution reduce
-  pancreas Dice much more than liver Dice.
+- **Robustness.** Noise and lower resolution reduce pancreas Dice much more than liver Dice. Global
+  intensity shifts of ±100 HU have no effect, but that is expected from the architecture, not a robustness
+  result: a constant added to the (already clipped and normalised) input is removed by instance
+  normalisation after the first convolution, apart from border effects. The same property makes the
+  network almost scale-invariant.
 - **Not shown:** anything about other organs, other TotalSegmentator models (1.5 mm, v3), other scanners,
   or clinical usefulness. 6 cases give a direction, not a population estimate.
 - **CPU vs GPU.** The runs used an RTX 5060 Ti (CUDA 13.2, deterministic cuDNN settings). On case s0013
