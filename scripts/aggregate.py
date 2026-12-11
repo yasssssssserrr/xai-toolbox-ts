@@ -81,8 +81,8 @@ def main() -> None:
     summary = {o: summarise([r for r in rs if r["organ"] == o]) for o in sorted({r["organ"] for r in rs})}
     OUT.mkdir(exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    (OUT / "results.md").write_text(markdown(summary))
-    print(markdown(summary))
+    (OUT / "results.md").write_text(markdown(summary), encoding="utf-8")
+    print(f"wrote {OUT}/results.md")
 
 
 if __name__ == "__main__":

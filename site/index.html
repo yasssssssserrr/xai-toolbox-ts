@@ -26,7 +26,7 @@
   .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; }
   label { font-weight: 600; margin-right: .5rem; }
   select { font: inherit; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-height: 44px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
   figure { margin: 0; }
   figure img { width: 100%; height: auto; display: block; border-radius: 4px; background: #000; }
   figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .25rem; }
@@ -37,6 +37,7 @@
   th { color: var(--ink-2); font-weight: 600; }
   td.num, th.num { text-align: right; }
   .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  svg { max-width: 560px; display: block; }
   svg text { fill: var(--ink-2); font-size: 11px; }
   .legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; color: var(--ink-2); margin: .25rem 0; }
   .legend span::before { content: ""; display: inline-block; width: 16px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 3px var(--dash, solid) var(--c); }
@@ -103,12 +104,12 @@ function table(head, rows) {
 }
 
 // line chart: series = [{key, label, values, dashed}], x positions = index
-function lineChart(title, xLabels, series, yMax = 1) {
-  const W = 340, H = 210, L = 36, R = 10, T = 22, B = 30, w = W - L - R, h = H - T - B;
-  const x = i => L + (i / (xLabels.length - 1)) * w, y = v => T + h - (v / yMax) * h;
+function lineChart(title, xLabels, series, yMin = 0) {
+  const yMax = 1, W = 340, H = 210, L = 36, R = 28, T = 22, B = 30, w = W - L - R, h = H - T - B;
+  const x = i => L + (i / (xLabels.length - 1)) * w, y = v => T + h - ((v - yMin) / (yMax - yMin)) * h;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" width="100%">`;
   s += `<text x="${L}" y="14" style="font-weight:600;fill:var(--ink)">${esc(title)}</text>`;
-  for (const g of [0, .5, 1]) s += `<line x1="${L}" x2="${L + w}" y1="${y(g * yMax)}" y2="${y(g * yMax)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(g * yMax) + 4}" text-anchor="end">${g * yMax}</text>`;
+  for (const g of (yMin < 0 ? [-1, 0, 1] : [0, .5, 1])) s += `<line x1="${L}" x2="${L + w}" y1="${y(g)}" y2="${y(g)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
   xLabels.forEach((l, i) => { if (i % 2 === 0 || i === xLabels.length - 1) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${esc(l)}</text>`; });
   for (const se of series) {
     const pts = se.values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
@@ -137,10 +138,10 @@ function renderSummary(S) {
     const stages = Object.keys(s.sanity.gradcam_decoder);
     const keys = Object.keys(s.sanity);
     html += `<div class="charts"><div>${lineChart("Rank correlation with trained-model map", ["trained", ...stages.map(t => t.replace("seg_layers", "output"))],
-      keys.map(k => ({ key: k, label: NAMES[k], values: [1, ...stages.map(t => s.sanity[k][t].spearman.mean)] })))}${legend(keys)}
-      <p class="muted">Mean over ${s.n_cases} cases; layers randomised cumulatively from the output (left) to the input (right).</p></div><div>` +
-      table(["Method", "Other class as target, Spearman"], keys.map(k => [NAMES[k], pm(s.target_randomisation[k].spearman)])) +
-      table(["Input change", "Dice vs reference"], Object.entries(s.context).map(([k, v]) => [k.replaceAll("_", " "), pm(v)])) + "</div></div>";
+      keys.map(k => ({ key: k, label: NAMES[k], values: [1, ...stages.map(t => s.sanity[k][t].spearman.mean)] })), -1)}${legend(keys)}
+      <p class="muted">Spearman rank correlation, mean over ${s.n_cases} cases; layers randomised cumulatively from the output (left) to the input (right). Near 0 = the map changed completely.</p></div></div>` +
+      `<h3>Target randomisation</h3>` + table(["Method", "Spearman with the map for another class"], keys.map(k => [NAMES[k], pm(s.target_randomisation[k].spearman)])) +
+      `<h3>Context and robustness</h3>` + table(["Input change", "Dice vs reference"], Object.entries(s.context).map(([k, v]) => [k.replaceAll("_", " "), pm(v)]));
   }
   const el = document.getElementById("summary"); el.innerHTML = html; bindTips(el);
 }
