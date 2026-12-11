@@ -16,7 +16,7 @@ Not for clinical use.
 
 6 test-split CTs × 2 organs, mean ± SD over the 6 cases. Full tables: [results/results.md](results/results.md).
 
-**Headline: no tested method explains clearly more than where the organ is.** The reference is a ranking
+**Headline: no tested method explains clearly more than where the organ is, although a few carry a small signal on top of location that depends on the trained weights.** The reference is a ranking
 that only knows the organ's location: voxels sorted by distance to the predicted organ, nearest first. On
 the pancreas nothing beats it on deletion or in ROAD; the best attribution map, LayerCAM at stage 0, ties
 it in ROAD (gap 0.92 vs 0.93). Only mean-fill insertion favours some maps (Integrated Gradients 0.52,
@@ -28,6 +28,42 @@ stage the map is the model's own logit map (see below), not an independent expla
 mean-value fill only, and concluded that Grad-CAM is no better than random. After review I added the other
 decoder stages, HiResCAM, LayerCAM, Expected Gradients, ROAD-style removal and semantic occlusion. These
 were chosen after seeing the first results, so the comparisons among them are exploratory.
+
+**Location or explanation?** (added last, after all the results above.) A map can look faithful only
+because the organ's surroundings matter. Two tests separate this, each fixed before it was run. (1) *Location-matched
+null:* for every ranking, 5 orderings that keep its distance-to-organ profile (signed distance in 3 mm
+shells, so each prefix has the same share of voxels from every shell) but are random inside each shell.
+The ranking's ROAD gap minus the mean gap of its nulls is what the map adds beyond location. (2) *Randomised
+weights:* the same test on the map of the fully randomised network, still scored by the trained network.
+A ranking is called *learned weights* if it beats all 5 nulls in at least 5 of 6 cases with trained weights and in
+at most 2 of 6 with randomised ones; *image or architecture structure* if it beats them in both;
+*mostly location* if it beats them in fewer than 5 of 6 cases with trained weights.
+Controls (random order, the signed-distance ranking itself) give 0.00 ± 0.00–0.02 in both organs.
+
+| ranking | liver: above null (cases) | liver: randomised weights | liver reading | pancreas: above null (cases) | pancreas: randomised weights | pancreas reading |
+|---|---|---|---|---|---|---|
+| Seg-Grad-CAM, stage 3 | +0.13 (6/6) | −0.00 (1/6) | learned weights | +0.07 (4/6) | −0.00 (3/6) | mostly location |
+| LayerCAM, stage 0 | +0.28 (6/6) | +0.15 (6/6) | image or architecture | +0.02 (4/6) | +0.01 (5/6) | mostly location |
+| LayerCAM, stage 1 | +0.14 (6/6) | +0.10 (6/6) | image or architecture | −0.00 (2/6) | +0.01 (5/6) | mostly location |
+| LayerCAM, stage 2 | +0.08 (6/6) | +0.05 (6/6) | image or architecture | +0.00 (4/6) | −0.04 (2/6) | mostly location |
+| Integrated Gradients | +0.00 (3/6) | −0.02 (0/6) | mostly location | +0.10 (6/6) | −0.07 (0/6) | learned weights |
+| Expected Gradients | +0.01 (6/6) | −0.01 (1/6) | learned weights (effect 0.01) | +0.28 (6/6) | −0.02 (1/6) | learned weights |
+| Occlusion | +0.41 (6/6) | −0.43 (0/6) | learned weights | +0.23 (5/6) | −0.16 (0/6) | learned weights |
+
+Values are the ROAD gap (LeRF − MoRF) minus the null mean, mean over 6 cases. HiResCAM at stage 2 and the
+mean-fill deletion/insertion differences are in [results/results.md](results/results.md). Location share
+(the share of the variance of the map's ranks that lies between distance shells) is 0.03–0.41 for the signed
+maps, 0.00 for Integrated and Expected Gradients, and 1.00 for HiResCAM and LayerCAM at stage 3, which
+therefore carry no information beyond the mask.
+
+What this says. Occlusion and Expected Gradients (pancreas) add information beyond location, and it
+disappears with the weights. Seg-Grad-CAM at stage 3 does so on the liver only. LayerCAM at stages 0–2
+adds information on the liver, but 50–70% of it remains in a randomised network (image edges or
+architecture, not learned weights), and on the pancreas it adds nothing. What it does not say: "above the
+null" is not "good". Integrated and Expected Gradients rank voxels almost independently of distance, so
+their null is close to a random order, and they sit far below the distance ranking in absolute ROAD gap
+(IG 0.10, EG 0.38, distance 0.93 on the pancreas). Their extra information is real but small next to what
+location gives.
 
 **Mean-fill and ROAD, side by side.** Mean-fill: removed voxels are set to the dataset mean. ROAD: removed
 voxels are replaced by noisy linear imputation; MoRF removes the most relevant voxels first (lower is
@@ -208,6 +244,10 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   in ROAD (0.81 vs 0.76). Stage 1, stage 2 (liver) and the bottleneck restore the organ worse than every
   random order in insertion (0/6); stage 1 is positive in 99% of the patch and none of its top 1% voxels
   lie within 15 mm of the organ. Passing the randomisation test did not imply faithfulness for any layer.
+- **Separating location from explanation (null test above).** After removing what the organ's distance
+  profile explains, the surviving signal is weight-dependent for occlusion (both organs), Expected Gradients
+  and Integrated Gradients (pancreas) and Seg-Grad-CAM stage 3 (liver). It is not for LayerCAM, whose
+  excess on the liver survives randomisation. The signal is a fraction of the location effect.
 - **HiResCAM and LayerCAM do not fix this.** At stage 3 both are the masked logit map (Spearman 1.00), and
   LayerCAM there is unchanged by randomisation. At stages 0–2 LayerCAM is the best CAM: pancreas
   deletion 0.03–0.10 and insertion 0.43–0.44 (distance: 0.02 and 0.40), liver deletion 0.47–0.57 and
@@ -283,6 +323,15 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
 - Faithfulness is measured by removing voxels, which creates inputs the model never saw
   ([Hooker et al. 2019](https://arxiv.org/abs/1806.10758)).
 - Related work and what is new here: [docs/RELATED.md](docs/RELATED.md).
+- Location-matched null: the target mask comes from the trained model's prediction, so every map, also
+  those of the randomised network, is computed for a target that already encodes location. Nearby
+  anatomy and image edges beat the null in test 1; test 2 is what separates them. The "cases above all 5
+  nulls" count is coarse: with 5 nulls a ranking with no real effect passes by luck in 1 of 6 cases, and the
+  deterministic signed-distance control passed in 4/6 and 2/6 with a difference of 0.00, so read the
+  differences first and the counts second (this is why Expected Gradients on the liver, +0.01, is labelled
+  but not meaningful). The reading rule was fixed before the run; the thresholds (5/6, 2/6) are arbitrary.
+  Integrated Gradients in the randomised network used 8 steps instead of 32, and the mean-fill columns
+  were not computed for randomised maps. Edge-strength stratification was not run.
 - The follow-up methods were added after the first results; with 15 CAM variants, 4 other attribution
   methods and two removal tests compared on 6 cases, differences of a few hundredths are not evidence.
 - Next steps, not run: the full-resolution (1.5 mm) TotalSegmentator model, other open segmentation
@@ -304,6 +353,8 @@ PYTHONPATH=scripts uv run python scripts/cam_variants.py        # HiResCAM/Layer
 PYTHONPATH=scripts uv run python scripts/expected_gradients.py  # ~20 min
 PYTHONPATH=scripts uv run python scripts/road.py                # ~20 min, needs the two above
 PYTHONPATH=scripts uv run python scripts/semantic_occlusion.py  # ~1 min
+uv run python scripts/location_cpu.py                           # location share, seconds
+PYTHONPATH=scripts uv run python scripts/location_null.py       # ~80 min (6.5 min per pair, 5 nulls), needs cam_variants
 uv run python scripts/aggregate.py              # again, adds the follow-up tables
 uv run python scripts/render_viewer.py          # site/data.json, site/img/
 uv run pytest

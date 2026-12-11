@@ -81,6 +81,35 @@ def semantic_table(organ: str, sem: dict) -> list[str]:
     return lines
 
 
+READING_RULE = ("Reading, fixed before the run: a ranking is 'learned weights' if it beats all 5 location-matched nulls on the ROAD gap "
+                "in at least 5 of 6 cases with trained weights and in at most 2 of 6 with randomised weights; 'image or architecture "
+                "structure' if it does so in both; 'mostly location' if it beats them in fewer than 5 of 6 cases with trained weights.")
+
+
+def reading(trained_beats: int, rand_beats: int, n: int) -> str:
+    if trained_beats < n - 1:
+        return "mostly location"
+    return "learned weights" if rand_beats <= 2 else "image or architecture structure"
+
+
+def location_table(organ: str, null: dict, cpu: dict) -> list[str]:
+    ps = sorted(k for k in null if k.endswith("_" + organ))
+    n = len(ps)
+    lines = ["| ranking | location share | trained: gap − null | cases above all nulls | randomised weights: gap − null | cases above all nulls | deletion − null ↓ | insertion − null ↑ | reading |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for k in [*null[ps[0]]["trained"]]:
+        t, r = [null[p]["trained"][k] for p in ps], [null[p]["randomised"][k] for p in ps]
+        tb, rb = sum(x["beats_all_nulls_gap"] for x in t), sum(x["beats_all_nulls_gap"] for x in r)
+        share = fmt(ms([cpu[p][k]["location_share"] for p in ps])) if cpu and k in cpu[ps[0]] else "–"
+        lines.append(f"| {k} | {share} | {fmt(ms([x['gap_diff'] for x in t]))} | {tb}/{n} | {fmt(ms([x['gap_diff'] for x in r]))} | {rb}/{n} "
+                     f"| {fmt(ms([x['diff']['deletion'] for x in t]))} | {fmt(ms([x['diff']['insertion'] for x in t]))} | {reading(tb, rb, n)} |")
+    for k in null[ps[0]]["controls"]:
+        c = [null[p]["controls"][k] for p in ps]
+        lines.append(f"| control: {k} | – | {fmt(ms([x['gap_diff'] for x in c]))} | {sum(x['beats_all_nulls_gap'] for x in c)}/{n} | – | – "
+                     f"| {fmt(ms([x['diff']['deletion'] for x in c]))} | {fmt(ms([x['diff']['insertion'] for x in c]))} | should be about 0 |")
+    return lines
+
+
 COMBINED = [("Seg-Grad-CAM stage 3", "gradcam/decoder.stages.3"), ("HiResCAM stage 3", "hirescam/decoder.stages.3"),
             ("LayerCAM stage 3", "layercam/decoder.stages.3"), ("LayerCAM stage 2", "layercam/decoder.stages.2"),
             ("LayerCAM stage 1", "layercam/decoder.stages.1"), ("LayerCAM stage 0", "layercam/decoder.stages.0"),
@@ -130,6 +159,14 @@ def extras_markdown(summary: dict) -> str:
                 "(MoRF = most relevant removed first, LeRF = least relevant first). Mean ± SD over 6 cases.", ""]
         for organ in summary:
             out += [f"### {organ}", "", *combined_table(organ), ""]
+    null, cpu = _load("location_null.json"), _load("location_cpu.json")
+    if null:
+        out += ["", "## Location or explanation? Location-matched null test (added after the first results)", "", READING_RULE, "",
+                "Gap = ROAD LeRF − MoRF. 'gap − null' is the ranking's gap minus the mean gap of 5 orderings that keep its distance-shell "
+                "profile and are random within shells; deletion/insertion use the mean fill. Location share = share of the variance of the "
+                "map's ranks that lies between distance shells. Maps from the fully randomised network are scored by the trained network.", ""]
+        for organ in summary:
+            out += [f"### {organ}", "", *location_table(organ, null, cpu), ""]
     for title, data, fn in (("Seg-Grad-CAM, HiResCAM and LayerCAM by layer (added after the first results)", cams, lambda o: cam_table(o, cams, layers, summary)),
                             ("Expected Gradients against Integrated Gradients (added after the first results)", eg, lambda o: eg_table(o, eg, summary)),
                             ("ROAD-style faithfulness: removal by noisy linear imputation (added after the first results)", road, lambda o: road_table(o, road)),

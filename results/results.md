@@ -177,6 +177,43 @@ Mean-fill: the removed voxels are set to the dataset mean; ROAD: removed by nois
 | random order | 0.90 | 0.21 | 0.92 ± 0.02 | – | – | – |
 
 
+## Location or explanation? Location-matched null test (added after the first results)
+
+Reading, fixed before the run: a ranking is 'learned weights' if it beats all 5 location-matched nulls on the ROAD gap in at least 5 of 6 cases with trained weights and in at most 2 of 6 with randomised weights; 'image or architecture structure' if it does so in both; 'mostly location' if it beats them in fewer than 5 of 6 cases with trained weights.
+
+Gap = ROAD LeRF − MoRF. 'gap − null' is the ranking's gap minus the mean gap of 5 orderings that keep its distance-shell profile and are random within shells; deletion/insertion use the mean fill. Location share = share of the variance of the map's ranks that lies between distance shells. Maps from the fully randomised network are scored by the trained network.
+
+### liver
+
+| ranking | location share | trained: gap − null | cases above all nulls | randomised weights: gap − null | cases above all nulls | deletion − null ↓ | insertion − null ↑ | reading |
+|---|---|---|---|---|---|---|---|---|
+| gradcam/decoder.stages.3 | 0.26 ± 0.06 | 0.13 ± 0.05 | 6/6 | -0.00 ± 0.00 | 1/6 | 0.02 ± 0.03 | 0.00 ± 0.00 | learned weights |
+| layercam/decoder.stages.0 | 0.26 ± 0.03 | 0.28 ± 0.06 | 6/6 | 0.15 ± 0.01 | 6/6 | 0.02 ± 0.11 | 0.07 ± 0.04 | image or architecture structure |
+| layercam/decoder.stages.1 | 0.26 ± 0.03 | 0.14 ± 0.06 | 6/6 | 0.10 ± 0.04 | 6/6 | -0.00 ± 0.13 | 0.06 ± 0.04 | image or architecture structure |
+| layercam/decoder.stages.2 | 0.21 ± 0.03 | 0.08 ± 0.03 | 6/6 | 0.05 ± 0.03 | 6/6 | -0.01 ± 0.12 | 0.06 ± 0.04 | image or architecture structure |
+| hirescam/decoder.stages.2 | 0.19 ± 0.03 | 0.05 ± 0.05 | 5/6 | 0.03 ± 0.03 | 6/6 | -0.02 ± 0.10 | 0.04 ± 0.07 | image or architecture structure |
+| integrated_gradients | 0.00 ± 0.00 | 0.00 ± 0.00 | 3/6 | -0.02 ± 0.01 | 0/6 | -0.01 ± 0.01 | -0.05 ± 0.03 | mostly location |
+| expected_gradients | 0.00 ± 0.00 | 0.01 ± 0.01 | 6/6 | -0.01 ± 0.01 | 1/6 | -0.19 ± 0.17 | 0.06 ± 0.01 | learned weights |
+| occlusion | 0.29 ± 0.04 | 0.41 ± 0.04 | 6/6 | -0.43 ± 0.07 | 0/6 | -0.12 ± 0.11 | 0.00 ± 0.01 | learned weights |
+| control: signed_distance | – | 0.00 ± 0.00 | 4/6 | – | – | -0.01 ± 0.00 | -0.00 ± 0.00 | should be about 0 |
+| control: random | – | -0.00 ± 0.00 | 1/6 | – | – | 0.00 ± 0.00 | -0.01 ± 0.01 | should be about 0 |
+
+### pancreas
+
+| ranking | location share | trained: gap − null | cases above all nulls | randomised weights: gap − null | cases above all nulls | deletion − null ↓ | insertion − null ↑ | reading |
+|---|---|---|---|---|---|---|---|---|
+| gradcam/decoder.stages.3 | 0.22 ± 0.04 | 0.07 ± 0.08 | 4/6 | -0.00 ± 0.03 | 3/6 | 0.00 ± 0.01 | 0.04 ± 0.02 | mostly location |
+| layercam/decoder.stages.0 | 0.23 ± 0.03 | 0.02 ± 0.02 | 4/6 | 0.01 ± 0.01 | 5/6 | 0.03 ± 0.04 | 0.10 ± 0.03 | mostly location |
+| layercam/decoder.stages.1 | 0.25 ± 0.03 | -0.00 ± 0.09 | 2/6 | 0.01 ± 0.01 | 5/6 | 0.02 ± 0.01 | 0.16 ± 0.03 | mostly location |
+| layercam/decoder.stages.2 | 0.24 ± 0.01 | 0.00 ± 0.15 | 4/6 | -0.04 ± 0.11 | 2/6 | 0.01 ± 0.01 | 0.15 ± 0.03 | mostly location |
+| hirescam/decoder.stages.2 | 0.04 ± 0.01 | 0.02 ± 0.07 | 3/6 | 0.07 ± 0.08 | 4/6 | 0.01 ± 0.01 | 0.19 ± 0.07 | mostly location |
+| integrated_gradients | 0.00 ± 0.00 | 0.10 ± 0.08 | 6/6 | -0.07 ± 0.04 | 0/6 | -0.08 ± 0.07 | 0.21 ± 0.06 | learned weights |
+| expected_gradients | 0.00 ± 0.00 | 0.28 ± 0.12 | 6/6 | -0.02 ± 0.04 | 1/6 | -0.16 ± 0.10 | 0.17 ± 0.05 | learned weights |
+| occlusion | 0.25 ± 0.06 | 0.23 ± 0.13 | 5/6 | -0.16 ± 0.08 | 0/6 | -0.00 ± 0.05 | 0.01 ± 0.05 | learned weights |
+| control: signed_distance | – | 0.00 ± 0.00 | 2/6 | – | – | 0.00 ± 0.00 | -0.00 ± 0.01 | should be about 0 |
+| control: random | – | -0.00 ± 0.02 | 2/6 | – | – | -0.01 ± 0.01 | -0.01 ± 0.01 | should be about 0 |
+
+
 ## Seg-Grad-CAM, HiResCAM and LayerCAM by layer (added after the first results)
 
 ### liver
