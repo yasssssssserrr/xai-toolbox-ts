@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+weights/
+data/
+runs/
+*.nii.gz
+scratch/
