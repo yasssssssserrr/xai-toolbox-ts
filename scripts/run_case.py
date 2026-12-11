@@ -13,7 +13,7 @@ from scipy.ndimage import gaussian_filter
 from xai_ts import context as ctx
 from xai_ts.attribution import OrganScore, grad_cam, integrated_gradients, occlusion
 from xai_ts.metrics import dice, importance_order, perturbation_curve, rank_corr, ssim
-from xai_ts.model import CLASS_IDS, load_predictor, preprocess
+from xai_ts.model import CLASS_IDS, default_device, load_predictor, preprocess
 from xai_ts.sanity import CASCADE, randomise_
 from xai_ts.volume import crop, patch_around
 
@@ -25,6 +25,7 @@ OCC_BLOCK = 16  # voxels = 48 mm at 3 mm spacing; box = organ bbox + half a bloc
 N_RANDOM_ORDERS = 5
 GRADCAM_LAYERS = {"gradcam_decoder": "decoder.stages.1", "gradcam_bottleneck": "encoder.stages.4"}
 N_CLASSES = 118
+DEVICE = default_device()
 
 
 def module(net: torch.nn.Module, name: str) -> torch.nn.Module:
@@ -33,7 +34,7 @@ def module(net: torch.nn.Module, name: str) -> torch.nn.Module:
 
 def predict(net: torch.nn.Module, x: np.ndarray) -> torch.Tensor:
     with torch.no_grad():
-        return net(torch.from_numpy(x)[None])[0]
+        return net(torch.from_numpy(x)[None].to(DEVICE))[0].cpu()
 
 
 def explain(score: OrganScore, xt: torch.Tensor, base: torch.Tensor, ig_steps: int) -> dict[str, np.ndarray]:
@@ -56,8 +57,8 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
         print(f"{case.name} {organ}: organ not predicted in the patch, skipped", flush=True)
         return
     score = OrganScore(net, c, mask)
-    xt = torch.from_numpy(x)[None, None]
-    base = torch.from_numpy(gaussian_filter(x, IG_BASELINE_BLUR_VOX).astype(np.float32))[None, None]
+    xt = torch.from_numpy(x)[None, None].to(DEVICE)
+    base = torch.from_numpy(gaussian_filter(x, IG_BASELINE_BLUR_VOX).astype(np.float32))[None, None].to(DEVICE)
 
     def seg_metrics(xp: np.ndarray) -> tuple[float, float]:
         logits = predict(net, xp[None])
@@ -65,7 +66,9 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
         return prob, dice(logits.argmax(0).numpy() == c, mask)
 
     res = {"case": case.name, "organ": organ, "class_id": c, "patch_slices": [[s.start, s.stop] for s in sl],
-           "mask_voxels": int(mask.sum()), "dice_pred_vs_gt": dice(mask, gt), "seed": SEED}
+           "mask_voxels": int(mask.sum()), "dice_pred_vs_gt": dice(mask, gt), "seed": SEED,
+           "device": torch.cuda.get_device_name(0) if DEVICE == "cuda" else "cpu",
+           "torch": torch.__version__, "cuda": torch.version.cuda}
 
     # 0. why a zero IG baseline fails here: the target score is ~invariant to input scaling
     with torch.no_grad():
@@ -76,7 +79,7 @@ def run(p, case: Path, organ: str, x_full: np.ndarray, gt_full: np.ndarray, out:
     maps = {k: grad_cam(score, module(net, layer), xt) for k, layer in GRADCAM_LAYERS.items()}
     maps["integrated_gradients"], res["ig_completeness_error"] = integrated_gradients(score, xt, base, IG_STEPS)
     # IG = (x - baseline) * mean path gradient; how much of its ranking the input term alone explains:
-    res["ig_vs_input_term_spearman"] = rank_corr(maps["integrated_gradients"], x - base.numpy()[0, 0])
+    res["ig_vs_input_term_spearman"] = rank_corr(maps["integrated_gradients"], x - base.cpu().numpy()[0, 0])
     zz, yy, xx = np.nonzero(mask)
     box = tuple(slice(max(0, lo - OCC_BLOCK // 2), min(n, hi + 1 + OCC_BLOCK // 2))
                 for lo, hi, n in zip((zz.min(), yy.min(), xx.min()), (zz.max(), yy.max(), xx.max()), x.shape))
@@ -145,7 +148,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=Path("runs"))
     a = ap.parse_args()
     torch.manual_seed(SEED)
-    p = load_predictor()
+    p = load_predictor(DEVICE)
     for case in a.cases:
         todo = [o for o in a.organs if not (a.out / f"{case.name}_{o}" / "results.json").exists()]
         if not todo:

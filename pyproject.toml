@@ -25,12 +25,21 @@ model = [
 [tool.uv]
 default-groups = ["dev", "torch", "model"]
 
+# local runs on Windows use the CUDA 13.2 build (RTX 50 series needs CUDA >= 12.8); CI on Linux stays on CPU
 [tool.uv.sources]
-torch = { index = "pytorch-cpu" }
+torch = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
 explicit = true
 
 [build-system]

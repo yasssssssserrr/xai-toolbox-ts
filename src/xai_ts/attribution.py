@@ -12,7 +12,8 @@ class OrganScore(nn.Module):
     def __init__(self, net: nn.Module, c: int, mask: np.ndarray) -> None:
         super().__init__()
         self.net, self.c = net, c
-        self.register_buffer("mask", torch.from_numpy(mask.astype(np.float32)))
+        device = next(net.parameters()).device
+        self.register_buffer("mask", torch.from_numpy(mask.astype(np.float32)).to(device))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return (self.net(x)[:, self.c] * self.mask).sum(dim=(1, 2, 3))
@@ -31,7 +32,7 @@ def grad_cam(score: OrganScore, layer: nn.Module, x: torch.Tensor) -> np.ndarray
     (g,) = torch.autograd.grad(s, a)
     cam = F.relu((g.mean(dim=(2, 3, 4), keepdim=True) * a).sum(1, keepdim=True))
     cam = F.interpolate(cam, size=x.shape[2:], mode="trilinear", align_corners=False)
-    return cam[0, 0].detach().numpy()
+    return cam[0, 0].detach().cpu().numpy()
 
 
 def integrated_gradients(score: OrganScore, x: torch.Tensor, baseline: torch.Tensor, n_steps: int) -> tuple[np.ndarray, float]:
@@ -43,7 +44,7 @@ def integrated_gradients(score: OrganScore, x: torch.Tensor, baseline: torch.Ten
                                                        return_convergence_delta=True)
     with torch.no_grad():
         gap = (score(x) - score(baseline)).abs().item()
-    return attr[0, 0].detach().numpy(), float(delta.abs().item() / max(gap, 1e-12))
+    return attr[0, 0].detach().cpu().numpy(), float(delta.abs().item() / max(gap, 1e-12))
 
 
 @torch.no_grad()

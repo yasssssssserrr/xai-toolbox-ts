@@ -1,6 +1,8 @@
 """Load the TotalSegmentator `--fast` network (nnU-Net v2, 3 mm, task 297) as a plain PyTorch module
 and preprocess a CT exactly as TotalSegmentator + nnU-Net do, so gradients can be taken on the input."""
 import os
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # required for deterministic cuBLAS
 import tempfile
 from pathlib import Path
 
@@ -24,8 +26,18 @@ SPACING_MM = 3.0
 CPU_THREADS = 6  # half the logical cores: leave room for other work on this machine
 
 
-def load_predictor(device: str = "cpu") -> nnUNetPredictor:
+def default_device() -> str:
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def load_predictor(device: str | None = None) -> nnUNetPredictor:
+    """nnU-Net predictor for the --fast model; `p.network` is the plain PyTorch module (eval mode)."""
+    device = device or default_device()
     torch.set_num_threads(CPU_THREADS)
+    # deterministic kernels where PyTorch has them (warn, do not fail, where it has none)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.use_deterministic_algorithms(True, warn_only=True)
     p = nnUNetPredictor(device=torch.device(device), use_mirroring=False, verbose=False, allow_tqdm=False)
     p.initialize_from_trained_model_folder(str(MODEL_DIR), use_folds=(0,), checkpoint_name="checkpoint_final.pth")
     p.network.eval()

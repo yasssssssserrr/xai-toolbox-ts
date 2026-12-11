@@ -20,8 +20,9 @@ def main() -> None:
     patch = tuple(p.configuration_manager.patch_size)
     sl = patch_around(gt.shape, np.argwhere(gt > 0).mean(0), patch)
     with torch.no_grad():
-        ours = p.network(torch.from_numpy(crop(x, sl))[None])[0].argmax(0).numpy()
-        full = p.predict_sliding_window_return_logits(torch.from_numpy(x)).argmax(0).numpy()
+        dev = next(p.network.parameters()).device
+        ours = p.network(torch.from_numpy(crop(x, sl))[None].to(dev))[0].argmax(0).cpu().numpy()
+        full = p.predict_sliding_window_return_logits(torch.from_numpy(x)).argmax(0).cpu().numpy()
     full, gt_p = crop(full, sl), crop(gt, sl)
     print(f"grid {gt.shape}, patch {patch}")
     for name, k in CLASS_IDS.items():
