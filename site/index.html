@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do explanations of TotalSegmentator explain the model?</title>
+<meta name="description" content="Sanity checks, faithfulness and context tests for saliency maps of the TotalSegmentator CT segmentation model.">
+<style>
+  :root {
+    --surface: #ffffff; --page: #f9f9f9; --ink: #191919; --ink-2: #666666; --rule: #e2e2e2;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --neutral: #8c8c8c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c; --rule: #333333;
+            --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --neutral: #7a7a7a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .5rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .5rem; }
+  h3 { font-size: 1rem; margin: 1.5rem 0 .4rem; }
+  p, li { max-width: 70ch; }
+  .muted { color: var(--ink-2); }
+  a { color: var(--s1); }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; }
+  label { font-weight: 600; margin-right: .5rem; }
+  select { font: inherit; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); min-height: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 4px; background: #000; }
+  figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .25rem; }
+  .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { color: var(--ink-2); font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  svg text { fill: var(--ink-2); font-size: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem; color: var(--ink-2); margin: .25rem 0; }
+  .legend span::before { content: ""; display: inline-block; width: 16px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 3px var(--dash, solid) var(--c); }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  #tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .5rem; font-size: .8rem; display: none; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Do explanations of TotalSegmentator explain the model?</h1>
+  <p>Heatmaps of a segmentation network can look convincing and still say little about the network
+  (<a href="https://arxiv.org/abs/1810.03292">Adebayo et al. 2018</a>). This page tests three explanation
+  methods for the <a href="https://github.com/wasserth/TotalSegmentator">TotalSegmentator</a> <code>--fast</code>
+  model on liver and pancreas: do the maps change when the weights are destroyed, do they point to voxels the
+  prediction depends on, and what does the model rely on?</p>
+  <p class="muted" id="scope"></p>
+
+  <h2>Results over all cases</h2>
+  <div id="summary"></div>
+
+  <h2>Explore one case</h2>
+  <div class="card">
+    <label for="pick">Case and organ</label><select id="pick"></select>
+    <p class="muted" id="caseinfo"></p>
+    <div class="grid" id="maps"></div>
+    <h3>Cascading weight randomisation</h3>
+    <p class="muted">Each row is one method. Left: trained network. Then layers are re-initialised cumulatively
+    from the output layer down to the first layer. A map that does not change does not depend on the weights.</p>
+    <div id="cascade"></div>
+    <h3>Deletion and insertion</h3>
+    <p class="muted">Mean predicted organ probability as the most important voxels are removed (deletion, lower is better)
+    or restored (insertion, higher is better), compared with random order. The x axis is the fraction of the
+    112×112×128 patch, in uneven steps.</p>
+    <div class="charts" id="curves"></div>
+    <h3>Context and robustness for this case</h3>
+    <div class="table-wrap" id="ctx"></div>
+  </div>
+
+  <h2>What this does and does not show</h2>
+  <ul>
+    <li>Few cases (see counts), one model (<code>--fast</code>, 3 mm), one centred patch per organ, CPU. Numbers describe these cases, not TotalSegmentator in general.</li>
+    <li>The cases are from the public test split of the TotalSegmentator dataset; they are very likely, but not confirmed, held out of the released weights. All come from Siemens scanners.</li>
+    <li>Removed voxels are set to the dataset mean intensity (about −50 HU). Other fill values can change deletion curves.</li>
+    <li>Not for clinical use.</li>
+  </ul>
+  <p class="muted">Code: MIT. Model: TotalSegmentator (Apache-2.0). Images derived from the TotalSegmentator dataset v2.0.1,
+  Wasserthal et al., Radiology: AI 2023, <a href="https://zenodo.org/records/10047292">CC BY 4.0</a>.</p>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const METHODS = ["gradcam_decoder", "gradcam_bottleneck", "integrated_gradients", "occlusion"];
+const NAMES = { gradcam_decoder: "Grad-CAM (decoder, 1/4 res.)", gradcam_bottleneck: "Grad-CAM (bottleneck, 1/16 res.)",
+  integrated_gradients: "Integrated Gradients", occlusion: "Occlusion (48 mm cubes)", random: "Random order" };
+const COLOR = { gradcam_decoder: "var(--s1)", gradcam_bottleneck: "var(--s2)", integrated_gradients: "var(--s3)", occlusion: "var(--s4)", random: "var(--neutral)" };
+const f2 = v => v.toFixed(2), pm = d => `${f2(d.mean)} ± ${f2(d.sd)}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tip = document.getElementById("tip");
+function showTip(e, text) { tip.textContent = text; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+function table(head, rows) {
+  return `<div class="table-wrap"><table><thead><tr>${head.map((h, i) => `<th${i ? ' class="num"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+}
+
+// line chart: series = [{key, label, values, dashed}], x positions = index
+function lineChart(title, xLabels, series, yMax = 1) {
+  const W = 340, H = 210, L = 36, R = 10, T = 22, B = 30, w = W - L - R, h = H - T - B;
+  const x = i => L + (i / (xLabels.length - 1)) * w, y = v => T + h - (v / yMax) * h;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" width="100%">`;
+  s += `<text x="${L}" y="14" style="font-weight:600;fill:var(--ink)">${esc(title)}</text>`;
+  for (const g of [0, .5, 1]) s += `<line x1="${L}" x2="${L + w}" y1="${y(g * yMax)}" y2="${y(g * yMax)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(g * yMax) + 4}" text-anchor="end">${g * yMax}</text>`;
+  xLabels.forEach((l, i) => { if (i % 2 === 0 || i === xLabels.length - 1) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${esc(l)}</text>`; });
+  for (const se of series) {
+    const pts = se.values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${COLOR[se.key]}" stroke-width="2" ${se.dashed ? 'stroke-dasharray="5 4"' : ""}/>`;
+    se.values.forEach((v, i) => s += `<circle cx="${x(i)}" cy="${y(v)}" r="9" fill="transparent" data-tip="${esc(se.label)} · ${esc(xLabels[i])}: ${f2(v)}"/>`);
+  }
+  return s + "</svg>";
+}
+function legend(keys) { return `<div class="legend">${keys.map(k => `<span style="--c:${COLOR[k]};${k === "random" ? "--dash:dashed" : ""}">${NAMES[k]}</span>`).join("")}</div>`; }
+function bindTips(root) {
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function renderSummary(S) {
+  let html = "";
+  for (const [organ, s] of Object.entries(S)) {
+    const F = s.faithfulness;
+    html += `<h3>${organ} — n = ${s.n_cases} cases</h3>`;
+    html += `<p class="muted">Prediction vs reference Dice ${pm(s.dice_pred_vs_gt)}. Integrated Gradients completeness error ${pm(s.ig_completeness_error)} (blurred baseline).</p>`;
+    html += table(["Method", "Deletion ↓", "beats random", "Insertion ↑", "beats random"],
+      METHODS.map(m => [NAMES[m], pm(F.deletion[m]), F.deletion[m].better_than_random, pm(F.insertion[m]), F.insertion[m].better_than_random])
+        .concat([[NAMES.random, pm(F.deletion.random), "", pm(F.insertion.random), ""]]));
+    const stages = Object.keys(s.sanity.gradcam_decoder);
+    const keys = Object.keys(s.sanity);
+    html += `<div class="charts"><div>${lineChart("Rank correlation with trained-model map", ["trained", ...stages.map(t => t.replace("seg_layers", "output"))],
+      keys.map(k => ({ key: k, label: NAMES[k], values: [1, ...stages.map(t => s.sanity[k][t].spearman.mean)] })))}${legend(keys)}
+      <p class="muted">Mean over ${s.n_cases} cases; layers randomised cumulatively from the output (left) to the input (right).</p></div><div>` +
+      table(["Method", "Other class as target, Spearman"], keys.map(k => [NAMES[k], pm(s.target_randomisation[k].spearman)])) +
+      table(["Input change", "Dice vs reference"], Object.entries(s.context).map(([k, v]) => [k.replaceAll("_", " "), pm(v)])) + "</div></div>";
+  }
+  const el = document.getElementById("summary"); el.innerHTML = html; bindTips(el);
+}
+
+function renderCase(c) {
+  document.getElementById("caseinfo").textContent = `Axial slice ${c.slice} through the ${c.organ} centre. Dice of the prediction vs reference: ${c.dice_pred_vs_gt.toFixed(3)}. Orange opacity = positive attribution, scaled to each map's 99.5th percentile.`;
+  const fig = (src, cap) => `<figure><img src="${src}" alt="${esc(cap.replace(/<[^>]+>/g, ""))}" loading="lazy" width="384" height="336"><figcaption>${cap}</figcaption></figure>`;
+  document.getElementById("maps").innerHTML = fig(c.images.ct, "CT (W400/L40)") +
+    fig(c.images.masks, `<span class="swatch" style="background:var(--s3)"></span>reference <span class="swatch" style="background:var(--s1)"></span>prediction`) +
+    METHODS.map(m => fig(c.images[m], NAMES[m])).join("");
+  document.getElementById("cascade").innerHTML = Object.entries(c.cascade).map(([m, row]) =>
+    `<p style="margin:.5rem 0 .25rem"><strong>${NAMES[m]}</strong></p><div class="strip">${row.map(r => fig(r.img, r.stage === "original" ? "trained" : `up to ${r.stage.replace("seg_layers", "output")}`)).join("")}</div>`).join("");
+  const xl = c.fractions.map(f => f === 0 ? "0" : f < .01 ? (f * 100).toFixed(1) + "%" : Math.round(f * 100) + "%");
+  const randomKeys = Object.keys(c.curves).filter(k => k.startsWith("random_"));
+  const rnd = mode => c.fractions.map((_, i) => randomKeys.reduce((a, k) => a + c.curves[k][mode][i], 0) / randomKeys.length);
+  const cur = document.getElementById("curves");
+  cur.innerHTML = ["deletion", "insertion"].map(mode => `<div>${lineChart(mode[0].toUpperCase() + mode.slice(1), xl,
+    METHODS.map(m => ({ key: m, label: NAMES[m], values: c.curves[m][mode] })).concat([{ key: "random", label: `Random order (mean of ${randomKeys.length})`, values: rnd(mode), dashed: true }]))}</div>`).join("") +
+    `<div style="grid-column:1/-1">${legend([...METHODS, "random"])}</div>`;
+  bindTips(cur);
+  document.getElementById("ctx").innerHTML = table(["Input change", "Dice vs reference", "Dice vs unperturbed prediction"],
+    Object.entries(c.context).map(([k, v]) => [k.replaceAll("_", " "), v.dice_vs_gt.toFixed(3), v.dice_vs_unperturbed.toFixed(3)]));
+}
+
+fetch("data.json").then(r => r.json()).then(D => {
+  const n = new Set(D.cases.map(c => c.case)).size;
+  document.getElementById("scope").textContent = `${n} CT cases × ${new Set(D.cases.map(c => c.organ)).size} organs. TotalSegmentator 2.18.0, --fast network, one organ-centred 112×112×128 patch (3 mm voxels).`;
+  renderSummary(D.summary);
+  const pick = document.getElementById("pick");
+  pick.innerHTML = D.cases.map((c, i) => `<option value="${i}">${c.case} · ${c.organ}</option>`).join("");
+  pick.addEventListener("change", () => renderCase(D.cases[+pick.value]));
+  renderCase(D.cases[0]);
+}).catch(e => { document.getElementById("summary").textContent = "Could not load data.json: " + e; });
+</script>
+</body>
+</html>
