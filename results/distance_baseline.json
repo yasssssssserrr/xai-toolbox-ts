@@ -1,0 +1,74 @@
+{
+ "s0013_liver": {
+  "deletion": 0.48643157921275815,
+  "insertion": 0.4326137900352954,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": false
+ },
+ "s0013_pancreas": {
+  "deletion": 0.09812406446861485,
+  "insertion": 0.45676688353220624,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0029_liver": {
+  "deletion": 0.31553623545915177,
+  "insertion": 0.3729864756273507,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0029_pancreas": {
+  "deletion": 0.0011924161853985487,
+  "insertion": 0.3863411363628175,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0038_liver": {
+  "deletion": 0.5089468540173436,
+  "insertion": 0.42374516195736317,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0038_pancreas": {
+  "deletion": 0.0015183278745827336,
+  "insertion": 0.3857043815983666,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0040_liver": {
+  "deletion": 0.5048538433168592,
+  "insertion": 0.4267861843111161,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0040_pancreas": {
+  "deletion": 0.005599430032938145,
+  "insertion": 0.3939393825001187,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0119_liver": {
+  "deletion": 0.5677370874013838,
+  "insertion": 0.3906996051470474,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0119_pancreas": {
+  "deletion": 0.038792904408881626,
+  "insertion": 0.2953901418174307,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ },
+ "s0235_liver": {
+  "deletion": 0.5000125281636162,
+  "insertion": 0.35219328105456454,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": false
+ },
+ "s0235_pancreas": {
+  "deletion": 1.1566345814434496e-05,
+  "insertion": 0.4786774790005034,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true
+ }
+}

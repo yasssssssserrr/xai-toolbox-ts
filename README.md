@@ -6,7 +6,7 @@ model ([Adebayo et al. 2018](https://arxiv.org/abs/1810.03292)). This project te
 for liver and pancreas instead of only showing heatmaps:
 
 1. **Sanity checks**: do the maps change when the weights are randomised, layer by layer, or when another class is explained?
-2. **Faithfulness**: does removing the voxels a map ranks highest hurt the prediction more than removing random voxels?
+2. **Faithfulness**: does removing the voxels a map ranks highest hurt the prediction more than removing random voxels, or voxels ranked only by their distance to the organ?
 3. **What the model relies on**: Dice when context around the organ is removed, or under noise, intensity and resolution changes.
 
 **Viewer:** `site/` (GitHub Pages) shows a CT slice, masks and every map side by side for each case, plus all numbers.
@@ -16,11 +16,34 @@ Not for clinical use.
 
 6 test-split CTs × 2 organs, mean ± SD over the 6 cases. Full tables: [results/results.md](results/results.md).
 
+**Headline: no tested Grad-CAM layer explains more than where the organ is.** The best layer, the last
+decoder stage, beats random order and passes the randomisation test, but ranking voxels only by their
+distance to the predicted organ does as well: the same on the pancreas and within 0.04 on the liver.
+
+**Grad-CAM by layer, against organ location.** Deletion ↓ / insertion ↑ as below; last column: Spearman
+with the trained-model map after all weights are randomised.
+
+| ranking | liver deletion ↓ | liver insertion ↑ | pancreas deletion ↓ | pancreas insertion ↑ | randomised (liver / pancreas) |
+|---|---|---|---|---|---|
+| Grad-CAM, decoder stage 0 (1/8 res.) | 0.70 ± 0.05 (6/6) | 0.26 ± 0.05 (0/6) | 0.36 ± 0.11 (6/6) | 0.34 ± 0.02 (5/6) | 0.00 / 0.13 |
+| Grad-CAM, decoder stage 1 (1/4 res., first draft) | 0.98 ± 0.00 (0/6) | 0.00 ± 0.00 (0/6) | 0.85 ± 0.09 (3/6) | 0.05 ± 0.08 (0/6) | 0.11 / 0.04 |
+| Grad-CAM, decoder stage 2 (1/2 res.) | 0.97 ± 0.01 (3/6) | 0.01 ± 0.01 (0/6) | 0.23 ± 0.16 (6/6) | 0.35 ± 0.07 (5/6) | 0.05 / 0.01 |
+| **Grad-CAM, decoder stage 3 (full res., before the output layer)** | 0.44 ± 0.03 (6/6) | 0.41 ± 0.02 (4/6) | 0.02 ± 0.04 (6/6) | 0.40 ± 0.04 (6/6) | −0.01 / −0.19 |
+| Grad-CAM, bottleneck (1/16 res.) | 0.82 ± 0.10 (6/6) | 0.16 ± 0.09 (0/6) | 0.87 ± 0.09 (2/6) | 0.07 ± 0.06 (0/6) | 0.09 / 0.07 |
+| **distance to organ (nearest first)** | 0.48 ± 0.09 (6/6) | 0.40 ± 0.03 (4/6) | 0.02 ± 0.04 (6/6) | 0.40 ± 0.06 (6/6) | – |
+| random order | 0.97 ± 0.01 | 0.33 ± 0.08 | 0.90 ± 0.04 | 0.21 ± 0.09 | – |
+
+Stage 3 vs distance, per case: liver deletion lower in 5/6 (by 0.05–0.11, higher by 0.13 in the sixth),
+liver insertion within ±0.07, pancreas within ±0.02 (deletion) and ±0.09 (insertion). Stage 3 maps
+correlate 0.90–0.98 (Spearman) with the organ's logit map. The tables below use stage 1, the layer of the
+first draft (see Methods).
+
 **Sanity checks.** Spearman rank correlation of each map with the trained-model map (1 = unchanged, 0 = no rank relation, negative = inverted ranking).
 
 | method | liver: all layers randomised | liver: other class | pancreas: all layers randomised | pancreas: other class |
 |---|---|---|---|---|
-| Grad-CAM, decoder | 0.11 ± 0.16 | −0.67 ± 0.04 | 0.04 ± 0.10 | 0.25 ± 0.46 |
+| Grad-CAM, decoder stage 1 | 0.11 ± 0.16 | −0.67 ± 0.04 | 0.04 ± 0.10 | 0.25 ± 0.46 |
+| Grad-CAM, decoder stage 3 | −0.01 ± 0.01 | 0.36 ± 0.05 | −0.19 ± 0.04 | 0.41 ± 0.07 |
 | Grad-CAM, bottleneck | 0.09 ± 0.11 | 0.14 ± 0.43 | 0.07 ± 0.12 | 0.08 ± 0.26 |
 | Integrated Gradients | 0.65 ± 0.05 | 0.73 ± 0.03 | 0.68 ± 0.04 | 0.74 ± 0.03 |
 | *IG's input term \|x − baseline\| alone* | *0.66 ± 0.05* | | *0.62 ± 0.05* | |
@@ -31,10 +54,11 @@ is better) or restored (insertion, higher is better); in brackets, the cases in 
 
 | method | liver deletion ↓ | liver insertion ↑ | pancreas deletion ↓ | pancreas insertion ↑ |
 |---|---|---|---|---|
-| Grad-CAM, decoder | 0.98 ± 0.00 (0/6) | 0.00 ± 0.00 (0/6) | 0.85 ± 0.09 (3/6) | 0.05 ± 0.08 (0/6) |
+| Grad-CAM, decoder stage 1 | 0.98 ± 0.00 (0/6) | 0.00 ± 0.00 (0/6) | 0.85 ± 0.09 (3/6) | 0.05 ± 0.08 (0/6) |
 | Grad-CAM, bottleneck | 0.82 ± 0.10 (6/6) | 0.16 ± 0.09 (0/6) | 0.87 ± 0.09 (2/6) | 0.07 ± 0.06 (0/6) |
 | Integrated Gradients | 0.92 ± 0.03 (6/6) | 0.48 ± 0.07 (5/6) | 0.70 ± 0.17 (6/6) | 0.52 ± 0.09 (6/6) |
 | Occlusion | 0.48 ± 0.03 (6/6) | 0.41 ± 0.01 (4/6) | 0.22 ± 0.05 (6/6) | 0.33 ± 0.06 (4/6) |
+| distance to organ | 0.48 ± 0.09 (6/6) | 0.40 ± 0.03 (4/6) | 0.02 ± 0.04 (6/6) | 0.40 ± 0.06 (6/6) |
 | random order | 0.97 ± 0.01 | 0.33 ± 0.08 | 0.90 ± 0.04 | 0.21 ± 0.09 |
 
 **Context and robustness.** Dice vs reference on the patch.
@@ -73,10 +97,18 @@ target score at 1% of the input intensity / at full intensity 1.000 ± 0.001 and
 
 | method | details |
 |---|---|
-| Seg-Grad-CAM, decoder | [Vinogradova et al. 2020](https://arxiv.org/abs/2002.11434) on `decoder.stages.1` (1/4 resolution), ReLU, trilinear upsampling |
+| Seg-Grad-CAM | [Vinogradova et al. 2020](https://arxiv.org/abs/2002.11434): channel weights = mean gradient of the target, ReLU (positive part), trilinear upsampling; on each of the 4 decoder stages (`scripts/gradcam_layers.py`) |
 | Seg-Grad-CAM, bottleneck | same on `encoder.stages.4` (1/16 resolution) |
+| distance to organ | baseline: voxels ranked by Euclidean distance to the predicted mask, nearest first, ties at random (`scripts/distance_baseline.py`) |
 | Integrated Gradients | Captum, 32 steps, **blurred-image baseline** (Gaussian σ = 15 mm), see below |
 | Occlusion | non-overlapping 48 mm cubes inside the organ's bounding box (+24 mm), filled with the dataset mean; drop of the target per voxel |
+
+**Which Grad-CAM layer.** The first draft used decoder stage 1 (1/4 resolution) as a compromise
+between resolution and semantics, and concluded that Grad-CAM is no better than random. That was a
+property of the layer: the conventional choice for segmentation is the last decoder stage before the
+output layer (stage 3), which behaves very differently. All four decoder stages and the bottleneck are
+now reported; the set of layers is fixed here, and no other variants were tried. The main runs and the
+viewer still show stage 1; the stage comparison reuses the saved patches, masks and random-order curves.
 
 **Why not a zero baseline for Integrated Gradients.** nnU-Net normalises every layer per instance, so
 the network is almost invariant to scaling the input: the target at 1% of the input intensity is
@@ -103,14 +135,17 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
 
 ## What the results do and do not show
 
-- **Passing the randomisation test does not make a map faithful.** Both Grad-CAM variants lose their
-  ranking when all weights are randomised (Spearman 0.04–0.11), as a model-dependent explanation should.
-  But restoring voxels in Grad-CAM order brings the organ back worse than random order in every case
-  (insertion 0/6 in all four Grad-CAM rows). Deletion is mixed: bottleneck Grad-CAM beats random for the
-  liver in 6/6 cases, the others in 0–3 of 6. Decoder Grad-CAM is positive in 99% of the patch, and none of
-  its top 1% voxels lie inside the organ or within 15 mm of it (results/results.md).
+- **Beating random order is a weak test here.** The model needs context, so any ranking that puts the
+  organ's surroundings first destroys the prediction quickly. Ranking voxels by distance to the organ
+  alone beats every random order in 12/12 deletion curves.
+- **Grad-CAM depends heavily on the layer, and its best layer adds nothing beyond location.** Stage 3
+  passes the randomisation test (Spearman about 0 after all weights are randomised) and beats random
+  order, but matches the distance baseline (table above). Its maps follow the organ's own logit map
+  (Spearman 0.90–0.98), so they largely restate the prediction. Stage 1, stage 2 (liver) and the
+  bottleneck restore the organ worse than every random order in insertion (0/6); stage 1 is positive in 99% of the patch and none of its top 1% voxels lie
+  within 15 mm of the organ. Passing the randomisation test did not imply faithfulness for any layer.
 - **Partial randomisation and another target can invert a map.** With only the output layer randomised,
-  or with another class as target, decoder Grad-CAM for the liver correlates about −0.66 with the original:
+  or with another class as target, stage-1 Grad-CAM for the liver correlates about −0.66 with the original:
   the ranking flips rather than vanishing. For the pancreas these values vary widely between cases
   (other class 0.25 ± 0.46).
 - **Integrated Gradients beats random order in most cases but mostly fails the randomisation test.** It
@@ -119,8 +154,10 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   trained-model maps, about as much as the input term |x − baseline| alone does (0.62–0.66). Much of an IG
   map's ranking is image structure, not model behaviour. Explaining another class over the same mask
   barely changes it either (0.73–0.74).
-- **Occlusion** gives the strongest deletion drop, but it uses the same perturbation (mean-value fill)
-  as the deletion test, so this agreement is partly by construction. Its maps are coarse (48 mm).
+- **Against organ location**, Integrated Gradients is worse on deletion (liver 0.92 vs 0.48, pancreas
+  0.70 vs 0.02) and better on insertion (0.48 vs 0.40, 0.52 vs 0.40). Occlusion equals location on liver
+  deletion (0.48) and is worse on the pancreas (0.22 vs 0.02); it also uses the same perturbation
+  (mean-value fill) as the deletion test, and its maps are coarse (48 mm).
 - **Context.** For these cases the model needs surrounding anatomy: with only the organ visible it
   segments nothing in either organ. The liver needs about 15 mm of context; the pancreas needs about
   60 mm, and removing the other predicted structures lowers pancreas Dice from 0.90 to 0.80. Masked
@@ -141,19 +178,24 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   initialised weights in the cascade differ between CPU and GPU, so those maps are only comparable in
   distribution.
 
-## Limits
+## Limitations and next steps
 
 - 6 cases, one model (`--fast`, 3 mm), one organ-centred patch per organ. The numbers describe these
   cases; they are not estimates for TotalSegmentator in general.
 - All cases come from Siemens scanners. The test split is very likely, but not confirmed by the authors,
   held out of the released weights ([docs/DATA.md](docs/DATA.md)).
-- Removed voxels are set to the dataset mean (about −50 HU), also used for padding where the patch
-  extends past the scan. Perturbed inputs are not re-clipped. Other fill values can change the curves.
+- Removed voxels are set to the dataset mean (0 after normalisation, about −50 HU), also used for padding
+  where the patch extends past the scan. Perturbed inputs are not re-clipped. Such inputs are out of
+  distribution, which can drive the curves as much as the ranking does; ROAD ([Rong et al. 2022](https://arxiv.org/abs/2202.00449))
+  reduces this with noisy linear imputation and was not used here. Other fill values can change the curves.
 - Integrated Gradients is only approximately complete (error reported above); occlusion is coarse (48 mm);
   the viewer shows positive attributions only.
 - Faithfulness is measured by removing voxels, which creates inputs the model never saw
   ([Hooker et al. 2019](https://arxiv.org/abs/1806.10758)).
 - Related work and what is new here: [docs/RELATED.md](docs/RELATED.md).
+- Next steps, not run: the full-resolution (1.5 mm) TotalSegmentator model, other open segmentation
+  models, and gradient-map variants such as HiResCAM ([Draelos & Carin 2020](https://arxiv.org/abs/2011.08891))
+  and LayerCAM (Jiang et al. 2021), each compared against the distance baseline.
 
 ## Reproduce
 
@@ -164,6 +206,9 @@ uv run python scripts/check_pipeline.py data/s0013
 uv run python scripts/run_case.py data/s0013 data/s0029 data/s0038 data/s0040 data/s0119 data/s0235  # ~40 min on an RTX 5060 Ti, ~5 h on CPU
 uv run python scripts/aggregate.py              # results/summary.json, results/results.md
 PYTHONPATH=scripts uv run python scripts/compare_devices.py runs/s0013_liver  # CPU vs GPU
+PYTHONPATH=scripts uv run python scripts/gradcam_layers.py     # Grad-CAM per decoder stage, ~25 min
+PYTHONPATH=scripts uv run python scripts/distance_baseline.py  # organ-distance baseline, ~5 min
+uv run python scripts/aggregate.py              # again, adds the layer table
 uv run python scripts/render_viewer.py          # site/data.json, site/img/
 uv run pytest
 ```

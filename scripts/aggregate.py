@@ -96,12 +96,49 @@ def markdown(summary: dict) -> str:
     return "\n".join(lines)
 
 
+def layers_markdown(summary: dict) -> str:
+    """Grad-CAM layer table: results/gradcam_layers.json (scripts/gradcam_layers.py), the bottleneck from the
+    main runs, the organ-distance baseline (scripts/distance_baseline.py) and random order."""
+    f, fd = OUT / "gradcam_layers.json", OUT / "distance_baseline.json"
+    if not (f.exists() and fd.exists()):
+        return ""
+    d, dist = json.loads(f.read_text()), json.loads(fd.read_text())
+    lines = ["", "## Grad-CAM by layer, against organ location", "",
+             "Decoder stage 0 is the deepest (1/8 resolution), stage 3 the last before the output layer (full "
+             "resolution). Deletion/insertion: mean organ probability over the interior steps, in brackets the cases "
+             "better than all 5 random orders. *Distance to organ* ranks voxels by distance to the predicted mask "
+             "(nearest first): a map that only knows where the organ is. Sanity: Spearman with the trained-model map.", ""]
+    for organ, s in summary.items():
+        rs = [v for k, v in d.items() if k.endswith("_" + organ)]
+        ds = [v for k, v in dist.items() if k.endswith("_" + organ)]
+        n, fa, bn = len(rs), s["faithfulness"], "gradcam_bottleneck"
+        cnt = lambda xs, k: f"{sum(x[k] for x in xs)}/{len(xs)}"
+        lines += [f"### {organ} (n={n})", "",
+                  "| ranking | deletion ↓ | insertion ↑ | top 1% in organ | top 1% within 15 mm "
+                  "| output layer randomised | all layers randomised | other class |", "|---|---|---|---|---|---|---|---|"]
+        for L in [k for k in rs[0] if k.startswith("decoder.")]:
+            g = lambda k: fmt(ms([r[L][k] for r in rs]))
+            casc = lambda i: fmt(ms([r[L]["cascade"][i]["spearman"] for r in rs]))
+            lines.append(f"| Grad-CAM {L} | {g('deletion')} ({cnt([r[L] for r in rs], 'del_beats_all_random')}) "
+                         f"| {g('insertion')} ({cnt([r[L] for r in rs], 'ins_beats_all_random')}) "
+                         f"| {g('top1pct_in_organ')} | {g('top1pct_within_15mm')} | {casc(0)} | {casc(-1)} | {g('other_class_spearman')} |")
+        san = s["sanity"][bn]; st = list(san)
+        lines.append(f"| Grad-CAM encoder.stages.4 (bottleneck) | {fmt(fa['deletion'][bn])} ({fa['deletion'][bn]['better_than_random']}) "
+                     f"| {fmt(fa['insertion'][bn])} ({fa['insertion'][bn]['better_than_random']}) "
+                     f"| {fmt(s['top1pct'][bn]['in_organ'])} | {fmt(s['top1pct'][bn]['within_15mm'])} "
+                     f"| {fmt(san[st[0]]['spearman'])} | {fmt(san[st[-1]]['spearman'])} | {fmt(s['target_randomisation'][bn]['spearman'])} |")
+        lines.append(f"| distance to organ | {fmt(ms([x['deletion'] for x in ds]))} ({cnt(ds, 'del_beats_all_random')}) "
+                     f"| {fmt(ms([x['insertion'] for x in ds]))} ({cnt(ds, 'ins_beats_all_random')}) | | | | | |")
+        lines.append(f"| random order | {fmt(fa['deletion']['random'])} | {fmt(fa['insertion']['random'])} | | | | | |")
+        lines.append("")
+    return "\n".join(lines)
+
 def main() -> None:
     rs = [json.loads(p.read_text()) for p in sorted(RUNS.glob("*/results.json"))]
     summary = {o: summarise([r for r in rs if r["organ"] == o]) for o in sorted({r["organ"] for r in rs})}
     OUT.mkdir(exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    (OUT / "results.md").write_text(markdown(summary), encoding="utf-8")
+    (OUT / "results.md").write_text(markdown(summary) + layers_markdown(summary), encoding="utf-8")
     print(f"wrote {OUT}/results.md")
 
 

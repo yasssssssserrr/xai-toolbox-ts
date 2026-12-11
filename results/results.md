@@ -103,3 +103,31 @@ Context and robustness, Dice vs reference:
 | shift_+100HU | 0.90 ± 0.04 |
 | resolution_x2 | 0.86 ± 0.04 |
 | resolution_x3 | 0.75 ± 0.07 |
+
+## Grad-CAM by layer, against organ location
+
+Decoder stage 0 is the deepest (1/8 resolution), stage 3 the last before the output layer (full resolution). Deletion/insertion: mean organ probability over the interior steps, in brackets the cases better than all 5 random orders. *Distance to organ* ranks voxels by distance to the predicted mask (nearest first): a map that only knows where the organ is. Sanity: Spearman with the trained-model map.
+
+### liver (n=6)
+
+| ranking | deletion ↓ | insertion ↑ | top 1% in organ | top 1% within 15 mm | output layer randomised | all layers randomised | other class |
+|---|---|---|---|---|---|---|---|
+| Grad-CAM decoder.stages.0 | 0.70 ± 0.05 (6/6) | 0.26 ± 0.05 (0/6) | 0.02 ± 0.01 | 0.08 ± 0.04 | -0.68 ± 0.06 | -0.00 ± 0.09 | 0.23 ± 0.19 |
+| Grad-CAM decoder.stages.1 | 0.98 ± 0.00 (0/6) | 0.00 ± 0.00 (0/6) | 0.00 ± 0.00 | 0.00 ± 0.01 | -0.66 ± 0.05 | 0.11 ± 0.16 | -0.67 ± 0.04 |
+| Grad-CAM decoder.stages.2 | 0.97 ± 0.01 (3/6) | 0.01 ± 0.01 (0/6) | 0.01 ± 0.01 | 0.08 ± 0.05 | -0.38 ± 0.24 | 0.05 ± 0.11 | 0.10 ± 0.31 |
+| Grad-CAM decoder.stages.3 | 0.44 ± 0.03 (6/6) | 0.41 ± 0.02 (4/6) | 0.91 ± 0.01 | 0.98 ± 0.01 | 0.10 ± 0.03 | -0.01 ± 0.01 | 0.36 ± 0.05 |
+| Grad-CAM encoder.stages.4 (bottleneck) | 0.82 ± 0.10 (6/6) | 0.16 ± 0.09 (0/6) | 0.09 ± 0.10 | 0.16 ± 0.15 | -0.56 ± 0.14 | 0.09 ± 0.11 | 0.14 ± 0.43 |
+| distance to organ | 0.48 ± 0.09 (6/6) | 0.40 ± 0.03 (4/6) | | | | | |
+| random order | 0.97 ± 0.01 | 0.33 ± 0.08 | | | | | |
+
+### pancreas (n=6)
+
+| ranking | deletion ↓ | insertion ↑ | top 1% in organ | top 1% within 15 mm | output layer randomised | all layers randomised | other class |
+|---|---|---|---|---|---|---|---|
+| Grad-CAM decoder.stages.0 | 0.36 ± 0.11 (6/6) | 0.34 ± 0.02 (5/6) | 0.06 ± 0.03 | 0.24 ± 0.10 | -0.15 ± 0.26 | 0.13 ± 0.09 | 0.72 ± 0.08 |
+| Grad-CAM decoder.stages.1 | 0.85 ± 0.09 (3/6) | 0.05 ± 0.08 (0/6) | 0.00 ± 0.00 | 0.01 ± 0.01 | 0.22 ± 0.38 | 0.04 ± 0.10 | 0.25 ± 0.46 |
+| Grad-CAM decoder.stages.2 | 0.23 ± 0.16 (6/6) | 0.35 ± 0.07 (5/6) | 0.11 ± 0.06 | 0.22 ± 0.14 | 0.11 ± 0.05 | 0.01 ± 0.08 | 0.30 ± 0.11 |
+| Grad-CAM decoder.stages.3 | 0.02 ± 0.04 (6/6) | 0.40 ± 0.04 (6/6) | 0.16 ± 0.04 | 0.54 ± 0.06 | -0.30 ± 0.06 | -0.19 ± 0.04 | 0.41 ± 0.07 |
+| Grad-CAM encoder.stages.4 (bottleneck) | 0.87 ± 0.09 (2/6) | 0.07 ± 0.06 (0/6) | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.26 ± 0.48 | 0.07 ± 0.12 | 0.08 ± 0.26 |
+| distance to organ | 0.02 ± 0.04 (6/6) | 0.40 ± 0.06 (6/6) | | | | | |
+| random order | 0.90 ± 0.04 | 0.21 ± 0.09 | | | | | |

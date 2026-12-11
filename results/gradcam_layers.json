@@ -1,0 +1,2714 @@
+{
+ "s0013_liver": {
+  "decoder.stages.0": {
+   "deletion": 0.631208773829611,
+   "insertion": 0.3340296513505204,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.028400597907324365,
+   "top1pct_within_15mm": 0.11964374688589935,
+   "positive_fraction": 0.20232780612244897,
+   "spearman_vs_mask": 0.3414777196367088,
+   "spearman_vs_logit": 0.40842477697194757,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.6265481839926732
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.6422143643764315
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.5646415225355447
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.3734893841560339
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.35384772210561366
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.13892915422336263
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.3898721332038925
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.3385306731942343
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.22618539244360591
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.019508236005762167
+    }
+   ],
+   "other_class_spearman": 0.3958210804053549
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9852016038364835,
+   "insertion": 1.8699508464692195e-06,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.021736422521175885,
+   "positive_fraction": 0.9950573979591837,
+   "spearman_vs_mask": -0.19810569920890758,
+   "spearman_vs_logit": -0.34278898666928986,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.7009682764163915
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.5793420148437535
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.6165023934625764
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.01210557092883143
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.16694950071658146
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.21888395894734128
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.20166334428504365
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.1822061468157633
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.03430682261891155
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.004496348358402307
+    }
+   ],
+   "other_class_spearman": -0.6326279872745119
+  },
+  "decoder.stages.2": {
+   "deletion": 0.9753484659724765,
+   "insertion": 0.0017780968269759713,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0011210762331838565,
+   "top1pct_within_15mm": 0.0634653712007972,
+   "positive_fraction": 0.9740837252869898,
+   "spearman_vs_mask": -0.19675056581542372,
+   "spearman_vs_logit": -0.508857514936154,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.5622606955821096
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.13540318489211134
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.25939418615439075
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.17725661431116685
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.17001404726081512
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.1735818968640631
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.1462849133134077
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.09641302624459022
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.004128544182956489
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.06981373244733673
+    }
+   ],
+   "other_class_spearman": -0.21209848248132013
+  },
+  "decoder.stages.3": {
+   "deletion": 0.3783367083938764,
+   "insertion": 0.4309591783445408,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.8918784255107125,
+   "top1pct_within_15mm": 0.9621325361235675,
+   "positive_fraction": 0.6754629952566964,
+   "spearman_vs_mask": 0.2759176335766114,
+   "spearman_vs_logit": 0.982760590233238,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.09978524186174821
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.0725550580396587
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.02240557712675637
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.03427837119731081
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.035024024781240844
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.03548933595557787
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.032573770421838205
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.02681468757293682
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.005254826161775965
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.005203208690059123
+    }
+   ],
+   "other_class_spearman": 0.4142938591198415
+  },
+  "random": {
+   "deletion": 0.9784756051169502,
+   "insertion": 0.42877048644601806
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9851896365483602,
+   "insertion": 2.0819522113850715e-06
+  }
+ },
+ "s0013_pancreas": {
+  "decoder.stages.0": {
+   "deletion": 0.35326886935535806,
+   "insertion": 0.36728980971707237,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.10563029397110114,
+   "top1pct_within_15mm": 0.32318136522172397,
+   "positive_fraction": 0.35873724489795916,
+   "spearman_vs_mask": 0.08134192445447687,
+   "spearman_vs_logit": 0.23747883349940405,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.2045896608645033
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.44264544559336155
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.16668959929720947
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.4649764074997909
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.1774223742396169
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.46689084245006773
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.6178513731773735
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.209682886868199
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.33273396210301304
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.03225565524622178
+    }
+   ],
+   "other_class_spearman": 0.7315466556915853
+  },
+  "decoder.stages.1": {
+   "deletion": 0.8324751721488105,
+   "insertion": 0.013036481628731188,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.00429745889387145,
+   "top1pct_within_15mm": 0.01289237668161435,
+   "positive_fraction": 0.9926857461734694,
+   "spearman_vs_mask": 0.006869647547676222,
+   "spearman_vs_logit": -0.3295957626280206,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.46874471330976464
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.42061114529332855
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.05236479735919974
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.27122382307063714
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.31371047559813575
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.4213259351556393
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.30519744906445856
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.3029881052517124
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.07801175514883617
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.1615497575177425
+    }
+   ],
+   "other_class_spearman": 0.6321639308541744
+  },
+  "decoder.stages.2": {
+   "deletion": 0.4415252929338858,
+   "insertion": 0.44213012191984413,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.06838565022421525,
+   "top1pct_within_15mm": 0.11702790234180369,
+   "positive_fraction": 0.7360329141422194,
+   "spearman_vs_mask": 0.07222718582217637,
+   "spearman_vs_logit": -0.11663540803127247,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.1622418029319958
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.20085719506094205
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.006561438021534557
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.05264163419681067
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.07675673287257165
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.08190503787682205
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.07994937335212955
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.06871792709638708
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.007666980992736725
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.042469496494117666
+    }
+   ],
+   "other_class_spearman": 0.12279328036643798
+  },
+  "decoder.stages.3": {
+   "deletion": 0.11394211655291775,
+   "insertion": 0.46714895963668823,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.17980817140009966,
+   "top1pct_within_15mm": 0.5409815645241655,
+   "positive_fraction": 0.43256051199776785,
+   "spearman_vs_mask": 0.08116378266740432,
+   "spearman_vs_logit": 0.9040417781786712,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.3633303941865906
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.09002964891111563
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.04569203598386844
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.06363937509151325
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.0635777444446327
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.06204152793359066
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.060754883003525655
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.05563442866715995
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.016590226836654787
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.1554124516472513
+    }
+   ],
+   "other_class_spearman": 0.5114507579492444
+  },
+  "random": {
+   "deletion": 0.9538344502449035,
+   "insertion": 0.3409185583716362
+  },
+  "check_saved_stage1": {
+   "deletion": 0.8327949576907687,
+   "insertion": 0.01317776838304867
+  }
+ },
+ "s0029_liver": {
+  "decoder.stages.0": {
+   "deletion": 0.7157521429989073,
+   "insertion": 0.25379874143336334,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0029272546088689585,
+   "top1pct_within_15mm": 0.042974588938714496,
+   "positive_fraction": 0.29017857142857145,
+   "spearman_vs_mask": 0.2784025738653487,
+   "spearman_vs_logit": 0.48216885180421976,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.7097612564704093
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.7064041895266434
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.580641742040387
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.379299230750294
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.5359181941612895
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.35277722279563073
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.6078950966962321
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.2201640608018101
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.020503847567995042
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.02548733693171883
+    }
+   ],
+   "other_class_spearman": -0.047648727463005525
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9764761792288886,
+   "insertion": 3.239424095829628e-05,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0,
+   "positive_fraction": 0.9838667889030612,
+   "spearman_vs_mask": -0.1726505384651326,
+   "spearman_vs_logit": -0.4825480472314047,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.5979705510618545
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.6383470108924565
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.576491822561777
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.2593240849382148
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.36439966579092165
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.5504933658344625
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.2881015653071856
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.054387177652892076
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.02084574945334491
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.30165042772290046
+    }
+   ],
+   "other_class_spearman": -0.6773821744066039
+  },
+  "decoder.stages.2": {
+   "deletion": 0.9725457297431098,
+   "insertion": 0.00032278640306642446,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0028649725959143,
+   "top1pct_within_15mm": 0.05879422022919781,
+   "positive_fraction": 0.9737224968112245,
+   "spearman_vs_mask": -0.17976007667050295,
+   "spearman_vs_logit": -0.5627584275989014,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.08861127773731144
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.10998096164964753
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.07747356290635975
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.12166263509084177
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.11949654201690302
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.07520650578886619
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.09468853930662126
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.12235252229915522
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.13190474061693386
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.009718887680052772
+    }
+   ],
+   "other_class_spearman": 0.4233514103068895
+  },
+  "decoder.stages.3": {
+   "deletion": 0.44488423380836495,
+   "insertion": 0.4035318427624095,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.9135525660189338,
+   "top1pct_within_15mm": 0.9757722969606377,
+   "positive_fraction": 0.5582823461415817,
+   "spearman_vs_mask": 0.31717469115829866,
+   "spearman_vs_logit": 0.9559364451308722,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.10309722978684435
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.10047089061928416
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.03889165619343571
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.04537980427055748
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.044920073557438066
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.04804204605320295
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.04244046841370173
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.0365918982668804
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.005276019143475309
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.000395463776872322
+    }
+   ],
+   "other_class_spearman": 0.3128189162853945
+  },
+  "random": {
+   "deletion": 0.9529666741689045,
+   "insertion": 0.26870925402888834
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9764750202496847,
+   "insertion": 3.1739381447797775e-05
+  }
+ },
+ "s0029_pancreas": {
+  "decoder.stages.0": {
+   "deletion": 0.34848021138005425,
+   "insertion": 0.34156675460760905,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.05075984055804684,
+   "top1pct_within_15mm": 0.2834454409566517,
+   "positive_fraction": 0.43638392857142855,
+   "spearman_vs_mask": 0.06588293611099998,
+   "spearman_vs_logit": 0.09211082919804983,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.2097422183992353
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.8865568434939474
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.5553305615525111
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.21695631088324796
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.6111367323867052
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.15963447025758873
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.46915928588161765
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.48344139275130676
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.2289560027877719
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.02470582708368318
+    }
+   ],
+   "other_class_spearman": 0.6635323673616352
+  },
+  "decoder.stages.1": {
+   "deletion": 0.7984540285542607,
+   "insertion": 0.06668132057318814,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0,
+   "positive_fraction": 0.9755859375,
+   "spearman_vs_mask": 0.01856633456477308,
+   "spearman_vs_logit": -0.18205278507308495,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.318493718576058
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.24932248112277758
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.014455401102444457
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.14306955548519534
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.16186465347109288
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.09966709771522235
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.18012268904211523
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.04790483598155529
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.12389250296894419
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.10892277015840861
+    }
+   ],
+   "other_class_spearman": -0.3742559161851352
+  },
+  "decoder.stages.2": {
+   "deletion": 0.14561970218195272,
+   "insertion": 0.35810266269577873,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.1279895366218236,
+   "top1pct_within_15mm": 0.30723716990533134,
+   "positive_fraction": 0.8115894551179847,
+   "spearman_vs_mask": 0.06259764139039567,
+   "spearman_vs_logit": -0.04606391818153782,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.01680881396745576
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.24122959297129845
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.052569055990459905
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.07264231846355348
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.021676251634435935
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.05754376849254007
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.049180567070938014
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.041440344720499005
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.005010184776705928
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.010991994602087685
+    }
+   ],
+   "other_class_spearman": 0.3503220677908559
+  },
+  "decoder.stages.3": {
+   "deletion": 0.0021644147800781526,
+   "insertion": 0.37719152122735977,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.1313527653213752,
+   "top1pct_within_15mm": 0.5353761833582461,
+   "positive_fraction": 0.500999606385523,
+   "spearman_vs_mask": 0.06702706242088101,
+   "spearman_vs_logit": 0.9358141946821215,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.2684648899092797
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.057686926048118044
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.018768615204112677
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.022453770750840898
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.025075260657650717
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.02757393229825723
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.024278991546773113
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.014520235740184503
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.021749823112999556
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.17866042410109959
+    }
+   ],
+   "other_class_spearman": 0.40418936232733044
+  },
+  "random": {
+   "deletion": 0.901039104991489,
+   "insertion": 0.17580182590320276
+  },
+  "check_saved_stage1": {
+   "deletion": 0.7984807035989232,
+   "insertion": 0.06644693735898917
+  }
+ },
+ "s0038_liver": {
+  "decoder.stages.0": {
+   "deletion": 0.7078631706535816,
+   "insertion": 0.2475989477502134,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.01619332336821126,
+   "top1pct_within_15mm": 0.0645241654210264,
+   "positive_fraction": 0.24027423469387754,
+   "spearman_vs_mask": 0.29792742303796593,
+   "spearman_vs_logit": 0.3823955905203356,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.669002481226185
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.6749325464447449
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.4349134932118378
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.3551151102541625
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.07554911509579883
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.45833200637546545
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.5701283833339255
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.48632453064770365
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.15749982695573944
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.1515281258651546
+    }
+   ],
+   "other_class_spearman": 0.3871978445801408
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9822387364175584,
+   "insertion": 0.0017133640005421369,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0,
+   "positive_fraction": 0.9961734693877551,
+   "spearman_vs_mask": -0.2532461612989387,
+   "spearman_vs_logit": -0.40858784358848593,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.6485279559107622
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.5731921912497087
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.6112199298451501
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.11149118217019059
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.2391951939612031
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.21429037209190924
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.025926098663789837
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.34046528826008754
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.02360799558972473
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.132952998524335
+    }
+   ],
+   "other_class_spearman": -0.621458280637964
+  },
+  "decoder.stages.2": {
+   "deletion": 0.9690564473470052,
+   "insertion": 0.0006413006259248297,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0008096661684105631,
+   "top1pct_within_15mm": 0.04035874439461883,
+   "positive_fraction": 0.9656110491071429,
+   "spearman_vs_mask": -0.22508860848229587,
+   "spearman_vs_logit": -0.5640802767045956,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.4885068302784908
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.2617563588520575
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.26042035358962196
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.10143083053047336
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.08530437741805143
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.09960588549893389
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.07583770998177038
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.07468441923199068
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.015133974936930174
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.16084697792245226
+    }
+   ],
+   "other_class_spearman": -0.020425147381570797
+  },
+  "decoder.stages.3": {
+   "deletion": 0.45946152996399153,
+   "insertion": 0.4202307926284303,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.9247633283507724,
+   "top1pct_within_15mm": 0.9724713502740409,
+   "positive_fraction": 0.6172491579639668,
+   "spearman_vs_mask": 0.3163366501085811,
+   "spearman_vs_logit": 0.9715594103726027,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.05057983650341505
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.08457620632008137
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.02231733450543195
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.034100912024021234
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.030005160970877673
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.03316385905548439
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.028229613710953796
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.02562892702672708
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.01959975523359115
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.015278410955635108
+    }
+   ],
+   "other_class_spearman": 0.32411546866035473
+  },
+  "random": {
+   "deletion": 0.9655343479580349,
+   "insertion": 0.25950044900966823
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9822363058725992,
+   "insertion": 0.0017550372717639521
+  }
+ },
+ "s0038_pancreas": {
+  "decoder.stages.0": {
+   "deletion": 0.2219457413138068,
+   "insertion": 0.32711464166641235,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.09933981066268062,
+   "top1pct_within_15mm": 0.3474090682610862,
+   "positive_fraction": 0.2149234693877551,
+   "spearman_vs_mask": 0.09142433253928117,
+   "spearman_vs_logit": 0.2348186254717912,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.022889395601492765
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.3453929953362526
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.32878907289773046
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.2563308443013803
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.21148887967323665
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.5113163476089436
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.3410781420306286
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.08031987659487076
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.0530861772659084
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.18960113878369647
+    }
+   ],
+   "other_class_spearman": 0.6717523845432682
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9205357763502333,
+   "insertion": 5.328531025049544e-14,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0010587942202291978,
+   "positive_fraction": 0.992546237244898,
+   "spearman_vs_mask": -0.05207236901311969,
+   "spearman_vs_logit": -0.3207456307789972,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.6421540163170515
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.6108522755223859
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.006902958256523635
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.37716899372699075
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.106682001684982
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.10793305362505369
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.030163597535032515
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.4132018544659195
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.15423698813392844
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.10145557719098709
+    }
+   ],
+   "other_class_spearman": 0.7674792852579775
+  },
+  "decoder.stages.2": {
+   "deletion": 0.24152405872065982,
+   "insertion": 0.2480616228139196,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.093796711509716,
+   "top1pct_within_15mm": 0.13851519681116092,
+   "positive_fraction": 0.7894984654017857,
+   "spearman_vs_mask": 0.0659447548884701,
+   "spearman_vs_logit": -0.33282300875257415,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.10590656160601525
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.30286710787298154
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.04418000396487427
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.10118609960972759
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.07170137717031265
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.09060148930204302
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.10872661275070925
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.04351523340210295
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.0014782140567344418
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.1018166355195465
+    }
+   ],
+   "other_class_spearman": 0.44171527933714405
+  },
+  "decoder.stages.3": {
+   "deletion": 0.004236786594956852,
+   "insertion": 0.35318735241889954,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.14978824115595415,
+   "top1pct_within_15mm": 0.55200548081714,
+   "positive_fraction": 0.46872135084502553,
+   "spearman_vs_mask": 0.07264266544643913,
+   "spearman_vs_logit": 0.921977700764054,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.29596342835155187
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.06766246871024327
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.018968011475122896
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.01848282555502977
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.01699812856297894
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.02001460511949553
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.015941207528272636
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.011389644439479943
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.01764728473442816
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.23147975506005083
+    }
+   ],
+   "other_class_spearman": 0.3828404894673373
+  },
+  "random": {
+   "deletion": 0.8478685869110956,
+   "insertion": 0.12806236024547613
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9204797678523593,
+   "insertion": 4.808526065549993e-14
+  }
+ },
+ "s0040_liver": {
+  "decoder.stages.0": {
+   "deletion": 0.7160221731497182,
+   "insertion": 0.26121348142625317,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.024040857000498256,
+   "top1pct_within_15mm": 0.10426008968609865,
+   "positive_fraction": 0.34199617346938777,
+   "spearman_vs_mask": 0.2578434576396703,
+   "spearman_vs_logit": 0.4399806651225178,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.7900712155070443
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.7753663462865938
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.5929761538231584
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.2862102032976457
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.46374496464484677
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.07512261187334114
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.6285126542508023
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.4454391146869668
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.12565144118935698
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.0908994161375842
+    }
+   ],
+   "other_class_spearman": 0.24012183737452664
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9833042754067315,
+   "insertion": 1.514444738589123e-08,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0011210762331838565,
+   "positive_fraction": 0.9894172512755102,
+   "spearman_vs_mask": -0.19326216891576886,
+   "spearman_vs_logit": -0.4596224045328497,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.6140274941078151
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.5989453697675469
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.41746184166627887
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.22472561211888853
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.309020436989612
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.4711867338146773
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.3194334182521104
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.031089153748272442
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.013246986580409764
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.15395365222905844
+    }
+   ],
+   "other_class_spearman": -0.6521267670933275
+  },
+  "decoder.stages.2": {
+   "deletion": 0.9725970890786912,
+   "insertion": 0.006012665269735623,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.019307424015944194,
+   "top1pct_within_15mm": 0.10301444942700548,
+   "positive_fraction": 0.9888641980229592,
+   "spearman_vs_mask": -0.19330575712574485,
+   "spearman_vs_logit": -0.5019740841857767,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.32237315963003554
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.17590356023558013
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.23081141460156188
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.2045106255464292
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.178842076732083
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.1807437904537726
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.15583029524510153
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.1519676251295488
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.11913717758186183
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.075233400555798
+    }
+   ],
+   "other_class_spearman": 0.4168686484210186
+  },
+  "decoder.stages.3": {
+   "deletion": 0.43196786637448287,
+   "insertion": 0.4233003457443989,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.9168535127055306,
+   "top1pct_within_15mm": 0.9873567513702043,
+   "positive_fraction": 0.6109818439094388,
+   "spearman_vs_mask": 0.30649906750430317,
+   "spearman_vs_logit": 0.9701174611467654,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.08069542624129482
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.09727321225809672
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.041929805626859024
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.048378509512233374
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.04803513610956595
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.04947058517208715
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.04530794584661583
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.03904966624574273
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.012696684858086699
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.002889460546647587
+    }
+   ],
+   "other_class_spearman": 0.3038433910379283
+  },
+  "random": {
+   "deletion": 0.9733434094323054,
+   "insertion": 0.2718921344876509
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9833024011717902,
+   "insertion": 1.712652882027225e-08
+  }
+ },
+ "s0040_pancreas": {
+  "decoder.stages.0": {
+   "deletion": 0.4838908093267034,
+   "insertion": 0.32915963729222614,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.013203786746387643,
+   "top1pct_within_15mm": 0.08507722969606378,
+   "positive_fraction": 0.3080357142857143,
+   "spearman_vs_mask": 0.08529529610576378,
+   "spearman_vs_logit": -0.03171348548201313,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.4102647223465692
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.8044135151600672
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.43877584706340617
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.5360762464338027
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.407294799761078
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.47375378819246006
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.5438550473447602
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.4754148348712729
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.26732002354009876
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.098137982029158
+    }
+   ],
+   "other_class_spearman": 0.7411986842798824
+  },
+  "decoder.stages.1": {
+   "deletion": 0.913637657960256,
+   "insertion": 3.056355393865811e-09,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0027404085700049826,
+   "positive_fraction": 0.9990234375,
+   "spearman_vs_mask": -0.03493635062315348,
+   "spearman_vs_logit": -0.237813728400145,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.3919037263693128
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.3099590345580605
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.01926273896973973
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.15968731440663322
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.1646314739126523
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.2600086184396573
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.22013581677983002
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.1767667491437229
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.12283652851594595
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.016556252926683182
+    }
+   ],
+   "other_class_spearman": 0.38288096157463536
+  },
+  "decoder.stages.2": {
+   "deletion": 0.044063672817531874,
+   "insertion": 0.3601934057142999,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.1819880418535127,
+   "top1pct_within_15mm": 0.36241903338315895,
+   "positive_fraction": 0.842902981505102,
+   "spearman_vs_mask": 0.07537883125417759,
+   "spearman_vs_logit": 0.0031979449223442833,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.11346221090618701
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.297132289528906
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.049791998756910615
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.11359111134738868
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.06751142880866132
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.06551563734966612
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.047657736899374116
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.08406412176456717
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.03214413227002174
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.1297927243665486
+    }
+   ],
+   "other_class_spearman": 0.35879297676370286
+  },
+  "decoder.stages.3": {
+   "deletion": 0.005715608335260427,
+   "insertion": 0.4080914258958081,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.19045839561534628,
+   "top1pct_within_15mm": 0.6284255107125062,
+   "positive_fraction": 0.5767872090242347,
+   "spearman_vs_mask": 0.07854209917691418,
+   "spearman_vs_logit": 0.961352563891321,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.20711360838879958
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.025639675473697526
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.003814118130978354
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.0003817930380956372
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.0035832216011004725
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.006951490732044333
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.00467421843591624
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.003860138167816547
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.01961191588665992
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.14712588931003287
+    }
+   ],
+   "other_class_spearman": 0.31146937553560267
+  },
+  "random": {
+   "deletion": 0.8855275842878554,
+   "insertion": 0.09699027135894618
+  },
+  "check_saved_stage1": {
+   "deletion": 0.913233670923445,
+   "insertion": 3.073922905863977e-09
+  }
+ },
+ "s0119_liver": {
+  "decoder.stages.0": {
+   "deletion": 0.7814827139178911,
+   "insertion": 0.1895860559825178,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.013266068759342301,
+   "top1pct_within_15mm": 0.022857498754359742,
+   "positive_fraction": 0.2914540816326531,
+   "spearman_vs_mask": 0.23707180314329407,
+   "spearman_vs_logit": 0.5076607309115346,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.6960647670965194
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.6876410508662284
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.36964259908015706
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.5003776169278811
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.3610983174261988
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.31711190100732745
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.4884803042385442
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.16730334032636623
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.12716773694700606
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.019174719999748877
+    }
+   ],
+   "other_class_spearman": 0.05196653316449606
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9839650988578796,
+   "insertion": 2.4294574533848e-11,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.0,
+   "positive_fraction": 0.9766023596938775,
+   "spearman_vs_mask": -0.20760094287011152,
+   "spearman_vs_logit": -0.5364977603147668,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.688951602796614
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.7115601904869692
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.4753420552210657
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.04278114152692791
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.02266179020303635
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.171571019242989
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.01424029350115243
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.01953553110040803
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.0
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.2538822594419011
+    }
+   ],
+   "other_class_spearman": -0.7269342935237165
+  },
+  "decoder.stages.2": {
+   "deletion": 0.9602958427535163,
+   "insertion": 0.026715406393463044,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.033071748878923765,
+   "top1pct_within_15mm": 0.18136522172396613,
+   "positive_fraction": 0.992180026307398,
+   "spearman_vs_mask": -0.1565298055297756,
+   "spearman_vs_logit": -0.4437790277916041,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.47128456068773034
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.10635224112173054
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.239439784630614
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.17266948611292054
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.15738075329500464
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.12183987548014351
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.11222198855853759
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.10781438122342152
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.017315600761979695
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.1853840713447907
+    }
+   ],
+   "other_class_spearman": 0.2626341900156392
+  },
+  "decoder.stages.3": {
+   "deletion": 0.4782161311418602,
+   "insertion": 0.38611812061807327,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.9314275037369207,
+   "top1pct_within_15mm": 0.9867339312406577,
+   "positive_fraction": 0.5035039162149235,
+   "spearman_vs_mask": 0.35543945384881387,
+   "spearman_vs_logit": 0.9368081788909842,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.13249719881841932
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.11489333175704743
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.04264178385848374
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.04783493033831243
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.04691971943731774
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.047520033304762566
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.04152570041579389
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.03432592683630856
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.006455618817125324
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.006744967770735504
+    }
+   ],
+   "other_class_spearman": 0.41423971186607517
+  },
+  "random": {
+   "deletion": 0.9764824231465659,
+   "insertion": 0.33560881775074664
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9839672247568766,
+   "insertion": 2.4521171614850953e-11
+  }
+ },
+ "s0119_pancreas": {
+  "decoder.stages.0": {
+   "deletion": 0.4697078803611199,
+   "insertion": 0.3233705163002014,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.053562531141006474,
+   "top1pct_within_15mm": 0.1809292476332835,
+   "positive_fraction": 0.4733737244897959,
+   "spearman_vs_mask": 0.07289850619650873,
+   "spearman_vs_logit": 0.1108797403419342,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.27376496891208973
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.8690347846006026
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.7984150220532574
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.5992093033968687
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.34970937748446423
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.2426648471530393
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.4733867909110798
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.0905824514518462
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.4993618864033289
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.18349150380413523
+    }
+   ],
+   "other_class_spearman": 0.8809674221210332
+  },
+  "decoder.stages.1": {
+   "deletion": 0.704581195627098,
+   "insertion": 0.1990481201145502,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.014511709018435476,
+   "positive_fraction": 0.9935526945153061,
+   "spearman_vs_mask": 0.05701591765629617,
+   "spearman_vs_logit": 0.03226971376862051,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.18539756824569106
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.2599693586604323
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.10657570365506362
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.19254004852926052
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.004759651319582443
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.05396188654577321
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.07251047516067512
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.043700933154395535
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.08415256424051032
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.1023325424903683
+    }
+   ],
+   "other_class_spearman": -0.23987018335177845
+  },
+  "decoder.stages.2": {
+   "deletion": 0.09741764199229092,
+   "insertion": 0.4048410516115837,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.18566268061783756,
+   "top1pct_within_15mm": 0.36422521175884404,
+   "positive_fraction": 0.8716829261001275,
+   "spearman_vs_mask": 0.07571287778918745,
+   "spearman_vs_logit": 0.06284758207546626,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.1507769262996004
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.12694402394622176
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.044020001905690935
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.019719448964286908
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.011866208481625631
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.0006567275925441383
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.024833631231631934
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.009872743483382953
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.042879662402136566
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.03377095580396318
+    }
+   ],
+   "other_class_spearman": 0.25592603215536275
+  },
+  "decoder.stages.3": {
+   "deletion": 0.02053330750320743,
+   "insertion": 0.38462574614418876,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.19220229197807673,
+   "top1pct_within_15mm": 0.564773293472845,
+   "positive_fraction": 0.4711098184390944,
+   "spearman_vs_mask": 0.08217446749248193,
+   "spearman_vs_logit": 0.9230689502780459,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.3436363969018002
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.0666573702459722
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.018778665286697922
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.021669928160874916
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.023156300477842517
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.025921024366366972
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.02112198446809141
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.010332497213090834
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.02076696009598979
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.23858758779914535
+    }
+   ],
+   "other_class_spearman": 0.4095818246992073
+  },
+  "random": {
+   "deletion": 0.92933894528283,
+   "insertion": 0.24545521013641905
+  },
+  "check_saved_stage1": {
+   "deletion": 0.7046554970073555,
+   "insertion": 0.19866215313476104
+  }
+ },
+ "s0235_liver": {
+  "decoder.stages.0": {
+   "deletion": 0.6617793041384883,
+   "insertion": 0.29298058087418627,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.030705032386646736,
+   "top1pct_within_15mm": 0.12294469357249627,
+   "positive_fraction": 0.1881377551020408,
+   "spearman_vs_mask": 0.3885925027628067,
+   "spearman_vs_logit": 0.3836450738426735,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.6104758361623674
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.619670608413335
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.5056260454346518
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.346072966401117
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.15382892451542396
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.23238094121856043
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.4608845322163116
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.36443964250294514
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.20129489377757304
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.06931827316600729
+    }
+   ],
+   "other_class_spearman": 0.3604316220677065
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9862178696526421,
+   "insertion": 2.284722938534102e-09,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.00024912805181863477,
+   "positive_fraction": 0.9945192920918368,
+   "spearman_vs_mask": -0.2830126414629263,
+   "spearman_vs_logit": -0.36371513489114166,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.7111236675094984
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": -0.6589206622561145
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.44841548171384205
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.08919975729967805
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.2131441465894076
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.07470712380481676
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.026749943235930527
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.1822079298246121
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.005580314296045247
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.0626021175198287
+    }
+   ],
+   "other_class_spearman": -0.7035858108832315
+  },
+  "decoder.stages.2": {
+   "deletion": 0.9788601133558485,
+   "insertion": 0.0006421207042030102,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0004359740906826109,
+   "top1pct_within_15mm": 0.04185351270553064,
+   "positive_fraction": 0.9648661710778061,
+   "spearman_vs_mask": -0.2543553884052353,
+   "spearman_vs_logit": -0.4369811507374551,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.5319545195013621
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.17227760055307714
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.3449142792938534
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.22377066168849283
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.2389473557079741
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.21931662778295655
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.19665630341852275
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.15824800248895596
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.09637202384609563
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.0789328069016803
+    }
+   ],
+   "other_class_spearman": -0.2876133088562983
+  },
+  "decoder.stages.3": {
+   "deletion": 0.42757891271208354,
+   "insertion": 0.4204010499851638,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.9062655705032386,
+   "top1pct_within_15mm": 0.9701046337817638,
+   "positive_fraction": 0.6397636569276148,
+   "spearman_vs_mask": 0.3436147105208598,
+   "spearman_vs_logit": 0.9763462753928053,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.12181503706798626
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.06663587553168651
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.019729603794146698
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.031199186047122428
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.031216527440855422
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.030863042040093193
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.027900539788887277
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.02522359553782446
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.010614547745904097
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.01717749534562479
+    }
+   ],
+   "other_class_spearman": 0.38587825071663606
+  },
+  "random": {
+   "deletion": 0.9794288979636299,
+   "insertion": 0.4149024531616593
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9862172338697646,
+   "insertion": 2.6239763366808854e-09
+  }
+ },
+ "s0235_pancreas": {
+  "decoder.stages.0": {
+   "deletion": 0.2643777313276488,
+   "insertion": 0.338090042273486,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.04708520179372197,
+   "top1pct_within_15mm": 0.23455406078724464,
+   "positive_fraction": 0.38711734693877553,
+   "spearman_vs_mask": 0.05812021036284023,
+   "spearman_vs_logit": 0.26290206925407894,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.3761450459654187
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.8589701770257571
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.20439440395102748
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.6418433585124804
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.5036962329052267
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.49784651107282507
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.5343936711661439
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.1004424452916245
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.19148280114030886
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.2320024789637812
+    }
+   ],
+   "other_class_spearman": 0.655175595044645
+  },
+  "decoder.stages.1": {
+   "deletion": 0.9068895578384399,
+   "insertion": 0.009615903343800651,
+   "del_beats_all_random": false,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.0,
+   "top1pct_within_15mm": 0.007847533632286996,
+   "positive_fraction": 0.9924665178571429,
+   "spearman_vs_mask": -0.02426213726595076,
+   "spearman_vs_logit": -0.19965872467136425,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.3299621506269643
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.13764729744455378
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.08159904343120948
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.16848787143124758
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.15466209099752506
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.11863126909191163
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.21181121553866675
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.19950098692880056
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.014989973764730059
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": 0.0710189121795263
+    }
+   ],
+   "other_class_spearman": 0.3186738257377423
+  },
+  "decoder.stages.2": {
+   "deletion": 0.39068279920483606,
+   "insertion": 0.29034533760406983,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": false,
+   "top1pct_in_organ": 0.02815146985550573,
+   "top1pct_within_15mm": 0.05331340308918784,
+   "positive_fraction": 0.6232879015864158,
+   "spearman_vs_mask": 0.05130597286404604,
+   "spearman_vs_logit": -0.24407542748270272,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": 0.12045103895350431
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.2914369208601672
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": -0.08187620293623886
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": -0.06403067247798389
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": -0.06852601199100991
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": -0.03253380823501685
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": -0.06321611339639999
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": -0.05706388498442434
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": -0.1373108364387113
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.004886344448304003
+    }
+   ],
+   "other_class_spearman": 0.26568642010246746
+  },
+  "decoder.stages.3": {
+   "deletion": 7.796977820785018e-05,
+   "insertion": 0.3899075012240145,
+   "del_beats_all_random": true,
+   "ins_beats_all_random": true,
+   "top1pct_in_organ": 0.09367214748380667,
+   "top1pct_within_15mm": 0.4435724962630792,
+   "positive_fraction": 0.4282556650589924,
+   "spearman_vs_mask": 0.058756018971076504,
+   "spearman_vs_logit": 0.9017214583234884,
+   "cascade": [
+    {
+     "stage": "seg_layers",
+     "spearman": -0.29883812176523783
+    },
+    {
+     "stage": "decoder.3",
+     "spearman": 0.12438089332684676
+    },
+    {
+     "stage": "decoder.2",
+     "spearman": 0.05213570610619209
+    },
+    {
+     "stage": "decoder.1",
+     "spearman": 0.06375231102169562
+    },
+    {
+     "stage": "decoder.0",
+     "spearman": 0.06285312820255504
+    },
+    {
+     "stage": "encoder.4",
+     "spearman": 0.06163268704297451
+    },
+    {
+     "stage": "encoder.3",
+     "spearman": 0.059472526444939125
+    },
+    {
+     "stage": "encoder.2",
+     "spearman": 0.05646560922144111
+    },
+    {
+     "stage": "encoder.1",
+     "spearman": 0.022065989566984863
+    },
+    {
+     "stage": "encoder.0",
+     "spearman": -0.20679601498912437
+    }
+   ],
+   "other_class_spearman": 0.4589876821703746
+  },
+  "random": {
+   "deletion": 0.893284543355306,
+   "insertion": 0.27129969927651
+  },
+  "check_saved_stage1": {
+   "deletion": 0.9067254728741116,
+   "insertion": 0.009616486591990497
+  }
+ }
+}
