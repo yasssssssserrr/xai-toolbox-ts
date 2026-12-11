@@ -135,11 +135,12 @@ def layers_markdown(summary: dict) -> str:
     return "\n".join(lines)
 
 def main() -> None:
+    from aggregate_extras import extras_markdown  # imports this module for ms/fmt
     rs = [json.loads(p.read_text()) for p in sorted(RUNS.glob("*/results.json"))]
     summary = {o: summarise([r for r in rs if r["organ"] == o]) for o in sorted({r["organ"] for r in rs})}
     OUT.mkdir(exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    (OUT / "results.md").write_text(markdown(summary) + layers_markdown(summary), encoding="utf-8")
+    (OUT / "results.md").write_text(markdown(summary) + layers_markdown(summary) + extras_markdown(summary), encoding="utf-8")
     print(f"wrote {OUT}/results.md")
 
 

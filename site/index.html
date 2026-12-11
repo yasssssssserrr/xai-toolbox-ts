@@ -57,10 +57,11 @@
 
   <h2>Findings in these 6 cases</h2>
   <ul>
-    <li><strong>No tested Grad-CAM layer explains more than where the organ is:</strong> the best layer (the last decoder stage) beats random order and passes the randomisation test, but ranking voxels only by their distance to the organ does as well. The maps below use decoder stage 1, the layer of the first draft, which is no better than random; see the README for all layers.</li>
-    <li><strong>Integrated Gradients mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone. Against ranking by distance to the organ it is better on insertion in 11 of 12 cases and worse on deletion in all 12.</li>
+    <li><strong>No tested method explains clearly more than where the organ is:</strong> ranking voxels only by their distance to the predicted organ ties or beats every map on pancreas deletion and in ROAD-style removal, and is within 0.05 of the best on the liver. Only mean-fill insertion favours some maps (Integrated Gradients, LayerCAM), and ROAD does not confirm it.</li>
+    <li><strong>At the last decoder stage every CAM variant restates the model's logit map</strong>, because the output layer is a 1×1×1 convolution. The maps below use decoder stage 1, the layer of the first draft, which is no better than random; see the README for all layers and methods.</li>
+    <li><strong>Integrated Gradients mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone. Expected Gradients with real-CT baselines changes more (0.36) but is noisy.</li>
     <li><strong>A zero baseline does not work for this network:</strong> instance normalisation makes the output almost independent of input scale, so the baseline is a blurred image instead.</li>
-    <li><strong>The model needs context:</strong> with only the organ visible it segments nothing; the pancreas needs about 60 mm of surrounding anatomy.</li>
+    <li><strong>The model needs context:</strong> with only the organ visible it segments nothing; the pancreas needs about 60 mm of surrounding anatomy, and removing the portal and splenic vein, stomach or duodenum changes its segmentation more than a hole of the same size elsewhere.</li>
   </ul>
 
   <h2>Results over all cases</h2>

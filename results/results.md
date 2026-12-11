@@ -133,3 +133,191 @@ Decoder stage 0 is the deepest (1/8 resolution), stage 3 the last before the out
 | Grad-CAM encoder.stages.4 (bottleneck) | 0.87 ± 0.09 (2/6) | 0.07 ± 0.06 (0/6) | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.26 ± 0.48 | 0.07 ± 0.12 | 0.08 ± 0.26 |
 | distance to organ | 0.02 ± 0.04 (6/6) | 0.40 ± 0.06 (6/6) | | | | | |
 | random order | 0.90 ± 0.04 | 0.21 ± 0.09 | | | | | |
+
+## All rankings side by side (added after the first results)
+
+Mean-fill: the removed voxels are set to the dataset mean; ROAD: removed by noisy linear imputation (MoRF = most relevant removed first, LeRF = least relevant first). Mean ± SD over 6 cases.
+
+### liver
+
+| ranking | mean-fill deletion ↓ | mean-fill insertion ↑ | ROAD MoRF ↓ | ROAD LeRF ↑ | ROAD gap ↑ | ROAD gap above distance baseline (cases) |
+|---|---|---|---|---|---|---|
+| Seg-Grad-CAM stage 3 | 0.44 ± 0.03 | 0.41 ± 0.02 | 0.17 ± 0.02 | 0.98 ± 0.00 | 0.81 ± 0.02 | 6/6 |
+| HiResCAM stage 3 | 0.42 ± 0.03 | 0.24 ± 0.03 | 0.44 ± 0.15 | 0.99 ± 0.00 | 0.55 ± 0.15 | 0/6 |
+| LayerCAM stage 3 | 0.43 ± 0.03 | 0.24 ± 0.03 | 0.42 ± 0.16 | 0.99 ± 0.00 | 0.56 ± 0.16 | 0/6 |
+| LayerCAM stage 2 | 0.47 ± 0.07 | 0.41 ± 0.02 | 0.25 ± 0.05 | 0.98 ± 0.00 | 0.74 ± 0.05 | 0/6 |
+| LayerCAM stage 1 | 0.51 ± 0.06 | 0.41 ± 0.03 | 0.26 ± 0.07 | 0.98 ± 0.00 | 0.72 ± 0.07 | 0/6 |
+| LayerCAM stage 0 | 0.57 ± 0.07 | 0.41 ± 0.02 | 0.30 ± 0.09 | 0.98 ± 0.00 | 0.68 ± 0.08 | 1/6 |
+| HiResCAM stage 2 | 0.44 ± 0.06 | 0.39 ± 0.04 | 0.30 ± 0.05 | 0.99 ± 0.00 | 0.68 ± 0.05 | 0/6 |
+| Seg-Grad-CAM stage 1 (first draft) | 0.98 ± 0.00 | 0.00 ± 0.00 | 0.98 ± 0.00 | 0.70 ± 0.08 | -0.28 ± 0.08 | 0/6 |
+| Seg-Grad-CAM bottleneck | 0.82 ± 0.10 | 0.16 ± 0.09 | 0.74 ± 0.17 | 0.91 ± 0.09 | 0.18 ± 0.24 | 0/6 |
+| Integrated Gradients | 0.92 ± 0.03 | 0.48 ± 0.07 | 0.96 ± 0.01 | 0.97 ± 0.01 | 0.01 ± 0.00 | 0/6 |
+| Expected Gradients | 0.70 ± 0.24 | 0.46 ± 0.03 | 0.94 ± 0.02 | 0.97 ± 0.01 | 0.03 ± 0.02 | 0/6 |
+| Occlusion (48 mm cubes) | 0.48 ± 0.03 | 0.41 ± 0.01 | 0.30 ± 0.04 | 0.98 ± 0.00 | 0.68 ± 0.04 | 0/6 |
+| distance to organ | 0.48 ± 0.09 | 0.40 ± 0.03 | 0.22 ± 0.03 | 0.98 ± 0.00 | 0.76 ± 0.03 | – |
+| random order | 0.97 | 0.33 | 0.98 ± 0.01 | – | – | – |
+
+### pancreas
+
+| ranking | mean-fill deletion ↓ | mean-fill insertion ↑ | ROAD MoRF ↓ | ROAD LeRF ↑ | ROAD gap ↑ | ROAD gap above distance baseline (cases) |
+|---|---|---|---|---|---|---|
+| Seg-Grad-CAM stage 3 | 0.02 ± 0.04 | 0.40 ± 0.04 | 0.10 ± 0.02 | 0.93 ± 0.02 | 0.83 ± 0.03 | 0/6 |
+| HiResCAM stage 3 | 0.04 ± 0.07 | 0.11 ± 0.04 | 0.34 ± 0.12 | 0.95 ± 0.01 | 0.61 ± 0.11 | 0/6 |
+| LayerCAM stage 3 | 0.04 ± 0.07 | 0.11 ± 0.04 | 0.34 ± 0.12 | 0.95 ± 0.02 | 0.61 ± 0.11 | 0/6 |
+| LayerCAM stage 2 | 0.03 ± 0.05 | 0.43 ± 0.03 | 0.20 ± 0.09 | 0.94 ± 0.01 | 0.74 ± 0.09 | 0/6 |
+| LayerCAM stage 1 | 0.04 ± 0.05 | 0.44 ± 0.03 | 0.12 ± 0.05 | 0.94 ± 0.01 | 0.82 ± 0.05 | 0/6 |
+| LayerCAM stage 0 | 0.10 ± 0.03 | 0.43 ± 0.05 | 0.02 ± 0.01 | 0.94 ± 0.01 | 0.92 ± 0.01 | 3/6 |
+| HiResCAM stage 2 | 0.03 ± 0.04 | 0.38 ± 0.04 | 0.36 ± 0.17 | 0.94 ± 0.01 | 0.59 ± 0.16 | 0/6 |
+| Seg-Grad-CAM stage 1 (first draft) | 0.85 ± 0.09 | 0.05 ± 0.08 | 0.89 ± 0.07 | 0.75 ± 0.16 | -0.14 ± 0.23 | 0/6 |
+| Seg-Grad-CAM bottleneck | 0.87 ± 0.09 | 0.07 ± 0.06 | 0.85 ± 0.13 | 0.86 ± 0.13 | 0.01 ± 0.21 | 0/6 |
+| Integrated Gradients | 0.70 ± 0.17 | 0.52 ± 0.09 | 0.81 ± 0.09 | 0.91 ± 0.02 | 0.10 ± 0.07 | 0/6 |
+| Expected Gradients | 0.22 ± 0.26 | 0.45 ± 0.04 | 0.57 ± 0.17 | 0.95 ± 0.00 | 0.38 ± 0.17 | 0/6 |
+| Occlusion (48 mm cubes) | 0.22 ± 0.05 | 0.33 ± 0.06 | 0.12 ± 0.09 | 0.93 ± 0.02 | 0.81 ± 0.08 | 0/6 |
+| distance to organ | 0.02 ± 0.04 | 0.40 ± 0.06 | 0.01 ± 0.01 | 0.94 ± 0.01 | 0.93 ± 0.01 | – |
+| random order | 0.90 | 0.21 | 0.92 ± 0.02 | – | – | – |
+
+
+## Seg-Grad-CAM, HiResCAM and LayerCAM by layer (added after the first results)
+
+### liver
+
+| mode | layer | deletion ↓ | insertion ↑ | Spearman with masked logit map | output layer randomised | all layers randomised | other class |
+|---|---|---|---|---|---|---|---|
+| Seg-Grad-CAM | decoder.stages.0 | 0.70 ± 0.05 | 0.26 ± 0.05 | 0.30 ± 0.06 | -0.68 ± 0.06 | -0.00 ± 0.09 | 0.23 ± 0.19 |
+| HiResCAM | decoder.stages.0 | 0.68 ± 0.13 | 0.29 ± 0.10 | 0.23 ± 0.07 | -0.14 ± 0.09 | 0.28 ± 0.06 | 0.05 ± 0.14 |
+| LayerCAM | decoder.stages.0 | 0.57 ± 0.07 | 0.41 ± 0.02 | 0.30 ± 0.02 | 0.78 ± 0.03 | 0.52 ± 0.05 | 0.77 ± 0.08 |
+| Seg-Grad-CAM | decoder.stages.1 | 0.98 ± 0.00 | 0.00 ± 0.00 | -0.22 ± 0.04 | -0.66 ± 0.05 | 0.11 ± 0.16 | -0.67 ± 0.04 |
+| HiResCAM | decoder.stages.1 | 0.76 ± 0.05 | 0.11 ± 0.05 | 0.02 ± 0.07 | -0.02 ± 0.05 | 0.14 ± 0.04 | 0.13 ± 0.07 |
+| LayerCAM | decoder.stages.1 | 0.51 ± 0.06 | 0.41 ± 0.03 | 0.31 ± 0.02 | 0.72 ± 0.04 | 0.53 ± 0.10 | 0.78 ± 0.04 |
+| Seg-Grad-CAM | decoder.stages.2 | 0.97 ± 0.01 | 0.01 ± 0.01 | -0.20 ± 0.03 | -0.38 ± 0.24 | 0.05 ± 0.11 | 0.10 ± 0.31 |
+| HiResCAM | decoder.stages.2 | 0.44 ± 0.06 | 0.39 ± 0.04 | 0.36 ± 0.03 | -0.15 ± 0.06 | 0.22 ± 0.11 | 0.37 ± 0.04 |
+| LayerCAM | decoder.stages.2 | 0.47 ± 0.07 | 0.41 ± 0.02 | 0.31 ± 0.02 | 0.63 ± 0.05 | 0.32 ± 0.10 | 0.77 ± 0.06 |
+| Seg-Grad-CAM | decoder.stages.3 | 0.44 ± 0.03 | 0.41 ± 0.02 | 0.32 ± 0.03 | 0.10 ± 0.03 | -0.01 ± 0.01 | 0.36 ± 0.05 |
+| HiResCAM | decoder.stages.3 | 0.42 ± 0.03 | 0.24 ± 0.03 | 1.00 ± 0.00 | 0.00 ± 0.00 | 0.02 ± 0.01 | 0.84 ± 0.03 |
+| LayerCAM | decoder.stages.3 | 0.43 ± 0.03 | 0.24 ± 0.03 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| Seg-Grad-CAM | encoder.stages.4 | 0.82 ± 0.10 | 0.16 ± 0.09 | 0.08 ± 0.11 | -0.56 ± 0.14 | 0.09 ± 0.11 | 0.14 ± 0.43 |
+| HiResCAM | encoder.stages.4 | 0.74 ± 0.13 | 0.23 ± 0.12 | 0.16 ± 0.08 | -0.27 ± 0.13 | 0.15 ± 0.15 | 0.17 ± 0.10 |
+| LayerCAM | encoder.stages.4 | 0.69 ± 0.09 | 0.29 ± 0.08 | 0.23 ± 0.02 | 0.65 ± 0.09 | 0.25 ± 0.17 | 0.63 ± 0.12 |
+
+### pancreas
+
+| mode | layer | deletion ↓ | insertion ↑ | Spearman with masked logit map | output layer randomised | all layers randomised | other class |
+|---|---|---|---|---|---|---|---|
+| Seg-Grad-CAM | decoder.stages.0 | 0.36 ± 0.11 | 0.34 ± 0.02 | 0.08 ± 0.01 | -0.15 ± 0.26 | 0.12 ± 0.09 | 0.72 ± 0.09 |
+| HiResCAM | decoder.stages.0 | 0.63 ± 0.19 | 0.11 ± 0.08 | 0.02 ± 0.02 | 0.25 ± 0.11 | 0.20 ± 0.10 | 0.47 ± 0.10 |
+| LayerCAM | decoder.stages.0 | 0.10 ± 0.03 | 0.43 ± 0.05 | 0.07 ± 0.01 | 0.82 ± 0.04 | 0.48 ± 0.09 | 0.87 ± 0.03 |
+| Seg-Grad-CAM | decoder.stages.1 | 0.85 ± 0.09 | 0.05 ± 0.08 | -0.00 ± 0.04 | 0.22 ± 0.38 | 0.04 ± 0.10 | 0.25 ± 0.46 |
+| HiResCAM | decoder.stages.1 | 0.15 ± 0.08 | 0.43 ± 0.03 | 0.06 ± 0.01 | 0.31 ± 0.06 | 0.00 ± 0.07 | 0.47 ± 0.08 |
+| LayerCAM | decoder.stages.1 | 0.04 ± 0.05 | 0.44 ± 0.03 | 0.07 ± 0.01 | 0.75 ± 0.04 | 0.43 ± 0.08 | 0.75 ± 0.04 |
+| Seg-Grad-CAM | decoder.stages.2 | 0.23 ± 0.16 | 0.35 ± 0.07 | 0.07 ± 0.01 | 0.11 ± 0.05 | 0.01 ± 0.08 | 0.30 ± 0.11 |
+| HiResCAM | decoder.stages.2 | 0.03 ± 0.04 | 0.38 ± 0.04 | 0.08 ± 0.01 | 0.24 ± 0.05 | -0.03 ± 0.08 | 0.39 ± 0.08 |
+| LayerCAM | decoder.stages.2 | 0.03 ± 0.05 | 0.43 ± 0.03 | 0.07 ± 0.01 | 0.85 ± 0.03 | 0.14 ± 0.04 | 0.86 ± 0.03 |
+| Seg-Grad-CAM | decoder.stages.3 | 0.02 ± 0.04 | 0.40 ± 0.04 | 0.07 ± 0.01 | -0.30 ± 0.06 | -0.19 ± 0.04 | 0.41 ± 0.07 |
+| HiResCAM | decoder.stages.3 | 0.04 ± 0.07 | 0.11 ± 0.04 | 1.00 ± 0.00 | 0.80 ± 0.06 | 0.44 ± 0.09 | 0.90 ± 0.05 |
+| LayerCAM | decoder.stages.3 | 0.04 ± 0.07 | 0.11 ± 0.04 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| Seg-Grad-CAM | encoder.stages.4 | 0.87 ± 0.09 | 0.07 ± 0.06 | -0.01 ± 0.03 | 0.26 ± 0.48 | 0.07 ± 0.12 | 0.08 ± 0.26 |
+| HiResCAM | encoder.stages.4 | 0.69 ± 0.15 | 0.15 ± 0.07 | 0.03 ± 0.02 | 0.32 ± 0.18 | 0.14 ± 0.12 | 0.37 ± 0.16 |
+| LayerCAM | encoder.stages.4 | 0.28 ± 0.05 | 0.40 ± 0.04 | 0.07 ± 0.01 | 0.72 ± 0.08 | 0.28 ± 0.13 | 0.75 ± 0.07 |
+
+
+## Expected Gradients against Integrated Gradients (added after the first results)
+
+### liver
+
+| method | deletion ↓ | insertion ↑ | top 1% in organ | rank corr. with input term | output layer randomised | all layers randomised | other class |
+|---|---|---|---|---|---|---|---|
+| Expected Gradients (5 real-CT baselines, 32 samples) | 0.70 ± 0.24 (6/6) | 0.46 ± 0.03 (5/6) | 0.62 ± 0.11 | 0.30 ± 0.06 | 0.56 ± 0.04 | 0.36 ± 0.01 | 0.51 ± 0.02 |
+| Integrated Gradients (blurred baseline, 32 steps) | 0.92 ± 0.03 (6/6) | 0.48 ± 0.07 (5/6) | 0.11 ± 0.02 | 0.66 ± 0.05 | 0.76 ± 0.04 | 0.65 ± 0.05 | 0.73 ± 0.03 |
+Expected Gradients sampling noise (two 8-sample runs with different seeds, Spearman): 0.45 ± 0.01.
+
+### pancreas
+
+| method | deletion ↓ | insertion ↑ | top 1% in organ | rank corr. with input term | output layer randomised | all layers randomised | other class |
+|---|---|---|---|---|---|---|---|
+| Expected Gradients (5 real-CT baselines, 32 samples) | 0.22 ± 0.26 (6/6) | 0.45 ± 0.04 (6/6) | 0.09 ± 0.02 | 0.21 ± 0.05 | 0.55 ± 0.02 | 0.37 ± 0.02 | 0.56 ± 0.02 |
+| Integrated Gradients (blurred baseline, 32 steps) | 0.70 ± 0.17 (6/6) | 0.52 ± 0.09 (6/6) | 0.04 ± 0.01 | 0.62 ± 0.05 | 0.74 ± 0.04 | 0.68 ± 0.04 | 0.74 ± 0.03 |
+Expected Gradients sampling noise (two 8-sample runs with different seeds, Spearman): 0.45 ± 0.02.
+
+
+## ROAD-style faithfulness: removal by noisy linear imputation (added after the first results)
+
+### liver
+
+Imputation noise sd (normalised units): 0.13 ± 0.02. Random order (3 orders): 0.98 ± 0.01.
+
+| ranking | MoRF ↓ | LeRF ↑ | gap (LeRF − MoRF) ↑ |
+|---|---|---|---|
+| gradcam/decoder.stages.3 | 0.17 ± 0.02 | 0.98 ± 0.00 | 0.81 ± 0.02 |
+| distance_to_organ | 0.22 ± 0.03 | 0.98 ± 0.00 | 0.76 ± 0.03 |
+| layercam/decoder.stages.2 | 0.25 ± 0.05 | 0.98 ± 0.00 | 0.74 ± 0.05 |
+| layercam/decoder.stages.1 | 0.26 ± 0.07 | 0.98 ± 0.00 | 0.72 ± 0.07 |
+| layercam/decoder.stages.0 | 0.30 ± 0.09 | 0.98 ± 0.00 | 0.68 ± 0.08 |
+| hirescam/decoder.stages.2 | 0.30 ± 0.05 | 0.99 ± 0.00 | 0.68 ± 0.05 |
+| occlusion | 0.30 ± 0.04 | 0.98 ± 0.00 | 0.68 ± 0.04 |
+| layercam/decoder.stages.3 | 0.42 ± 0.16 | 0.99 ± 0.00 | 0.56 ± 0.16 |
+| hirescam/decoder.stages.3 | 0.44 ± 0.15 | 0.99 ± 0.00 | 0.55 ± 0.15 |
+| layercam/encoder.stages.4 | 0.56 ± 0.14 | 0.98 ± 0.01 | 0.42 ± 0.13 |
+| gradcam/decoder.stages.0 | 0.58 ± 0.08 | 0.98 ± 0.00 | 0.40 ± 0.08 |
+| hirescam/decoder.stages.0 | 0.57 ± 0.22 | 0.97 ± 0.01 | 0.40 ± 0.23 |
+| hirescam/encoder.stages.4 | 0.67 ± 0.18 | 0.96 ± 0.02 | 0.29 ± 0.20 |
+| gradcam/encoder.stages.4 | 0.74 ± 0.17 | 0.91 ± 0.09 | 0.18 ± 0.24 |
+| hirescam/decoder.stages.1 | 0.86 ± 0.02 | 0.91 ± 0.03 | 0.06 ± 0.05 |
+| expected_gradients | 0.94 ± 0.02 | 0.97 ± 0.01 | 0.03 ± 0.02 |
+| integrated_gradients | 0.96 ± 0.01 | 0.97 ± 0.01 | 0.01 ± 0.00 |
+| gradcam/decoder.stages.2 | 0.98 ± 0.00 | 0.85 ± 0.06 | -0.13 ± 0.07 |
+| gradcam/decoder.stages.1 | 0.98 ± 0.00 | 0.70 ± 0.08 | -0.28 ± 0.08 |
+
+### pancreas
+
+Imputation noise sd (normalised units): 0.13 ± 0.02. Random order (3 orders): 0.92 ± 0.02.
+
+| ranking | MoRF ↓ | LeRF ↑ | gap (LeRF − MoRF) ↑ |
+|---|---|---|---|
+| distance_to_organ | 0.01 ± 0.01 | 0.94 ± 0.01 | 0.93 ± 0.01 |
+| layercam/decoder.stages.0 | 0.02 ± 0.01 | 0.94 ± 0.01 | 0.92 ± 0.01 |
+| layercam/encoder.stages.4 | 0.08 ± 0.05 | 0.94 ± 0.01 | 0.86 ± 0.04 |
+| gradcam/decoder.stages.3 | 0.10 ± 0.02 | 0.93 ± 0.02 | 0.83 ± 0.03 |
+| layercam/decoder.stages.1 | 0.12 ± 0.05 | 0.94 ± 0.01 | 0.82 ± 0.05 |
+| occlusion | 0.12 ± 0.09 | 0.93 ± 0.02 | 0.81 ± 0.08 |
+| layercam/decoder.stages.2 | 0.20 ± 0.09 | 0.94 ± 0.01 | 0.74 ± 0.09 |
+| gradcam/decoder.stages.0 | 0.24 ± 0.11 | 0.94 ± 0.01 | 0.71 ± 0.11 |
+| gradcam/decoder.stages.2 | 0.28 ± 0.17 | 0.93 ± 0.02 | 0.65 ± 0.16 |
+| hirescam/decoder.stages.3 | 0.34 ± 0.12 | 0.95 ± 0.01 | 0.61 ± 0.11 |
+| layercam/decoder.stages.3 | 0.34 ± 0.12 | 0.95 ± 0.02 | 0.61 ± 0.11 |
+| hirescam/decoder.stages.2 | 0.36 ± 0.17 | 0.94 ± 0.01 | 0.59 ± 0.16 |
+| hirescam/decoder.stages.1 | 0.39 ± 0.13 | 0.93 ± 0.02 | 0.54 ± 0.11 |
+| expected_gradients | 0.57 ± 0.17 | 0.95 ± 0.00 | 0.38 ± 0.17 |
+| hirescam/encoder.stages.4 | 0.64 ± 0.19 | 0.90 ± 0.05 | 0.27 ± 0.20 |
+| hirescam/decoder.stages.0 | 0.66 ± 0.17 | 0.91 ± 0.03 | 0.25 ± 0.17 |
+| integrated_gradients | 0.81 ± 0.09 | 0.91 ± 0.02 | 0.10 ± 0.07 |
+| gradcam/encoder.stages.4 | 0.85 ± 0.13 | 0.86 ± 0.13 | 0.01 ± 0.21 |
+| gradcam/decoder.stages.1 | 0.89 ± 0.07 | 0.75 ± 0.16 | -0.14 ± 0.23 |
+
+
+## Semantic occlusion: remove one neighbouring structure (added after the first results)
+
+### liver
+
+| removed structure | cases | removed: 1 − Dice | size-matched control: 1 − Dice | voxels removed |
+|---|---|---|---|---|
+| lung_lower_lobe_right | 6/6 | 0.005 | 0.001 | 31904 |
+| stomach | 6/6 | 0.004 | 0.001 | 13473 |
+| inferior_vena_cava | 6/6 | 0.004 | 0.000 | 3268 |
+| small_bowel | 5/6 | 0.004 | 0.001 | 32055 |
+| heart | 6/6 | 0.004 | 0.001 | 14299 |
+| spleen | 3/6 | 0.004 | 0.000 | 12504 |
+| lung_lower_lobe_left | 6/6 | 0.003 | 0.001 | 30131 |
+| portal_vein_and_splenic_vein | 6/6 | 0.002 | 0.000 | 1070 |
+
+### pancreas
+
+| removed structure | cases | removed: 1 − Dice | size-matched control: 1 − Dice | voxels removed |
+|---|---|---|---|---|
+| portal_vein_and_splenic_vein | 6/6 | 0.057 | 0.000 | 1056 |
+| stomach | 6/6 | 0.040 | 0.003 | 13492 |
+| liver | 6/6 | 0.033 | 0.019 | 53075 |
+| duodenum | 6/6 | 0.031 | 0.000 | 1936 |
+| small_bowel | 6/6 | 0.028 | 0.005 | 32827 |
+| inferior_vena_cava | 6/6 | 0.027 | 0.001 | 3263 |
+| aorta | 6/6 | 0.025 | 0.001 | 3615 |
+| spleen | 6/6 | 0.022 | 0.002 | 10518 |

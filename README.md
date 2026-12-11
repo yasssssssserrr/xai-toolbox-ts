@@ -16,27 +16,70 @@ Not for clinical use.
 
 6 test-split CTs × 2 organs, mean ± SD over the 6 cases. Full tables: [results/results.md](results/results.md).
 
-**Headline: no tested Grad-CAM layer explains more than where the organ is.** The best layer, the last
-decoder stage, beats random order and passes the randomisation test, but ranking voxels only by their
-distance to the predicted organ does as well: the same on the pancreas and within 0.04 on the liver.
+**Headline: no tested method explains clearly more than where the organ is.** The reference is a ranking
+that only knows the organ's location: voxels sorted by distance to the predicted organ, nearest first. On
+the pancreas nothing beats it on deletion or in ROAD; the best attribution map, LayerCAM at stage 0, ties
+it in ROAD (gap 0.92 vs 0.93). Only mean-fill insertion favours some maps (Integrated Gradients 0.52,
+LayerCAM 0.43–0.44, against 0.40), and ROAD does not confirm it (IG gap 0.10). On the liver only
+Seg-Grad-CAM at the last decoder stage beats it, and only in ROAD (gap 0.81 vs 0.76, in 6/6 cases); at that
+stage the map is the model's own logit map (see below), not an independent explanation.
 
-**Grad-CAM by layer, against organ location.** Deletion ↓ / insertion ↑ as below; last column: Spearman
-with the trained-model map after all weights are randomised.
+**What was added after the first results.** The first version used Seg-Grad-CAM at decoder stage 1 and the
+mean-value fill only, and concluded that Grad-CAM is no better than random. After review I added the other
+decoder stages, HiResCAM, LayerCAM, Expected Gradients, ROAD-style removal and semantic occlusion. These
+were chosen after seeing the first results, so the comparisons among them are exploratory.
 
-| ranking | liver deletion ↓ | liver insertion ↑ | pancreas deletion ↓ | pancreas insertion ↑ | randomised (liver / pancreas) |
-|---|---|---|---|---|---|
-| Grad-CAM, decoder stage 0 (1/8 res.) | 0.70 ± 0.05 (6/6) | 0.26 ± 0.05 (0/6) | 0.36 ± 0.11 (6/6) | 0.34 ± 0.02 (5/6) | 0.00 / 0.13 |
-| Grad-CAM, decoder stage 1 (1/4 res., first draft) | 0.98 ± 0.00 (0/6) | 0.00 ± 0.00 (0/6) | 0.85 ± 0.09 (3/6) | 0.05 ± 0.08 (0/6) | 0.11 / 0.04 |
-| Grad-CAM, decoder stage 2 (1/2 res.) | 0.97 ± 0.01 (3/6) | 0.01 ± 0.01 (0/6) | 0.23 ± 0.16 (6/6) | 0.35 ± 0.07 (5/6) | 0.05 / 0.01 |
-| **Grad-CAM, decoder stage 3 (full res., before the output layer)** | 0.44 ± 0.03 (6/6) | 0.41 ± 0.02 (4/6) | 0.02 ± 0.04 (6/6) | 0.40 ± 0.04 (6/6) | −0.01 / −0.19 |
-| Grad-CAM, bottleneck (1/16 res.) | 0.82 ± 0.10 (6/6) | 0.16 ± 0.09 (0/6) | 0.87 ± 0.09 (2/6) | 0.07 ± 0.06 (0/6) | 0.09 / 0.07 |
-| **distance to organ (nearest first)** | 0.48 ± 0.09 (6/6) | 0.40 ± 0.03 (4/6) | 0.02 ± 0.04 (6/6) | 0.40 ± 0.06 (6/6) | – |
-| random order | 0.97 ± 0.01 | 0.33 ± 0.08 | 0.90 ± 0.04 | 0.21 ± 0.09 | – |
+**Mean-fill and ROAD, side by side.** Mean-fill: removed voxels are set to the dataset mean. ROAD: removed
+voxels are replaced by noisy linear imputation; MoRF removes the most relevant voxels first (lower is
+better), LeRF the least relevant first (higher is better), and the gap LeRF − MoRF summarises both.
+Mean ± SD over 6 cases; the last column counts the cases whose ROAD gap exceeds the distance baseline's.
 
-Stage 3 vs distance, per case: liver deletion lower in 5/6 (by 0.05–0.11, higher by 0.13 in the sixth),
-liver insertion within ±0.07, pancreas within ±0.02 (deletion) and ±0.09 (insertion). Stage 3 maps
-correlate 0.90–0.98 (Spearman) with the organ's logit map. In the tables below, "Grad-CAM, decoder" is stage 1,
-the layer of the first draft (see Methods), unless marked otherwise.
+*Liver*
+
+| ranking | mean-fill deletion ↓ | mean-fill insertion ↑ | ROAD MoRF ↓ | ROAD LeRF ↑ | ROAD gap ↑ | ROAD gap above distance baseline (cases) |
+|---|---|---|---|---|---|---|
+| Seg-Grad-CAM stage 3 | 0.44 ± 0.03 | 0.41 ± 0.02 | 0.17 ± 0.02 | 0.98 ± 0.00 | 0.81 ± 0.02 | 6/6 |
+| HiResCAM stage 3 | 0.42 ± 0.03 | 0.24 ± 0.03 | 0.44 ± 0.15 | 0.99 ± 0.00 | 0.55 ± 0.15 | 0/6 |
+| LayerCAM stage 3 | 0.43 ± 0.03 | 0.24 ± 0.03 | 0.42 ± 0.16 | 0.99 ± 0.00 | 0.56 ± 0.16 | 0/6 |
+| LayerCAM stage 2 | 0.47 ± 0.07 | 0.41 ± 0.02 | 0.25 ± 0.05 | 0.98 ± 0.00 | 0.74 ± 0.05 | 0/6 |
+| LayerCAM stage 1 | 0.51 ± 0.06 | 0.41 ± 0.03 | 0.26 ± 0.07 | 0.98 ± 0.00 | 0.72 ± 0.07 | 0/6 |
+| LayerCAM stage 0 | 0.57 ± 0.07 | 0.41 ± 0.02 | 0.30 ± 0.09 | 0.98 ± 0.00 | 0.68 ± 0.08 | 1/6 |
+| HiResCAM stage 2 | 0.44 ± 0.06 | 0.39 ± 0.04 | 0.30 ± 0.05 | 0.99 ± 0.00 | 0.68 ± 0.05 | 0/6 |
+| Seg-Grad-CAM stage 1 (first draft) | 0.98 ± 0.00 | 0.00 ± 0.00 | 0.98 ± 0.00 | 0.70 ± 0.08 | -0.28 ± 0.08 | 0/6 |
+| Seg-Grad-CAM bottleneck | 0.82 ± 0.10 | 0.16 ± 0.09 | 0.74 ± 0.17 | 0.91 ± 0.09 | 0.18 ± 0.24 | 0/6 |
+| Integrated Gradients | 0.92 ± 0.03 | 0.48 ± 0.07 | 0.96 ± 0.01 | 0.97 ± 0.01 | 0.01 ± 0.00 | 0/6 |
+| Expected Gradients | 0.70 ± 0.24 | 0.46 ± 0.03 | 0.94 ± 0.02 | 0.97 ± 0.01 | 0.03 ± 0.02 | 0/6 |
+| Occlusion (48 mm cubes) | 0.48 ± 0.03 | 0.41 ± 0.01 | 0.30 ± 0.04 | 0.98 ± 0.00 | 0.68 ± 0.04 | 0/6 |
+| distance to organ | 0.48 ± 0.09 | 0.40 ± 0.03 | 0.22 ± 0.03 | 0.98 ± 0.00 | 0.76 ± 0.03 | – |
+| random order | 0.97 | 0.33 | 0.98 ± 0.01 | – | – | – |
+
+*Pancreas*
+
+| ranking | mean-fill deletion ↓ | mean-fill insertion ↑ | ROAD MoRF ↓ | ROAD LeRF ↑ | ROAD gap ↑ | ROAD gap above distance baseline (cases) |
+|---|---|---|---|---|---|---|
+| Seg-Grad-CAM stage 3 | 0.02 ± 0.04 | 0.40 ± 0.04 | 0.10 ± 0.02 | 0.93 ± 0.02 | 0.83 ± 0.03 | 0/6 |
+| HiResCAM stage 3 | 0.04 ± 0.07 | 0.11 ± 0.04 | 0.34 ± 0.12 | 0.95 ± 0.01 | 0.61 ± 0.11 | 0/6 |
+| LayerCAM stage 3 | 0.04 ± 0.07 | 0.11 ± 0.04 | 0.34 ± 0.12 | 0.95 ± 0.02 | 0.61 ± 0.11 | 0/6 |
+| LayerCAM stage 2 | 0.03 ± 0.05 | 0.43 ± 0.03 | 0.20 ± 0.09 | 0.94 ± 0.01 | 0.74 ± 0.09 | 0/6 |
+| LayerCAM stage 1 | 0.04 ± 0.05 | 0.44 ± 0.03 | 0.12 ± 0.05 | 0.94 ± 0.01 | 0.82 ± 0.05 | 0/6 |
+| LayerCAM stage 0 | 0.10 ± 0.03 | 0.43 ± 0.05 | 0.02 ± 0.01 | 0.94 ± 0.01 | 0.92 ± 0.01 | 3/6 |
+| HiResCAM stage 2 | 0.03 ± 0.04 | 0.38 ± 0.04 | 0.36 ± 0.17 | 0.94 ± 0.01 | 0.59 ± 0.16 | 0/6 |
+| Seg-Grad-CAM stage 1 (first draft) | 0.85 ± 0.09 | 0.05 ± 0.08 | 0.89 ± 0.07 | 0.75 ± 0.16 | -0.14 ± 0.23 | 0/6 |
+| Seg-Grad-CAM bottleneck | 0.87 ± 0.09 | 0.07 ± 0.06 | 0.85 ± 0.13 | 0.86 ± 0.13 | 0.01 ± 0.21 | 0/6 |
+| Integrated Gradients | 0.70 ± 0.17 | 0.52 ± 0.09 | 0.81 ± 0.09 | 0.91 ± 0.02 | 0.10 ± 0.07 | 0/6 |
+| Expected Gradients | 0.22 ± 0.26 | 0.45 ± 0.04 | 0.57 ± 0.17 | 0.95 ± 0.00 | 0.38 ± 0.17 | 0/6 |
+| Occlusion (48 mm cubes) | 0.22 ± 0.05 | 0.33 ± 0.06 | 0.12 ± 0.09 | 0.93 ± 0.02 | 0.81 ± 0.08 | 0/6 |
+| distance to organ | 0.02 ± 0.04 | 0.40 ± 0.06 | 0.01 ± 0.01 | 0.94 ± 0.01 | 0.93 ± 0.01 | – |
+| random order | 0.90 | 0.21 | 0.92 ± 0.02 | – | – | – |
+
+**At the last decoder stage every CAM variant restates the logit map.** Stage 3 feeds a 1×1×1 output
+layer, so the gradient of the target is that layer's weight inside the mask and 0 outside. HiResCAM and
+LayerCAM there equal the masked logit map (Spearman 1.00 ± 0.00 in both organs, measured), and
+Seg-Grad-CAM equals the logit map up to its bias (Spearman 0.90–0.98 with the logit map). LayerCAM at
+stage 3 does not change when all weights are randomised (1.00 ± 0.00): the target mask is held fixed, and
+the map is essentially that mask.
+
+In the tables below, "Grad-CAM, decoder" is stage 1, the layer of the first draft, unless marked otherwise.
 
 **Sanity checks.** Spearman rank correlation of each map with the trained-model map (1 = unchanged, 0 = no rank relation, negative = inverted ranking).
 
@@ -44,9 +87,15 @@ the layer of the first draft (see Methods), unless marked otherwise.
 |---|---|---|---|---|
 | Grad-CAM, decoder stage 1 | 0.11 ± 0.16 | −0.67 ± 0.04 | 0.04 ± 0.10 | 0.25 ± 0.46 |
 | Grad-CAM, decoder stage 3 | −0.01 ± 0.01 | 0.36 ± 0.05 | −0.19 ± 0.04 | 0.41 ± 0.07 |
+| HiResCAM, decoder stage 3 | 0.02 ± 0.01 | 0.84 ± 0.03 | 0.44 ± 0.09 | 0.90 ± 0.05 |
+| LayerCAM, decoder stage 3 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| LayerCAM, decoder stage 2 | 0.32 ± 0.10 | 0.77 ± 0.06 | 0.14 ± 0.04 | 0.86 ± 0.03 |
+| LayerCAM, decoder stage 0 | 0.52 ± 0.05 | 0.77 ± 0.08 | 0.48 ± 0.09 | 0.87 ± 0.03 |
 | Grad-CAM, bottleneck | 0.09 ± 0.11 | 0.14 ± 0.43 | 0.07 ± 0.12 | 0.08 ± 0.26 |
 | Integrated Gradients | 0.65 ± 0.05 | 0.73 ± 0.03 | 0.68 ± 0.04 | 0.74 ± 0.03 |
+| Expected Gradients (real-CT baselines) | 0.36 ± 0.01 | 0.51 ± 0.02 | 0.37 ± 0.02 | 0.56 ± 0.02 |
 | *IG's input term \|x − baseline\| alone* | *0.66 ± 0.05* | | *0.62 ± 0.05* | |
+| *Expected Gradients' input term, mean \|x − baseline\|* | *0.30 ± 0.06* | | *0.21 ± 0.05* | |
 
 **Faithfulness.** Mean predicted organ probability while the top-ranked voxels are removed (deletion, lower
 is better) or restored (insertion, higher is better); in brackets, the cases in which the method beats all
@@ -98,17 +147,31 @@ target score at 1% of the input intensity / at full intensity 1.000 ± 0.001 and
 | method | details |
 |---|---|
 | Seg-Grad-CAM | [Vinogradova et al. 2020](https://arxiv.org/abs/2002.11434): channel weights = mean gradient of the target, ReLU (positive part), trilinear upsampling; on each of the 4 decoder stages (`scripts/gradcam_layers.py`) |
+| HiResCAM, LayerCAM | [Draelos & Carin 2020](https://arxiv.org/abs/2011.08891): ReLU(Σ gradient ⊙ activation), no pooling of the gradient; LayerCAM (Jiang et al. 2021): positive gradients only. Same layers (`scripts/cam_variants.py`) |
 | Seg-Grad-CAM, bottleneck | same on `encoder.stages.4` (1/16 resolution) |
 | distance to organ | baseline: voxels ranked by Euclidean distance to the predicted mask, nearest first, ties at random (`scripts/distance_baseline.py`) |
 | Integrated Gradients | Captum, 32 steps, **blurred-image baseline** (Gaussian σ = 15 mm), see below |
+| Expected Gradients | [Erion et al. 2021](https://arxiv.org/abs/1906.10670): 32 samples, baselines = the organ-centred patches of the other 5 cases, so other patients' anatomy (`scripts/expected_gradients.py`) |
 | Occlusion | non-overlapping 48 mm cubes inside the organ's bounding box (+24 mm), filled with the dataset mean; drop of the target per voxel |
 
 **Which Grad-CAM layer.** The first draft used decoder stage 1 (1/4 resolution) as a compromise
 between resolution and semantics, and concluded that Grad-CAM is no better than random. That was a
 property of the layer: the conventional choice for segmentation is the last decoder stage before the
 output layer (stage 3), which behaves very differently. All four decoder stages and the bottleneck are
-now reported; the set of layers is fixed here, and no other variants were tried. The main runs and the
-viewer still show stage 1; the stage comparison reuses the saved patches, masks and random-order curves.
+reported, for three CAM variants. The main runs and the viewer still show Seg-Grad-CAM at stage 1; the
+layer and variant comparisons reuse the saved patches, masks and random-order curves.
+
+**ROAD-style removal.** Removed voxels are replaced by a harmonic interpolation of the kept voxels
+(200 Jacobi iterations of the 6-neighbour mean, started from a smoothed estimate) plus Gaussian noise whose
+standard deviation is that of the patch's own voxel-minus-neighbour-mean residual (about 0.13 in normalised
+units, `scripts/road.py`, `src/xai_ts/impute.py`). Steps: 2, 5, 10, 20, 50 % of the patch, for MoRF and LeRF;
+the score is the predicted organ probability over the original predicted mask, averaged over the steps.
+The noise level was set once from the data, not tuned.
+
+**Semantic occlusion.** Each predicted structure with at least 200 voxels within 60 mm of the organ is
+removed by the same imputation, and the change of the organ's segmentation (1 − Dice against the
+unperturbed prediction) is recorded next to a size-matched control: a compact blob of the same volume,
+centred at random at least 45 mm from the organ (`scripts/semantic_occlusion.py`).
 
 **Why not a zero baseline for Integrated Gradients.** nnU-Net normalises every layer per instance, so
 the network is almost invariant to scaling the input: the target at 1% of the input intensity is
@@ -138,12 +201,29 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
 - **Beating random order is a weak test here.** The model needs context, so any ranking that puts the
   organ's surroundings first destroys the prediction quickly. Ranking voxels by distance to the organ
   alone beats every random order in 12/12 deletion curves.
-- **Grad-CAM depends heavily on the layer, and its best layer adds nothing beyond location.** Stage 3
-  passes the randomisation test (Spearman about 0 after all weights are randomised) and beats random
-  order, but matches the distance baseline (table above). Its maps follow the organ's own logit map
-  (Spearman 0.90–0.98), so they largely restate the prediction. Stage 1, stage 2 (liver) and the
-  bottleneck restore the organ worse than every random order in insertion (0/6); stage 1 is positive in 99% of the patch and none of its top 1% voxels lie
-  within 15 mm of the organ. Passing the randomisation test did not imply faithfulness for any layer.
+- **Grad-CAM depends heavily on the layer, and no layer clearly adds something beyond location.**
+  Seg-Grad-CAM at stage 3 passes the randomisation test (Spearman about 0 after all weights are
+  randomised) and beats random order, but follows the model's own logit map (Spearman 0.90–0.98), so it
+  largely restates the prediction. It ties the distance baseline on mean-fill and beats it on the liver
+  in ROAD (0.81 vs 0.76). Stage 1, stage 2 (liver) and the bottleneck restore the organ worse than every
+  random order in insertion (0/6); stage 1 is positive in 99% of the patch and none of its top 1% voxels
+  lie within 15 mm of the organ. Passing the randomisation test did not imply faithfulness for any layer.
+- **HiResCAM and LayerCAM do not fix this.** At stage 3 both are the masked logit map (Spearman 1.00), and
+  LayerCAM there is unchanged by randomisation. At stages 0–2 LayerCAM is the best CAM: pancreas
+  deletion 0.03–0.10 and insertion 0.43–0.44 (distance: 0.02 and 0.40), liver deletion 0.47–0.57 and
+  insertion 0.41 (distance: 0.48 and 0.40), ROAD gap 0.92 / 0.82 / 0.74 on the pancreas (distance 0.93).
+  But it keeps a high correlation after only the output layer is randomised (0.63–0.85) and a moderate one
+  after all layers (0.14–0.53), so it depends only partly on the trained weights.
+- **The two removal methods disagree for some maps.** Under ROAD, random removal barely hurts (organ
+  probability 0.98 liver, 0.92 pancreas), because the imputation restores most of what was removed. Expected
+  Gradients looks good on liver deletion with the mean fill (0.70) but its ROAD MoRF is 0.94, as for random:
+  its deletion effect was an edge artefact of the fill, not evidence the model used. Stage-1 Seg-Grad-CAM
+  has a negative ROAD gap: removing its least relevant voxels hurts more than removing its most relevant.
+- **Expected Gradients with real-CT baselines** depends much less on the input term than Integrated
+  Gradients (rank correlation with mean |x − baseline| 0.21–0.30 vs 0.62–0.66) and changes more under
+  randomisation (0.36–0.37 vs 0.65–0.68), but it is noisy (two 8-sample runs correlate 0.45) and its ROAD
+  gap is low (liver 0.03, pancreas 0.38). With 5 baselines from other patients, the baseline anatomy is
+  misaligned with the target patch.
 - **Partial randomisation and another target can invert a map.** With only the output layer randomised,
   or with another class as target, stage-1 Grad-CAM for the liver correlates about −0.66 with the original:
   the ranking flips rather than vanishing. For the pancreas these values vary widely between cases
@@ -154,16 +234,23 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   trained-model maps, about as much as the input term |x − baseline| alone does (0.62–0.66). Much of an IG
   map's ranking is image structure, not model behaviour. Explaining another class over the same mask
   barely changes it either (0.73–0.74).
-- **Against organ location**, Integrated Gradients is worse on deletion in every case (liver 0.92 vs
-  0.48, pancreas 0.70 vs 0.02) and better on insertion in 11/12 (0.48 vs 0.40, 0.52 vs 0.40). Occlusion
-  matches location on liver deletion on average (0.48 vs 0.48; lower in 5/6 cases) and is worse on the
-  pancreas in every case (deletion 0.22 vs 0.02, insertion 0.33 vs 0.40); it also uses the same perturbation
-  (mean-value fill) as the deletion test, and its maps are coarse (48 mm).
+- **Against organ location** with the mean fill, Integrated Gradients is worse on deletion in every case
+  (liver 0.92 vs 0.48, pancreas 0.70 vs 0.02) and better on insertion in 11/12 (0.48 vs 0.40, 0.52 vs 0.40);
+  under ROAD its gap is 0.01 and 0.10 against 0.76 and 0.93. Occlusion matches location on liver
+  deletion on average (0.48 vs 0.48; lower in 5/6 cases) and is worse on the pancreas in every case in
+  both tests (ROAD gap 0.81 vs 0.93); it also uses the same perturbation (mean-value fill) as the deletion
+  test, and its maps are coarse (48 mm).
 - **Context.** For these cases the model needs surrounding anatomy: with only the organ visible it
   segments nothing in either organ. The liver needs about 15 mm of context; the pancreas needs about
   60 mm, and removing the other predicted structures lowers pancreas Dice from 0.90 to 0.80. Masked
   inputs are far from the training distribution, so this shows dependence on context, not which context
   the model uses.
+- **Which neighbours matter (semantic occlusion).** Removing a single neighbouring structure barely
+  changes the liver segmentation (1 − Dice at most 0.005; size-matched controls 0.000–0.001). For the
+  pancreas the portal and splenic vein (0.057, about 1000 voxels), stomach (0.040), duodenum (0.031,
+  about 1900 voxels) and the inferior vena cava (0.027) matter more than a hole of the same size
+  elsewhere (0.000–0.005); the liver removal (0.033) is only slightly above its control (0.019). The effects
+  are not additive: removing all other predicted structures at once lowers pancreas Dice by 0.10.
 - **Robustness.** Noise and lower resolution reduce pancreas Dice much more than liver Dice. Global
   intensity shifts of ±100 HU have no effect, but that is expected from the architecture, not a robustness
   result: a constant added to the (already clipped and normalised) input is removed by instance
@@ -187,16 +274,20 @@ mean; all other predicted structures are set to the mean; Gaussian noise (25–2
   held out of the released weights ([docs/DATA.md](docs/DATA.md)).
 - Removed voxels are set to the dataset mean (0 after normalisation, about −50 HU), also used for padding
   where the patch extends past the scan. Perturbed inputs are not re-clipped. Such inputs are out of
-  distribution, which can drive the curves as much as the ranking does; ROAD ([Rong et al. 2022](https://arxiv.org/abs/2202.00449))
-  reduces this with noisy linear imputation and was not used here. Other fill values can change the curves.
+  distribution, which can drive the curves as much as the ranking does. ROAD ([Rong et al. 2022](https://arxiv.org/abs/2202.00449))
+  reduces this with noisy linear imputation; this is a 3D variant (own implementation, 200 Jacobi
+  iterations, noise level set once from the data), reported next to the mean-fill numbers, not in place of
+  them. Wide holes (50% of the patch) are only roughly interpolated.
 - Integrated Gradients is only approximately complete (error reported above); occlusion is coarse (48 mm);
   the viewer shows positive attributions only.
 - Faithfulness is measured by removing voxels, which creates inputs the model never saw
   ([Hooker et al. 2019](https://arxiv.org/abs/1806.10758)).
 - Related work and what is new here: [docs/RELATED.md](docs/RELATED.md).
+- The follow-up methods were added after the first results; with 15 CAM variants, 4 other attribution
+  methods and two removal tests compared on 6 cases, differences of a few hundredths are not evidence.
 - Next steps, not run: the full-resolution (1.5 mm) TotalSegmentator model, other open segmentation
-  models, and gradient-map variants such as HiResCAM ([Draelos & Carin 2020](https://arxiv.org/abs/2011.08891))
-  and LayerCAM (Jiang et al. 2021), each compared against the distance baseline.
+  models, other noise levels and imputers for ROAD, more baselines for Expected Gradients, each compared
+  against the distance baseline.
 
 ## Reproduce
 
@@ -209,7 +300,11 @@ uv run python scripts/aggregate.py              # results/summary.json, results/
 PYTHONPATH=scripts uv run python scripts/compare_devices.py runs/s0013_liver  # CPU vs GPU
 PYTHONPATH=scripts uv run python scripts/gradcam_layers.py     # Grad-CAM per decoder stage, ~25 min
 PYTHONPATH=scripts uv run python scripts/distance_baseline.py  # organ-distance baseline, ~5 min
-uv run python scripts/aggregate.py              # again, adds the layer table
+PYTHONPATH=scripts uv run python scripts/cam_variants.py        # HiResCAM/LayerCAM, ~30 min (writes runs/*/extra_maps.npz)
+PYTHONPATH=scripts uv run python scripts/expected_gradients.py  # ~20 min
+PYTHONPATH=scripts uv run python scripts/road.py                # ~20 min, needs the two above
+PYTHONPATH=scripts uv run python scripts/semantic_occlusion.py  # ~1 min
+uv run python scripts/aggregate.py              # again, adds the follow-up tables
 uv run python scripts/render_viewer.py          # site/data.json, site/img/
 uv run pytest
 ```
