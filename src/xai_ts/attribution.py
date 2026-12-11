@@ -2,7 +2,6 @@
 import numpy as np
 import torch
 import torch.nn.functional as F
-from captum.attr import IntegratedGradients
 from torch import nn
 
 
@@ -19,9 +18,17 @@ class OrganScore(nn.Module):
         return (self.net(x)[:, self.c] * self.mask).sum(dim=(1, 2, 3))
 
 
-def grad_cam(score: OrganScore, layer: nn.Module, x: torch.Tensor) -> np.ndarray:
+CAM_MODES = ("gradcam", "hirescam", "layercam")
+
+
+def grad_cams(score: OrganScore, layer: nn.Module, x: torch.Tensor, modes: tuple[str, ...] = CAM_MODES) -> dict[str, np.ndarray]:
     """Seg-Grad-CAM (Vinogradova et al. 2020): channel weights = mean gradient of the target over the
-    layer's activation; ReLU of the weighted sum, trilinearly upsampled to the input grid."""
+    layer's activation; ReLU of the weighted sum, trilinearly upsampled to the input grid.
+    "hirescam" (Draelos & Carin 2020): ReLU(sum_k grad_k * A_k), no pooling of the gradient.
+    "layercam" (Jiang et al. 2021): ReLU(sum_k ReLU(grad_k) * A_k).
+    One forward/backward pass serves all requested modes."""
+    if not set(modes) <= set(CAM_MODES):
+        raise ValueError(modes)
     acts = {}
     h = layer.register_forward_hook(lambda _m, _i, out: acts.update(a=out))
     try:
@@ -30,9 +37,13 @@ def grad_cam(score: OrganScore, layer: nn.Module, x: torch.Tensor) -> np.ndarray
         h.remove()
     a = acts["a"]
     (g,) = torch.autograd.grad(s, a)
-    cam = F.relu((g.mean(dim=(2, 3, 4), keepdim=True) * a).sum(1, keepdim=True))
-    cam = F.interpolate(cam, size=x.shape[2:], mode="trilinear", align_corners=False)
-    return cam[0, 0].detach().cpu().numpy()
+    weights = {"gradcam": lambda: g.mean(dim=(2, 3, 4), keepdim=True), "hirescam": lambda: g, "layercam": lambda: F.relu(g)}
+    return {m: F.interpolate(F.relu((weights[m]() * a).sum(1, keepdim=True)), size=x.shape[2:], mode="trilinear",
+                             align_corners=False)[0, 0].detach().cpu().numpy() for m in modes}
+
+
+def grad_cam(score: OrganScore, layer: nn.Module, x: torch.Tensor, mode: str = "gradcam") -> np.ndarray:
+    return grad_cams(score, layer, x, (mode,))[mode]
 
 
 def integrated_gradients(score: OrganScore, x: torch.Tensor, baseline: torch.Tensor, n_steps: int) -> tuple[np.ndarray, float]:
@@ -40,11 +51,25 @@ def integrated_gradients(score: OrganScore, x: torch.Tensor, baseline: torch.Ten
     |sum(attr) - (F(x) - F(baseline))| / |F(x) - F(baseline)|.
     Note: a constant (e.g. all-zero) baseline is degenerate for this network: instance normalisation
     makes F(a*x) ~ F(x) for a > 0, so gradients along the straight path vanish. Use a blurred baseline."""
+    from captum.attr import IntegratedGradients  # imported here so the CAM code runs without captum
+
     attr, delta = IntegratedGradients(score).attribute(x, baselines=baseline, n_steps=n_steps, internal_batch_size=1,
                                                        return_convergence_delta=True)
     with torch.no_grad():
         gap = (score(x) - score(baseline)).abs().item()
     return attr[0, 0].detach().cpu().numpy(), float(delta.abs().item() / max(gap, 1e-12))
+
+
+def expected_gradients(score: OrganScore, x: torch.Tensor, baselines: torch.Tensor, n_samples: int, seed: int) -> np.ndarray:
+    """Expected Gradients (Erion et al. 2021): mean over samples of (x - b) * grad F(b + a (x - b)), with a
+    real-image baseline b drawn from `baselines` (n, 1, Z, Y, X) and a ~ U(0, 1)."""
+    rng, attr = np.random.default_rng(seed), torch.zeros_like(x)
+    for _ in range(n_samples):
+        b = baselines[int(rng.integers(len(baselines)))][None]
+        xi = (b + float(rng.random()) * (x - b)).requires_grad_(True)
+        (g,) = torch.autograd.grad(score(xi).sum(), xi)
+        attr += (x - b) * g
+    return (attr / n_samples)[0, 0].detach().cpu().numpy()
 
 
 @torch.no_grad()

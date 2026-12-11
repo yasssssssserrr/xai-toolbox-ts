@@ -1,0 +1,1818 @@
+{
+ "s0013_liver": [
+  {
+   "structure": "lung_lower_lobe_right",
+   "voxels": 14199,
+   "voxels_within_60mm": 13271,
+   "removed": 0.0035940568379709825,
+   "control": 0.00019705404207104316
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 1973,
+   "voxels_within_60mm": 1363,
+   "removed": 0.002728546495907147,
+   "control": 9.8512461826461e-05
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 978,
+   "voxels_within_60mm": 853,
+   "removed": 0.002706293362200407,
+   "control": 4.9258657208950396e-05
+  },
+  {
+   "structure": "stomach",
+   "voxels": 6114,
+   "voxels_within_60mm": 6079,
+   "removed": 0.002177630688598775,
+   "control": 8.621432882149893e-05
+  },
+  {
+   "structure": "heart",
+   "voxels": 8037,
+   "voxels_within_60mm": 7352,
+   "removed": 0.0015406801178312612,
+   "control": 0.00020937249830654814
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 37639,
+   "voxels_within_60mm": 468,
+   "removed": 0.0013903414334051067,
+   "control": 0.0006896042164371563
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 4974,
+   "voxels_within_60mm": 4405,
+   "removed": 0.0012927691114367201,
+   "control": 0.000123146643022487
+  },
+  {
+   "structure": "costal_cartilages",
+   "voxels": 3674,
+   "voxels_within_60mm": 2807,
+   "removed": 0.0012808512734617805,
+   "control": 0.00013547632243360308
+  },
+  {
+   "structure": "lung_middle_lobe_right",
+   "voxels": 2400,
+   "voxels_within_60mm": 2400,
+   "removed": 0.000923907017997716,
+   "control": 6.157711301868485e-05
+  },
+  {
+   "structure": "colon",
+   "voxels": 30032,
+   "voxels_within_60mm": 8214,
+   "removed": 0.0009113749445786024,
+   "control": 0.0003694490283490115
+  },
+  {
+   "structure": "rib_right_9",
+   "voxels": 352,
+   "voxels_within_60mm": 307,
+   "removed": 0.0007513148009016257,
+   "control": 1.2315422603714765e-05
+  },
+  {
+   "structure": "pancreas",
+   "voxels": 2887,
+   "voxels_within_60mm": 2090,
+   "removed": 0.0006899610664826694,
+   "control": 7.388798581353662e-05
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2331,
+   "voxels_within_60mm": 1056,
+   "removed": 0.0006527817122587987,
+   "control": 2.4631148550446902e-05
+  },
+  {
+   "structure": "rib_right_8",
+   "voxels": 264,
+   "voxels_within_60mm": 264,
+   "removed": 0.0006156270777414319,
+   "control": 2.4629935223230426e-05
+  },
+  {
+   "structure": "aorta",
+   "voxels": 2265,
+   "voxels_within_60mm": 999,
+   "removed": 0.0006036787443481906,
+   "control": 6.157711301868485e-05
+  },
+  {
+   "structure": "rib_right_10",
+   "voxels": 388,
+   "voxels_within_60mm": 274,
+   "removed": 0.0005296936399807883,
+   "control": 2.4629935223230426e-05
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 12670,
+   "voxels_within_60mm": 806,
+   "removed": 0.00044341528304681077,
+   "control": 0.000172422286812135
+  },
+  {
+   "structure": "autochthon_right",
+   "voxels": 12607,
+   "voxels_within_60mm": 2297,
+   "removed": 0.00036946722825681455,
+   "control": 0.00020934671510375313
+  },
+  {
+   "structure": "rib_right_11",
+   "voxels": 272,
+   "voxels_within_60mm": 270,
+   "removed": 0.000357200044342032,
+   "control": 1.2315119271910646e-05
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 8330,
+   "voxels_within_60mm": 369,
+   "removed": 0.0003325164103006317,
+   "control": 0.00011084153355422899
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1955,
+   "voxels_within_60mm": 829,
+   "removed": 0.00024635396137173693,
+   "control": 7.38898056698023e-05
+  },
+  {
+   "structure": "vertebrae_T12",
+   "voxels": 1802,
+   "voxels_within_60mm": 1260,
+   "removed": 0.00023400455693090016,
+   "control": 0.00013545963918482062
+  },
+  {
+   "structure": "esophagus",
+   "voxels": 336,
+   "voxels_within_60mm": 245,
+   "removed": 0.00022168033695413314,
+   "control": 1.2315119271910646e-05
+  },
+  {
+   "structure": "vertebrae_T11",
+   "voxels": 1614,
+   "voxels_within_60mm": 384,
+   "removed": 0.00017240954656294605,
+   "control": 8.621220518501005e-05
+  }
+ ],
+ "s0013_pancreas": [
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 978,
+   "voxels_within_60mm": 891,
+   "removed": 0.04048996257230353,
+   "control": 0.0
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2331,
+   "voxels_within_60mm": 2331,
+   "removed": 0.02692240014077074,
+   "control": 0.0
+  },
+  {
+   "structure": "stomach",
+   "voxels": 6114,
+   "voxels_within_60mm": 6044,
+   "removed": 0.012089810017271163,
+   "control": 0.0003462603878116033
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 37639,
+   "voxels_within_60mm": 4100,
+   "removed": 0.011061182163843775,
+   "control": 0.002081165452653466
+  },
+  {
+   "structure": "liver",
+   "voxels": 40600,
+   "voxels_within_60mm": 7841,
+   "removed": 0.01003113109650644,
+   "control": 0.0036376234193660206
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 1973,
+   "voxels_within_60mm": 1117,
+   "removed": 0.00932642487046631,
+   "control": 0.0
+  },
+  {
+   "structure": "aorta",
+   "voxels": 2265,
+   "voxels_within_60mm": 1113,
+   "removed": 0.005364249870219773,
+   "control": 0.0
+  },
+  {
+   "structure": "spleen",
+   "voxels": 6988,
+   "voxels_within_60mm": 1468,
+   "removed": 0.005186721991701226,
+   "control": 0.0003462603878116033
+  },
+  {
+   "structure": "kidney_left",
+   "voxels": 5130,
+   "voxels_within_60mm": 2215,
+   "removed": 0.004490500863557845,
+   "control": 0.0003463803255975284
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 4974,
+   "voxels_within_60mm": 797,
+   "removed": 0.0038181187087816815,
+   "control": 0.0
+  },
+  {
+   "structure": "colon",
+   "voxels": 30032,
+   "voxels_within_60mm": 5664,
+   "removed": 0.0032843560933448757,
+   "control": 0.0008664009703690523
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 8330,
+   "voxels_within_60mm": 786,
+   "removed": 0.0031185031185031464,
+   "control": 0.0034674063800277377
+  },
+  {
+   "structure": "heart",
+   "voxels": 8037,
+   "voxels_within_60mm": 615,
+   "removed": 0.0020782819535850594,
+   "control": 0.0
+  },
+  {
+   "structure": "vertebrae_L3",
+   "voxels": 2521,
+   "voxels_within_60mm": 737,
+   "removed": 0.0015606034333275343,
+   "control": 0.0
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 2279,
+   "voxels_within_60mm": 837,
+   "removed": 0.0015584415584415368,
+   "control": 0.0
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1955,
+   "voxels_within_60mm": 269,
+   "removed": 0.0006930006930007115,
+   "control": 0.0
+  }
+ ],
+ "s0029_liver": [
+  {
+   "structure": "lung_lower_lobe_right",
+   "voxels": 57671,
+   "voxels_within_60mm": 28105,
+   "removed": 0.006978066134817773,
+   "control": 0.003036842465017675
+  },
+  {
+   "structure": "heart",
+   "voxels": 23685,
+   "voxels_within_60mm": 14942,
+   "removed": 0.00694931090866624,
+   "control": 0.0010368979144657064
+  },
+  {
+   "structure": "spleen",
+   "voxels": 10005,
+   "voxels_within_60mm": 4413,
+   "removed": 0.005612284667550038,
+   "control": 0.0005186265204074614
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 53470,
+   "voxels_within_60mm": 11602,
+   "removed": 0.005536447462543226,
+   "control": 0.003745829837875747
+  },
+  {
+   "structure": "stomach",
+   "voxels": 12584,
+   "voxels_within_60mm": 12565,
+   "removed": 0.0054363767917554595,
+   "control": 0.0004991143167516476
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 24956,
+   "voxels_within_60mm": 4196,
+   "removed": 0.004766964642575089,
+   "control": 0.000694777426583526
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 4130,
+   "voxels_within_60mm": 3005,
+   "removed": 0.0046517070887335255,
+   "control": 0.0005579865495873859
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 7502,
+   "voxels_within_60mm": 6610,
+   "removed": 0.003573032391588682,
+   "control": 0.00019578667084341195
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 1277,
+   "voxels_within_60mm": 1200,
+   "removed": 0.0024648851676513095,
+   "control": 1.957943376273974e-05
+  },
+  {
+   "structure": "colon",
+   "voxels": 12049,
+   "voxels_within_60mm": 6558,
+   "removed": 0.0023590677277577354,
+   "control": 0.000948775883486408
+  },
+  {
+   "structure": "lung_middle_lobe_right",
+   "voxels": 31129,
+   "voxels_within_60mm": 11826,
+   "removed": 0.002239280301178259,
+   "control": 0.001563996793806588
+  },
+  {
+   "structure": "aorta",
+   "voxels": 11405,
+   "voxels_within_60mm": 2452,
+   "removed": 0.002143297546462586,
+   "control": 0.0005089755887477398
+  },
+  {
+   "structure": "lung_upper_lobe_left",
+   "voxels": 34336,
+   "voxels_within_60mm": 2133,
+   "removed": 0.001925840477843055,
+   "control": 0.0011738926279543094
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2424,
+   "voxels_within_60mm": 1310,
+   "removed": 0.0015854995302223562,
+   "control": 7.831313507056237e-05
+  },
+  {
+   "structure": "costal_cartilages",
+   "voxels": 7584,
+   "voxels_within_60mm": 2324,
+   "removed": 0.0015466844176439398,
+   "control": 0.000636138541187492
+  },
+  {
+   "structure": "pancreas",
+   "voxels": 2065,
+   "voxels_within_60mm": 1717,
+   "removed": 0.0012441344448906877,
+   "control": 0.00026427837321973957
+  },
+  {
+   "structure": "autochthon_right",
+   "voxels": 16762,
+   "voxels_within_60mm": 1847,
+   "removed": 0.0010666301337690642,
+   "control": 0.000489524182494594
+  },
+  {
+   "structure": "rib_left_8",
+   "voxels": 1129,
+   "voxels_within_60mm": 305,
+   "removed": 0.0008024896752852895,
+   "control": 6.852466398443724e-05
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 5820,
+   "voxels_within_60mm": 442,
+   "removed": 0.0008024111476436779,
+   "control": 0.00037194369946946804
+  },
+  {
+   "structure": "rib_right_9",
+   "voxels": 905,
+   "voxels_within_60mm": 408,
+   "removed": 0.00040135088835591137,
+   "control": 8.81031394085463e-05
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1971,
+   "voxels_within_60mm": 799,
+   "removed": 0.00038182512409312697,
+   "control": 3.91588675255905e-05
+  },
+  {
+   "structure": "rib_right_10",
+   "voxels": 741,
+   "voxels_within_60mm": 548,
+   "removed": 0.00038181017181460053,
+   "control": 6.852600561912947e-05
+  },
+  {
+   "structure": "esophagus",
+   "voxels": 796,
+   "voxels_within_60mm": 356,
+   "removed": 0.0003034426052994643,
+   "control": 4.895002202753851e-05
+  },
+  {
+   "structure": "rib_right_8",
+   "voxels": 1084,
+   "voxels_within_60mm": 282,
+   "removed": 0.0002643715301237082,
+   "control": 3.91588675255905e-05
+  },
+  {
+   "structure": "rib_right_11",
+   "voxels": 539,
+   "voxels_within_60mm": 491,
+   "removed": 0.00023497620865886581,
+   "control": 7.831926849799498e-05
+  },
+  {
+   "structure": "vertebrae_T12",
+   "voxels": 1761,
+   "voxels_within_60mm": 1028,
+   "removed": 0.00020558204191911678,
+   "control": 2.9369438162674122e-05
+  }
+ ],
+ "s0029_pancreas": [
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 1236,
+   "voxels_within_60mm": 1159,
+   "removed": 0.05340027384755819,
+   "control": 0.0014224751066855834
+  },
+  {
+   "structure": "stomach",
+   "voxels": 12797,
+   "voxels_within_60mm": 11143,
+   "removed": 0.0475968268782081,
+   "control": 0.003312825366777128
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 4063,
+   "voxels_within_60mm": 2351,
+   "removed": 0.04580852038479155,
+   "control": 0.0002371354043159135
+  },
+  {
+   "structure": "liver",
+   "voxels": 51045,
+   "voxels_within_60mm": 10375,
+   "removed": 0.03870043000477785,
+   "control": 0.07632850241545897
+  },
+  {
+   "structure": "kidney_left",
+   "voxels": 5317,
+   "voxels_within_60mm": 3766,
+   "removed": 0.03787009410144593,
+   "control": 0.0014218009478672577
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2208,
+   "voxels_within_60mm": 2204,
+   "removed": 0.03634624581539936,
+   "control": 0.0
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 33554,
+   "voxels_within_60mm": 3022,
+   "removed": 0.01784875528417096,
+   "control": 0.0028395646000946018
+  },
+  {
+   "structure": "spleen",
+   "voxels": 9696,
+   "voxels_within_60mm": 4427,
+   "removed": 0.0174099689959456,
+   "control": 0.0014224751066855834
+  },
+  {
+   "structure": "aorta",
+   "voxels": 6842,
+   "voxels_within_60mm": 1178,
+   "removed": 0.012735849056603743,
+   "control": 0.000711743772242035
+  },
+  {
+   "structure": "gallbladder",
+   "voxels": 409,
+   "voxels_within_60mm": 409,
+   "removed": 0.011510453370918494,
+   "control": 0.0
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 7548,
+   "voxels_within_60mm": 606,
+   "removed": 0.009017560512577072,
+   "control": 0.0018939393939394478
+  },
+  {
+   "structure": "colon",
+   "voxels": 14490,
+   "voxels_within_60mm": 1182,
+   "removed": 0.00758293838862556,
+   "control": 0.006619385342789608
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 9563,
+   "voxels_within_60mm": 651,
+   "removed": 0.0045162823864987045,
+   "control": 0.0007114062129476295
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 2117,
+   "voxels_within_60mm": 262,
+   "removed": 0.0009483167377903889,
+   "control": 0.0
+  },
+  {
+   "structure": "vertebrae_L3",
+   "voxels": 2272,
+   "voxels_within_60mm": 657,
+   "removed": 0.000711068973690443,
+   "control": 0.00047415836889519447
+  }
+ ],
+ "s0038_liver": [
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 24246,
+   "voxels_within_60mm": 11073,
+   "removed": 0.005425334785183478,
+   "control": 0.0004279804080079552
+  },
+  {
+   "structure": "lung_lower_lobe_right",
+   "voxels": 27704,
+   "voxels_within_60mm": 22523,
+   "removed": 0.0053213808888040726,
+   "control": 0.0005894768868014433
+  },
+  {
+   "structure": "stomach",
+   "voxels": 12204,
+   "voxels_within_60mm": 11921,
+   "removed": 0.005274241590620177,
+   "control": 0.0008459513150265163
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 32083,
+   "voxels_within_60mm": 1641,
+   "removed": 0.005179188562230763,
+   "control": 0.003150250782803954
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 4030,
+   "voxels_within_60mm": 3199,
+   "removed": 0.004610305835926254,
+   "control": 0.00014270085144840738
+  },
+  {
+   "structure": "spleen",
+   "voxels": 14996,
+   "voxels_within_60mm": 4511,
+   "removed": 0.002942739975698716,
+   "control": 0.0002663065188031055
+  },
+  {
+   "structure": "heart",
+   "voxels": 5919,
+   "voxels_within_60mm": 5887,
+   "removed": 0.0027708216295477817,
+   "control": 0.00016169994197823279
+  },
+  {
+   "structure": "gallbladder",
+   "voxels": 521,
+   "voxels_within_60mm": 521,
+   "removed": 0.0024047829517047647,
+   "control": 3.805030249992569e-05
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 968,
+   "voxels_within_60mm": 883,
+   "removed": 0.002327238185704128,
+   "control": 0.00010464330901172048
+  },
+  {
+   "structure": "colon",
+   "voxels": 14500,
+   "voxels_within_60mm": 4378,
+   "removed": 0.0022973229542434526,
+   "control": 0.00036139536653101434
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2037,
+   "voxels_within_60mm": 1473,
+   "removed": 0.001710994087564921,
+   "control": 4.756333057465145e-05
+  },
+  {
+   "structure": "aorta",
+   "voxels": 2297,
+   "voxels_within_60mm": 1565,
+   "removed": 0.0015996648321303653,
+   "control": 0.0001997773909072631
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 6126,
+   "voxels_within_60mm": 5316,
+   "removed": 0.0013972985561248041,
+   "control": 0.0001616968659342577
+  },
+  {
+   "structure": "costal_cartilages",
+   "voxels": 1681,
+   "voxels_within_60mm": 1663,
+   "removed": 0.0010651855515187991,
+   "control": 0.0
+  },
+  {
+   "structure": "pancreas",
+   "voxels": 2405,
+   "voxels_within_60mm": 1630,
+   "removed": 0.0009413062287849661,
+   "control": 6.658866280451203e-05
+  },
+  {
+   "structure": "autochthon_right",
+   "voxels": 11895,
+   "voxels_within_60mm": 2707,
+   "removed": 0.0007991475759190347,
+   "control": 0.00018072690262627145
+  },
+  {
+   "structure": "rib_right_11",
+   "voxels": 275,
+   "voxels_within_60mm": 255,
+   "removed": 0.0005233459887908909,
+   "control": 1.9025513213200007e-05
+  },
+  {
+   "structure": "lung_middle_lobe_right",
+   "voxels": 2185,
+   "voxels_within_60mm": 2156,
+   "removed": 0.0005232464110053181,
+   "control": 0.00012365289680693614
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 5518,
+   "voxels_within_60mm": 470,
+   "removed": 0.000523196636321277,
+   "control": 0.00022826273040266187
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1971,
+   "voxels_within_60mm": 1382,
+   "removed": 0.00048521982360827387,
+   "control": 5.7078711543256944e-05
+  },
+  {
+   "structure": "rib_right_10",
+   "voxels": 430,
+   "voxels_within_60mm": 226,
+   "removed": 0.0004851736636319881,
+   "control": 2.8538541300027198e-05
+  },
+  {
+   "structure": "rib_right_8",
+   "voxels": 344,
+   "voxels_within_60mm": 240,
+   "removed": 0.00043752853446965556,
+   "control": 0.0
+  },
+  {
+   "structure": "lung_upper_lobe_left",
+   "voxels": 1138,
+   "voxels_within_60mm": 1047,
+   "removed": 0.0003709586904206974,
+   "control": 2.853799834479087e-05
+  },
+  {
+   "structure": "esophagus",
+   "voxels": 243,
+   "voxels_within_60mm": 209,
+   "removed": 0.000332987660428663,
+   "control": 4.756514045989313e-05
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 2174,
+   "voxels_within_60mm": 495,
+   "removed": 0.0003233968078832916,
+   "control": 3.8051026426400014e-05
+  },
+  {
+   "structure": "vertebrae_T11",
+   "voxels": 1421,
+   "voxels_within_60mm": 734,
+   "removed": 0.0003139179817928106,
+   "control": 4.756423550000832e-05
+  },
+  {
+   "structure": "vertebrae_T12",
+   "voxels": 1613,
+   "voxels_within_60mm": 1231,
+   "removed": 0.00030443137926439157,
+   "control": 3.805175038051889e-05
+  },
+  {
+   "structure": "spinal_cord",
+   "voxels": 1962,
+   "voxels_within_60mm": 466,
+   "removed": 0.0002758568207976708,
+   "control": 3.8051026426400014e-05
+  },
+  {
+   "structure": "rib_right_7",
+   "voxels": 270,
+   "voxels_within_60mm": 202,
+   "removed": 0.0001997697891001904,
+   "control": 1.9025513213200007e-05
+  }
+ ],
+ "s0038_pancreas": [
+  {
+   "structure": "small_bowel",
+   "voxels": 32083,
+   "voxels_within_60mm": 3179,
+   "removed": 0.07954300495796507,
+   "control": 0.009075907590759047
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 968,
+   "voxels_within_60mm": 854,
+   "removed": 0.069923182982076,
+   "control": 0.0
+  },
+  {
+   "structure": "stomach",
+   "voxels": 12204,
+   "voxels_within_60mm": 8147,
+   "removed": 0.06573146292585175,
+   "control": 0.005828476269775229
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2037,
+   "voxels_within_60mm": 2037,
+   "removed": 0.06399833229101526,
+   "control": 0.0004158004158003603
+  },
+  {
+   "structure": "liver",
+   "voxels": 52561,
+   "voxels_within_60mm": 9492,
+   "removed": 0.05575467941059342,
+   "control": 0.010930088678077987
+  },
+  {
+   "structure": "spleen",
+   "voxels": 14996,
+   "voxels_within_60mm": 5894,
+   "removed": 0.05458908218356329,
+   "control": 0.00435594275046669
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 4030,
+   "voxels_within_60mm": 2152,
+   "removed": 0.052631578947368474,
+   "control": 0.0012463647694225255
+  },
+  {
+   "structure": "aorta",
+   "voxels": 2297,
+   "voxels_within_60mm": 990,
+   "removed": 0.05142619196335618,
+   "control": 0.0006238303181534954
+  },
+  {
+   "structure": "kidney_left",
+   "voxels": 5369,
+   "voxels_within_60mm": 3750,
+   "removed": 0.02975947818997149,
+   "control": 0.0020781379883624274
+  },
+  {
+   "structure": "gallbladder",
+   "voxels": 521,
+   "voxels_within_60mm": 521,
+   "removed": 0.017248459958932205,
+   "control": 0.00020794343938446147
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 6126,
+   "voxels_within_60mm": 572,
+   "removed": 0.016878516357574536,
+   "control": 0.0018691588785046953
+  },
+  {
+   "structure": "colon",
+   "voxels": 14500,
+   "voxels_within_60mm": 2849,
+   "removed": 0.016427531711374455,
+   "control": 0.009488448844884534
+  },
+  {
+   "structure": "iliopsoas_left",
+   "voxels": 5538,
+   "voxels_within_60mm": 337,
+   "removed": 0.01446280991735538,
+   "control": 0.0020764119601328623
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 2174,
+   "voxels_within_60mm": 1235,
+   "removed": 0.01095720487905727,
+   "control": 0.0004159733777038266
+  },
+  {
+   "structure": "vertebrae_L3",
+   "voxels": 2352,
+   "voxels_within_60mm": 686,
+   "removed": 0.007071547420965052,
+   "control": 0.0004158004158003603
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 5518,
+   "voxels_within_60mm": 374,
+   "removed": 0.005605148432634377,
+   "control": 0.0022873778332294092
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1971,
+   "voxels_within_60mm": 335,
+   "removed": 0.004995836802664466,
+   "control": 0.0006238303181534954
+  }
+ ],
+ "s0040_liver": [
+  {
+   "structure": "stomach",
+   "voxels": 17268,
+   "voxels_within_60mm": 12165,
+   "removed": 0.006518031189083784,
+   "control": 0.00047936193866204846
+  },
+  {
+   "structure": "lung_lower_lobe_right",
+   "voxels": 51581,
+   "voxels_within_60mm": 26326,
+   "removed": 0.005517509647964491,
+   "control": 0.002890526401498228
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 4020,
+   "voxels_within_60mm": 2760,
+   "removed": 0.005201877552679202,
+   "control": 0.000203998368013103
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 28595,
+   "voxels_within_60mm": 3992,
+   "removed": 0.003581093454330886,
+   "control": 0.0005405240023252933
+  },
+  {
+   "structure": "heart",
+   "voxels": 20589,
+   "voxels_within_60mm": 12910,
+   "removed": 0.003060599877576009,
+   "control": 0.000367227027909256
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 840,
+   "voxels_within_60mm": 677,
+   "removed": 0.0025258183447741667,
+   "control": 2.040025296312642e-05
+  },
+  {
+   "structure": "gallbladder",
+   "voxels": 635,
+   "voxels_within_60mm": 635,
+   "removed": 0.0022810590631364702,
+   "control": 2.0400669141995564e-05
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 4814,
+   "voxels_within_60mm": 4769,
+   "removed": 0.0018640183346065875,
+   "control": 6.11995104039531e-05
+  },
+  {
+   "structure": "aorta",
+   "voxels": 5360,
+   "voxels_within_60mm": 1378,
+   "removed": 0.0017261278560266602,
+   "control": 8.160101185250568e-05
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 50838,
+   "voxels_within_60mm": 3255,
+   "removed": 0.0017137610935428205,
+   "control": 0.000876745845652005
+  },
+  {
+   "structure": "lung_middle_lobe_right",
+   "voxels": 19472,
+   "voxels_within_60mm": 12212,
+   "removed": 0.0016333530696829301,
+   "control": 0.0003977197401564547
+  },
+  {
+   "structure": "pancreas",
+   "voxels": 3071,
+   "voxels_within_60mm": 2211,
+   "removed": 0.0013665102998164924,
+   "control": 0.00025501616802503513
+  },
+  {
+   "structure": "costal_cartilages",
+   "voxels": 5142,
+   "voxels_within_60mm": 2056,
+   "removed": 0.0012028787538991281,
+   "control": 0.00020397340186839585
+  },
+  {
+   "structure": "colon",
+   "voxels": 16916,
+   "voxels_within_60mm": 3394,
+   "removed": 0.0011826356462696364,
+   "control": 0.0002957825488296706
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 1551,
+   "voxels_within_60mm": 1033,
+   "removed": 0.000917693123419494,
+   "control": 0.0
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 5935,
+   "voxels_within_60mm": 1011,
+   "removed": 0.0009072467609252399,
+   "control": 0.0001733756233873729
+  },
+  {
+   "structure": "lung_upper_lobe_left",
+   "voxels": 22842,
+   "voxels_within_60mm": 410,
+   "removed": 0.0008053253412438899,
+   "control": 0.0012024129779082404
+  },
+  {
+   "structure": "autochthon_right",
+   "voxels": 16134,
+   "voxels_within_60mm": 3177,
+   "removed": 0.0007748934521503159,
+   "control": 0.000958225448021377
+  },
+  {
+   "structure": "rib_right_8",
+   "voxels": 807,
+   "voxels_within_60mm": 317,
+   "removed": 0.0007138195464186925,
+   "control": 0.0001428075973641807
+  },
+  {
+   "structure": "rib_right_10",
+   "voxels": 567,
+   "voxels_within_60mm": 384,
+   "removed": 0.0007137758743754885,
+   "control": 6.120200742587567e-05
+  },
+  {
+   "structure": "rib_right_9",
+   "voxels": 710,
+   "voxels_within_60mm": 338,
+   "removed": 0.0006425096631413885,
+   "control": 3.06000673201412e-05
+  },
+  {
+   "structure": "rib_right_11",
+   "voxels": 344,
+   "voxels_within_60mm": 330,
+   "removed": 0.0006324336454699431,
+   "control": 1.0200230525225784e-05
+  },
+  {
+   "structure": "esophagus",
+   "voxels": 623,
+   "voxels_within_60mm": 305,
+   "removed": 0.0005101207966046184,
+   "control": 2.040025296312642e-05
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1739,
+   "voxels_within_60mm": 1046,
+   "removed": 0.0004998316893290999,
+   "control": 0.0004894463138575
+  },
+  {
+   "structure": "vertebrae_T12",
+   "voxels": 1451,
+   "voxels_within_60mm": 1132,
+   "removed": 0.0004794206150864344,
+   "control": 3.060131585652659e-05
+  },
+  {
+   "structure": "rib_right_7",
+   "voxels": 928,
+   "voxels_within_60mm": 265,
+   "removed": 0.000367212044555032,
+   "control": 1.0200438618879204e-05
+  },
+  {
+   "structure": "vertebrae_T11",
+   "voxels": 1325,
+   "voxels_within_60mm": 528,
+   "removed": 0.0003366144744223476,
+   "control": 6.119826196937517e-05
+  },
+  {
+   "structure": "spinal_cord",
+   "voxels": 2001,
+   "voxels_within_60mm": 363,
+   "removed": 0.0003365801417716252,
+   "control": 3.060194016302198e-05
+  }
+ ],
+ "s0040_pancreas": [
+  {
+   "structure": "stomach",
+   "voxels": 17205,
+   "voxels_within_60mm": 12878,
+   "removed": 0.04094861660079052,
+   "control": 0.00538248246615558
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 805,
+   "voxels_within_60mm": 802,
+   "removed": 0.037625019844419794,
+   "control": 0.0
+  },
+  {
+   "structure": "liver",
+   "voxels": 49132,
+   "voxels_within_60mm": 8542,
+   "removed": 0.029535864978902926,
+   "control": 0.00803410395146742
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 30746,
+   "voxels_within_60mm": 8294,
+   "removed": 0.02752293577981646,
+   "control": 0.0024473813020068347
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 4034,
+   "voxels_within_60mm": 2129,
+   "removed": 0.02548387096774196,
+   "control": 0.0006540222367560355
+  },
+  {
+   "structure": "spleen",
+   "voxels": 5926,
+   "voxels_within_60mm": 5301,
+   "removed": 0.015980629539951607,
+   "control": 0.0001634788294915257
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 1543,
+   "voxels_within_60mm": 1543,
+   "removed": 0.015498869874071675,
+   "control": 0.0001634788294915257
+  },
+  {
+   "structure": "kidney_left",
+   "voxels": 5213,
+   "voxels_within_60mm": 3810,
+   "removed": 0.014153245485602706,
+   "control": 0.0014737186834780092
+  },
+  {
+   "structure": "aorta",
+   "voxels": 4346,
+   "voxels_within_60mm": 1239,
+   "removed": 0.012674683132921638,
+   "control": 0.0014708285667592857
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 46613,
+   "voxels_within_60mm": 535,
+   "removed": 0.007675975828842052,
+   "control": 0.007349338559529683
+  },
+  {
+   "structure": "heart",
+   "voxels": 19047,
+   "voxels_within_60mm": 693,
+   "removed": 0.0072202166064981865,
+   "control": 0.002948885976408966
+  },
+  {
+   "structure": "colon",
+   "voxels": 19224,
+   "voxels_within_60mm": 4135,
+   "removed": 0.006709212894779881,
+   "control": 0.0014698677119059367
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 1930,
+   "voxels_within_60mm": 778,
+   "removed": 0.004890772742093263,
+   "control": 0.0006540222367560355
+  },
+  {
+   "structure": "gallbladder",
+   "voxels": 635,
+   "voxels_within_60mm": 361,
+   "removed": 0.003261578604044413,
+   "control": 0.0009816753926701338
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1727,
+   "voxels_within_60mm": 625,
+   "removed": 0.0031040679627512002,
+   "control": 0.0006538084341287664
+  }
+ ],
+ "s0119_liver": [
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 3552,
+   "voxels_within_60mm": 2349,
+   "removed": 0.0038840416549394963,
+   "control": 0.00011290686796350258
+  },
+  {
+   "structure": "lung_lower_lobe_right",
+   "voxels": 28514,
+   "voxels_within_60mm": 22187,
+   "removed": 0.003773219032536912,
+   "control": 0.0009752323229066384
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 37002,
+   "voxels_within_60mm": 3703,
+   "removed": 0.0035627829919334664,
+   "control": 0.001506521546480566
+  },
+  {
+   "structure": "stomach",
+   "voxels": 25151,
+   "voxels_within_60mm": 18211,
+   "removed": 0.003517810424632728,
+   "control": 0.001684193561384384
+  },
+  {
+   "structure": "heart",
+   "voxels": 20408,
+   "voxels_within_60mm": 13925,
+   "removed": 0.003242547370961857,
+   "control": 0.0010797917774661991
+  },
+  {
+   "structure": "lung_middle_lobe_right",
+   "voxels": 15932,
+   "voxels_within_60mm": 15197,
+   "removed": 0.00225270688165613,
+   "control": 0.0001451659730958843
+  },
+  {
+   "structure": "rib_right_9",
+   "voxels": 810,
+   "voxels_within_60mm": 594,
+   "removed": 0.001771850133694186,
+   "control": 3.226014581581005e-05
+  },
+  {
+   "structure": "costal_cartilages",
+   "voxels": 5244,
+   "voxels_within_60mm": 3722,
+   "removed": 0.0014674342476577173,
+   "control": 0.0002177331559211071
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 7009,
+   "voxels_within_60mm": 5477,
+   "removed": 0.001434766487723893,
+   "control": 0.00016129292407940365
+  },
+  {
+   "structure": "gallbladder",
+   "voxels": 509,
+   "voxels_within_60mm": 509,
+   "removed": 0.0014185083095572537,
+   "control": 1.613033309133538e-05
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 1144,
+   "voxels_within_60mm": 818,
+   "removed": 0.001378620895377991,
+   "control": 5.645844255353083e-05
+  },
+  {
+   "structure": "rib_right_10",
+   "voxels": 609,
+   "voxels_within_60mm": 578,
+   "removed": 0.0009995485909589652,
+   "control": 3.226066618278178e-05
+  },
+  {
+   "structure": "aorta",
+   "voxels": 4297,
+   "voxels_within_60mm": 1289,
+   "removed": 0.0009764915706987898,
+   "control": 0.00011291415298253504
+  },
+  {
+   "structure": "rib_right_8",
+   "voxels": 854,
+   "voxels_within_60mm": 502,
+   "removed": 0.000943114858492522,
+   "control": 8.0651014993105e-06
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 1963,
+   "voxels_within_60mm": 1156,
+   "removed": 0.0008871397003080705,
+   "control": 4.8391779849610295e-05
+  },
+  {
+   "structure": "pancreas",
+   "voxels": 3115,
+   "voxels_within_60mm": 2235,
+   "removed": 0.0008227929788332533,
+   "control": 0.0001371000911312148
+  },
+  {
+   "structure": "rib_right_7",
+   "voxels": 851,
+   "voxels_within_60mm": 560,
+   "removed": 0.0007577589681579955,
+   "control": 4.83886576986281e-05
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 23608,
+   "voxels_within_60mm": 547,
+   "removed": 0.0006370710858433215,
+   "control": 0.0005804204823939285
+  },
+  {
+   "structure": "colon",
+   "voxels": 8105,
+   "voxels_within_60mm": 2611,
+   "removed": 0.0006126364325212963,
+   "control": 0.00016934527889556072
+  },
+  {
+   "structure": "autochthon_right",
+   "voxels": 20296,
+   "voxels_within_60mm": 887,
+   "removed": 0.0006046192913862214,
+   "control": 0.00020163729483402282
+  },
+  {
+   "structure": "vertebrae_T12",
+   "voxels": 1776,
+   "voxels_within_60mm": 719,
+   "removed": 0.0005163955589981839,
+   "control": 1.613033309133538e-05
+  },
+  {
+   "structure": "rib_right_11",
+   "voxels": 367,
+   "voxels_within_60mm": 367,
+   "removed": 0.00044365214445318824,
+   "control": 3.226066618278178e-05
+  },
+  {
+   "structure": "lung_upper_lobe_left",
+   "voxels": 10016,
+   "voxels_within_60mm": 301,
+   "removed": 0.00041124720795404635,
+   "control": 0.00022580280963213628
+  },
+  {
+   "structure": "esophagus",
+   "voxels": 609,
+   "voxels_within_60mm": 385,
+   "removed": 0.00036292956746863947,
+   "control": 2.4195304497931502e-05
+  },
+  {
+   "structure": "sternum",
+   "voxels": 720,
+   "voxels_within_60mm": 317,
+   "removed": 0.00031452373847751236,
+   "control": 1.6130072907905024e-05
+  },
+  {
+   "structure": "rib_right_6",
+   "voxels": 613,
+   "voxels_within_60mm": 466,
+   "removed": 0.0002822512358572338,
+   "control": 3.226014581581005e-05
+  },
+  {
+   "structure": "pulmonary_vein",
+   "voxels": 733,
+   "voxels_within_60mm": 216,
+   "removed": 0.00026614405651936845,
+   "control": 5.645571049506248e-05
+  },
+  {
+   "structure": "vertebrae_T10",
+   "voxels": 1423,
+   "voxels_within_60mm": 317,
+   "removed": 0.0002580645161290862,
+   "control": 8.871325456671908e-05
+  },
+  {
+   "structure": "vertebrae_T11",
+   "voxels": 1599,
+   "voxels_within_60mm": 1010,
+   "removed": 0.000241939386119161,
+   "control": 6.452237313292475e-05
+  },
+  {
+   "structure": "rib_right_5",
+   "voxels": 386,
+   "voxels_within_60mm": 304,
+   "removed": 0.0002177401795147027,
+   "control": 3.226066618278178e-05
+  }
+ ],
+ "s0119_pancreas": [
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 1132,
+   "voxels_within_60mm": 1080,
+   "removed": 0.03246339910884788,
+   "control": 0.00016204829039057067
+  },
+  {
+   "structure": "stomach",
+   "voxels": 25114,
+   "voxels_within_60mm": 15669,
+   "removed": 0.02658227848101269,
+   "control": 0.0027503640187671596
+  },
+  {
+   "structure": "liver",
+   "voxels": 61963,
+   "voxels_within_60mm": 6688,
+   "removed": 0.01998066387367059,
+   "control": 0.006785137318255252
+  },
+  {
+   "structure": "spleen",
+   "voxels": 12995,
+   "voxels_within_60mm": 836,
+   "removed": 0.01716118684843626,
+   "control": 0.002755714054141656
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 37013,
+   "voxels_within_60mm": 5759,
+   "removed": 0.014978257368336245,
+   "control": 0.005330318203844331
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 3576,
+   "voxels_within_60mm": 2115,
+   "removed": 0.01481004507405026,
+   "control": 0.000486144871171601
+  },
+  {
+   "structure": "kidney_left",
+   "voxels": 11126,
+   "voxels_within_60mm": 4477,
+   "removed": 0.014646708514405304,
+   "control": 0.001457962092985543
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 2039,
+   "voxels_within_60mm": 2038,
+   "removed": 0.014184397163120588,
+   "control": 0.0
+  },
+  {
+   "structure": "aorta",
+   "voxels": 4322,
+   "voxels_within_60mm": 1106,
+   "removed": 0.006927662316739136,
+   "control": 0.0009721322099806029
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 7122,
+   "voxels_within_60mm": 566,
+   "removed": 0.006156837329876819,
+   "control": 0.0003240440699935343
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 10825,
+   "voxels_within_60mm": 437,
+   "removed": 0.0035621761658031215,
+   "control": 0.0017825311942959443
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 2034,
+   "voxels_within_60mm": 475,
+   "removed": 0.002593192868719618,
+   "control": 0.0003240440699935343
+  },
+  {
+   "structure": "colon",
+   "voxels": 8127,
+   "voxels_within_60mm": 596,
+   "removed": 0.0022690437601297075,
+   "control": 0.0009715025906735786
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 2241,
+   "voxels_within_60mm": 600,
+   "removed": 0.0021066277750769746,
+   "control": 0.00016199578810949244
+  }
+ ],
+ "s0235_liver": [
+  {
+   "structure": "heart",
+   "voxels": 7160,
+   "voxels_within_60mm": 7160,
+   "removed": 0.0037172364051391016,
+   "control": 0.00019001472614132986
+  },
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 1218,
+   "voxels_within_60mm": 1204,
+   "removed": 0.002498142204373277,
+   "control": 1.5834560511795992e-05
+  },
+  {
+   "structure": "lung_lower_lobe_right",
+   "voxels": 11759,
+   "voxels_within_60mm": 11459,
+   "removed": 0.0024256067980404916,
+   "control": 0.00014251330124148698
+  },
+  {
+   "structure": "stomach",
+   "voxels": 7522,
+   "voxels_within_60mm": 7522,
+   "removed": 0.002300740822732239,
+   "control": 7.125608645741632e-05
+  },
+  {
+   "structure": "kidney_right",
+   "voxels": 4998,
+   "voxels_within_60mm": 4982,
+   "removed": 0.0022618350916596697,
+   "control": 3.9586714698502945e-05
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 1907,
+   "voxels_within_60mm": 1635,
+   "removed": 0.0021263645489972838,
+   "control": 0.00025329280648433983
+  },
+  {
+   "structure": "spleen",
+   "voxels": 12512,
+   "voxels_within_60mm": 6007,
+   "removed": 0.0020320221387626347,
+   "control": 0.000197942976587262
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 15957,
+   "voxels_within_60mm": 6787,
+   "removed": 0.0016561407957399465,
+   "control": 0.0001821219583653111
+  },
+  {
+   "structure": "colon",
+   "voxels": 31336,
+   "voxels_within_60mm": 11195,
+   "removed": 0.0015369501838001787,
+   "control": 0.0006808429786088199
+  },
+  {
+   "structure": "costal_cartilages",
+   "voxels": 1600,
+   "voxels_within_60mm": 1594,
+   "removed": 0.001068756679729277,
+   "control": 0.00014253135689856755
+  },
+  {
+   "structure": "hip_right",
+   "voxels": 7627,
+   "voxels_within_60mm": 586,
+   "removed": 0.0010616720542562241,
+   "control": 0.0002770368142349655
+  },
+  {
+   "structure": "lung_middle_lobe_right",
+   "voxels": 4544,
+   "voxels_within_60mm": 4544,
+   "removed": 0.0008551881413910722,
+   "control": 3.166861956482858e-05
+  },
+  {
+   "structure": "aorta",
+   "voxels": 1623,
+   "voxels_within_60mm": 1182,
+   "removed": 0.00065722271931834,
+   "control": 4.7503681535276954e-05
+  },
+  {
+   "structure": "rib_right_10",
+   "voxels": 344,
+   "voxels_within_60mm": 296,
+   "removed": 0.0006255493352548269,
+   "control": 1.5835061994318167e-05
+  },
+  {
+   "structure": "rib_right_11",
+   "voxels": 200,
+   "voxels_within_60mm": 200,
+   "removed": 0.0006254403812810949,
+   "control": 0.0
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 1463,
+   "voxels_within_60mm": 1084,
+   "removed": 0.0006094231058417776,
+   "control": 4.750518598284348e-05
+  },
+  {
+   "structure": "pancreas",
+   "voxels": 1504,
+   "voxels_within_60mm": 1269,
+   "removed": 0.0004986820545700432,
+   "control": 7.125721479295244e-05
+  },
+  {
+   "structure": "autochthon_right",
+   "voxels": 12841,
+   "voxels_within_60mm": 2603,
+   "removed": 0.0004829885112077603,
+   "control": 0.00044319225046696165
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 6495,
+   "voxels_within_60mm": 338,
+   "removed": 0.00042757375647295426,
+   "control": 0.00015834560511773788
+  },
+  {
+   "structure": "rib_right_9",
+   "voxels": 258,
+   "voxels_within_60mm": 258,
+   "removed": 0.00041963911036513313,
+   "control": 0.0
+  },
+  {
+   "structure": "vertebrae_L1",
+   "voxels": 1249,
+   "voxels_within_60mm": 676,
+   "removed": 0.00030881060408105565,
+   "control": 1.5834560511795992e-05
+  },
+  {
+   "structure": "vertebrae_T12",
+   "voxels": 1130,
+   "voxels_within_60mm": 871,
+   "removed": 0.00026129714235945123,
+   "control": 7.917468310303377e-06
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 1466,
+   "voxels_within_60mm": 344,
+   "removed": 0.000237544737592299,
+   "control": 5.542052301144018e-05
+  },
+  {
+   "structure": "spinal_cord",
+   "voxels": 1769,
+   "voxels_within_60mm": 246,
+   "removed": 0.00022962112514346433,
+   "control": 4.7502177183078587e-05
+  },
+  {
+   "structure": "esophagus",
+   "voxels": 275,
+   "voxels_within_60mm": 260,
+   "removed": 0.00021377502949304628,
+   "control": 0.0
+  },
+  {
+   "structure": "vertebrae_T11",
+   "voxels": 989,
+   "voxels_within_60mm": 517,
+   "removed": 0.0001741911985938538,
+   "control": 7.125270166497e-05
+  },
+  {
+   "structure": "lung_upper_lobe_left",
+   "voxels": 535,
+   "voxels_within_60mm": 423,
+   "removed": 0.0001266764840941459,
+   "control": 2.3752404931021154e-05
+  }
+ ],
+ "s0235_pancreas": [
+  {
+   "structure": "portal_vein_and_splenic_vein",
+   "voxels": 1218,
+   "voxels_within_60mm": 978,
+   "removed": 0.1059850374064838,
+   "control": 0.0003323363243602495
+  },
+  {
+   "structure": "aorta",
+   "voxels": 1623,
+   "voxels_within_60mm": 867,
+   "removed": 0.05982905982905984,
+   "control": 0.001997336884154488
+  },
+  {
+   "structure": "stomach",
+   "voxels": 7522,
+   "voxels_within_60mm": 7320,
+   "removed": 0.04426494345718901,
+   "control": 0.001993355481727521
+  },
+  {
+   "structure": "liver",
+   "voxels": 63152,
+   "voxels_within_60mm": 8728,
+   "removed": 0.04303147077713554,
+   "control": 0.006310195948189934
+  },
+  {
+   "structure": "duodenum",
+   "voxels": 1463,
+   "voxels_within_60mm": 1458,
+   "removed": 0.02775057133529224,
+   "control": 0.0013280212483399723
+  },
+  {
+   "structure": "spleen",
+   "voxels": 12512,
+   "voxels_within_60mm": 5350,
+   "removed": 0.019337921992789275,
+   "control": 0.001993355481727521
+  },
+  {
+   "structure": "kidney_left",
+   "voxels": 5040,
+   "voxels_within_60mm": 3138,
+   "removed": 0.01889294000662911,
+   "control": 0.0006644518272425071
+  },
+  {
+   "structure": "inferior_vena_cava",
+   "voxels": 1907,
+   "voxels_within_60mm": 993,
+   "removed": 0.016683022571148176,
+   "control": 0.0006644518272425071
+  },
+  {
+   "structure": "small_bowel",
+   "voxels": 25927,
+   "voxels_within_60mm": 3020,
+   "removed": 0.0158311345646438,
+   "control": 0.008005336891260817
+  },
+  {
+   "structure": "colon",
+   "voxels": 31336,
+   "voxels_within_60mm": 3838,
+   "removed": 0.011936339522546469,
+   "control": 0.0029890401859846705
+  },
+  {
+   "structure": "vertebrae_L2",
+   "voxels": 1466,
+   "voxels_within_60mm": 770,
+   "removed": 0.007653910149750365,
+   "control": 0.0009963467286615568
+  },
+  {
+   "structure": "vertebrae_L3",
+   "voxels": 1573,
+   "voxels_within_60mm": 797,
+   "removed": 0.006969797543976086,
+   "control": 0.0
+  },
+  {
+   "structure": "iliopsoas_left",
+   "voxels": 7153,
+   "voxels_within_60mm": 278,
+   "removed": 0.006671114076050699,
+   "control": 0.0019920318725099584
+  },
+  {
+   "structure": "lung_lower_lobe_left",
+   "voxels": 15957,
+   "voxels_within_60mm": 289,
+   "removed": 0.005333333333333301,
+   "control": 0.005952380952380931
+  },
+  {
+   "structure": "iliopsoas_right",
+   "voxels": 6495,
+   "voxels_within_60mm": 322,
+   "removed": 0.004666666666666708,
+   "control": 0.0019946808510638014
+  }
+ ]
+}
