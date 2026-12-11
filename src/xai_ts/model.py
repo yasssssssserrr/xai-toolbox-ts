@@ -40,7 +40,7 @@ def load_predictor(device: str | None = None) -> nnUNetPredictor:
     torch.use_deterministic_algorithms(True, warn_only=True)
     p = nnUNetPredictor(device=torch.device(device), use_mirroring=False, verbose=False, allow_tqdm=False)
     p.initialize_from_trained_model_folder(str(MODEL_DIR), use_folds=(0,), checkpoint_name="checkpoint_final.pth")
-    p.network.eval()
+    p.network.to(device).eval()  # nnU-Net only moves the network inside its own predict calls
     return p
 
 
