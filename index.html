@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: CT segmentation</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=625fe8ce"></head><body>
+<link rel="stylesheet" href="style.css?v=006bf804"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="docs.html">Documentation</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
 <aside class="side" aria-label="Controls">
@@ -45,11 +45,11 @@
   <dl class="facts" id="facts"></dl></section>
  <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
   <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
- <p id="headline"><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, in any of the 6 audited cases (liver and pancreas).</p>
+ <p id="headline"><strong>No explanation method did better than a very simple map that only colours what is close to the organ.</strong> The test (ROAD) removes the marked voxels and watches how much the model's output changes; this holds in all 6 cases tested (liver and pancreas).</p>
  <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest. Deletion and insertion are more mixed. One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</p></details>
 </section>
   <div class="seg" role="radiogroup" aria-label="Organ" id="gOrgans"></div>
-  <p class="note">Share of squared attribution that falls inside the predicted organ, one value per example case (bar = min to max over cases, tick = mean). It measures where a map puts its mass, not whether the model relies on it. The distance reference puts its mass there by construction, so a method that does not beat it explains location only.</p>
+  <p class="note">Share of squared attribution that falls inside the predicted organ, one value per example case (bar = min to max over cases, tick = mean). It measures where a map puts its mass, not whether the model relies on it. <strong>How to read:</strong> one line per method; the dark tick is the average case, the light bar runs from the lowest to the highest. The distance reference puts its mass there by construction, so a method that does not beat it explains location only.</p>
   <div id="gbars"></div><div id="faith"></div></section>
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
@@ -171,13 +171,13 @@ function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o
 function globalDetail(org){const G=X.global,o=G.organs[org];if(!o){$('faith').innerHTML=`<p class="note">Fewer than three cases have ${organName(org).toLowerCase()}, so there is no aggregate.</p>`;return}
  const name=Object.fromEntries(G.methods),ids=G.methods.map(m=>m[0]);
  const nCases=Math.max(...Object.values(o.profiles).map(p=>Object.keys(p.cases).length));
- let h=`<h3>Aggregated attribution (n = ${nCases} cases)</h3><p class="note">Mean attribution by distance to the predicted organ surface; faint lines are single cases. 1 means the map's average. Cases are not registered to each other, so maps are compared by distance, not voxel by voxel.</p>${profileChart(o)}
- <h3>Consistency between cases</h3><p class="note">Spearman correlation between the cases' distance profiles. Consistent does not mean faithful: the distance baseline is consistent by construction.</p>
+ let h=`<h3>Aggregated attribution (n = ${nCases} cases)</h3><p class="note">Mean attribution by distance to the predicted organ surface; faint lines are single cases. 1 means the map's average. <strong>How to read:</strong> left of the dashed line is inside the organ, right is outside; a high line means the map is strong at that distance. Cases are not registered to each other, so maps are compared by distance, not voxel by voxel.</p>${profileChart(o)}
+ <h3>Consistency between cases</h3><p class="note">Spearman correlation between the cases' distance profiles. <strong>How to read:</strong> 1 means the method behaves the same way from patient to patient, 0 means no pattern. Consistent does not mean faithful: the distance baseline is consistent by construction.</p>
  <div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Cases</th><th scope="col">Mean (min to max over pairs)</th></tr></thead><tbody>${ids.filter(i=>o.profiles[i]).map(i=>{const p=o.profiles[i],c=p.consistency;return `<tr><th scope="row">${name[i]}</th><td>${Object.keys(p.cases).length}</td><td>${c?`${num(c.mean)} (${num(c.min)} to ${num(c.max)})`:'n/a'}</td></tr>`}).join('')}</tbody></table></div>
  <h3>Faithfulness and sanity</h3>`;
  if(!o.stats){$('faith').innerHTML=h+`<p class="note">Not audited for ${organName(org).toLowerCase()}. The audit covers liver and pancreas.</p>`;return}
  const S=o.stats;
- h+=`<p class="note">Mean and 95% t-interval over ${S.cases.length} cases. "vs baseline" is the mean per-case difference to the distance baseline, its interval, and the cases where the method was better. Only the audited cases have these scores. With so few, this is descriptive, not a significance test.</p>`;
+ h+=`<p class="note">Mean and 95% t-interval over ${S.cases.length} cases. "vs baseline" is the mean per-case difference to the distance baseline, its interval, and the cases where the method was better. Only the audited cases have these scores. With so few, this is descriptive, not a significance test. <a href="docs.html#scores">What each test means</a></p>`;
  for(const [m,label,better] of G.metrics){const rows=S.metrics[m];
   h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">n</th><th scope="col">Mean [95% CI]</th><th scope="col">SD</th><th scope="col">vs baseline [95% CI]</th><th scope="col">Better in</th></tr></thead><tbody>${ids.map(i=>{const r=rows[i];
    if(!r)return `<tr><th scope="row">${name[i]}</th><td colspan="5">n/a${i==='distance'&&m==='randomised'?' (does not use the model weights)':i==='random'?'':' (not computed in the audit)'}</td></tr>`;

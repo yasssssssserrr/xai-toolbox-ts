@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: chest X-ray detection</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=625fe8ce"></head><body>
+<link rel="stylesheet" href="style.css?v=006bf804"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="docs.html">Documentation</a></nav>
 </header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
@@ -28,15 +28,15 @@
   <dl class="facts" id="facts"></dl></section>
  <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
   <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
- <p id="headline"><strong>Occlusion and D-RISE explain this detector best, ahead of a map of where boxes usually sit. The detector itself finds few of the small findings and draws many wrong boxes.</strong></p>
+ <p id="headline"><strong>Occlusion and D-RISE explain this detector best, better than a map that never looks at the image. The detector itself misses most small findings and draws many wrong boxes.</strong></p>
  <details><summary>Details and limits</summary><p>Averaged over 163 correct detections from 145 patients, occlusion, D-RISE and Integrated Gradients beat that location-only map at landing inside the radiologist's box and on both deletion and insertion; on enlarged hearts the location map still lands inside the box more often. Grad-CAM is worse than the map. Deletion separates the three good methods poorly, because this detector's score falls to almost nothing once a tenth of the image is hidden. D-RISE and occlusion also have a head start: they are built from the same block hiding that the two curve tests use.</p><p>With one guess per finding, the detector finds 22 of 126 effusions (usual box: 0), 21 of 68 masses (0), 19 of 71 nodules (0), 20 of 100 infiltrations (9), 15 of 82 pneumothoraces (6), 6 of 156 atelectases (6) and 71 of 115 enlarged hearts (usual box: 109). Most boxes it draws for effusion, mass or nodule miss the radiologist's box. It was trained on another dataset (VinDr-CXR), so these are results on X-rays it has not learned from. The explained detections are correct boxes, even where the detector ranked a wrong box higher, and some have very low scores. Atelectasis has too few to explain.</p></details>
 </section>
   <div id="tables"></div></section>
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l">YOLO26l trained on VinDr-CXR</a> (AGPL-3.0, <a href="https://github.com/NextBai/chesteye">code</a>). <strong>Not for medical use.</strong></footer>
-<script src="detect_data.js"></script>
+<script src="detect_data.js?v=39ba4309"></script>
 <script src="bar.js?v=2dfb254b"></script>
 <script>window.PAGE={dir:'detect',scripts:'detect.py, then detect_explain.py',score:'Detector probability for',allDetected:true,
  scoreText:r=>r.score.toFixed(2),
  note:g=>`${g.targets} correct detections (same finding, score of at least 0.02, overlap with the box of at least 0.4) from ${g.patients} patients. The explained score is the class probability times the overlap with the detector's own box. Deletion and insertion hide or restore blocks of the image, because scattered single pixels add noise of their own. A share can exceed 1: a partly restored image sometimes scores higher than the full one, mostly for weak detections.`};</script>
-<script src="viewer.js?v=566db120"></script></body></html>
+<script src="viewer.js?v=49f9af67"></script></body></html>

@@ -9,6 +9,7 @@ a{color:var(--primary-dark)}
 :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--border)}
 header h1{margin:0;display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;letter-spacing:-.01em;color:var(--primary)}
+header nav{margin-right:auto}header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
 #status{font-size:.8rem;color:var(--muted);padding:4px 12px;border-radius:999px;border:1px solid var(--border)}
 .chooser{width:fit-content;max-width:calc(100% - 32px);margin:12px auto 0;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;justify-content:center}
 .chooser label.f{margin:0}.chooser select,.chooser button{min-height:40px;font-size:.9rem}.chooser .note{margin:0;flex:0 0 100%;width:0;min-width:100%;text-align:center;font-size:.78rem}
@@ -55,4 +56,8 @@ caption{text-align:left;font-weight:600;padding:14px 0 4px}td small{color:var(--
 summary::before{content:"";border:5px solid transparent;border-left-color:currentColor}details[open]>summary::before{transform:rotate(90deg)}
 svg text{fill:var(--muted)}
 .note{color:var(--muted);font-size:.85rem;max-width:90ch}footer{padding:4px 20px 24px;max-width:1700px;margin:0 auto}
+#labels th[scope=row]{font-weight:400;white-space:nowrap}#labels .picked{background:var(--soft)}#labels .picked th{font-weight:700}
+.bar{display:inline-block;position:relative;width:min(160px,22vw);height:10px;margin-right:8px;background:#edf0f5;border-radius:3px}.bar i{position:absolute;top:0;left:0;height:10px;border-radius:3px;background:var(--primary)}
+.bar.signed::after{content:"";position:absolute;left:50%;top:-2px;height:14px;width:1px;background:var(--control)}.bar i.neg{background:#b45309}
+.doc{max-width:860px;margin:0 auto;padding:8px 16px 32px}.doc h2{margin:28px 0 6px;font-size:1.15rem;text-transform:none;letter-spacing:0;color:var(--primary)}.doc dt{font-weight:600;margin-top:10px}.doc dd{margin:2px 0 0}.doc nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

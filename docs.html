@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veriscope: documentation</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=006bf804"></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="index.html">Back to the viewer</a></nav></header>
+<main id="main" class="doc">
+<h2>What this is</h2>
+<p>A model looks at a medical image and gives an answer. An <strong>explanation method</strong> draws a heat map of the parts of the image behind that answer. Veriscope shows these maps and tests whether they can be trusted. It is a research demo and <strong>not for medical use</strong>.</p>
+<nav aria-label="On this page"><a href="#use">Using the viewer</a><a href="#controls">Controls</a><a href="#data">Datasets</a><a href="#models">Models</a><a href="#methods">Methods</a><a href="#reference">Reference maps</a><a href="#scores">Scores and tests</a><a href="#labels">All labels chart</a><a href="#limits">Limits</a></nav>
+
+<h2 id="use">Using the viewer</h2>
+<p>Choose a problem type, then an explanation method, and press <strong>Show explanation</strong>. There is one model per problem type.</p>
+<dl>
+<dt>Segmentation</dt><dd>The model marks which voxels of a CT scan belong to an organ.</dd>
+<dt>Classification</dt><dd>The model says which findings it sees in a chest X-ray.</dd>
+<dt>Detection</dt><dd>The model draws a box around each finding in a chest X-ray.</dd>
+<dt>Local tab</dt><dd>One case or image: the input, the map of the chosen method, and a reference map.</dd>
+<dt>Global tab</dt><dd>All cases or images together, with the main finding and the test results.</dd>
+</dl>
+
+<h2 id="controls">Controls</h2>
+<dl>
+<dt>Heat opacity</dt><dd>How strongly the orange colour covers the image. It changes only the picture.</dd>
+<dt>Minimum relevance shown</dt><dd>Hides weak parts of the map. Each map is scaled from 0 to 100% (its strongest 0.5% of points count as 100%); points below the chosen value are not coloured. It changes only the picture, never the numbers. It starts at 0% for CT and 10% for X-rays.</dd>
+<dt>Case, Organ, Slice (CT)</dt><dd>Which scan, which organ, and which cut through the body. The mouse wheel over an image also changes the slice. Only every third slice around the organ is stored.</dd>
+<dt>Layer (CT)</dt><dd>Which part of the network Seg-Grad-CAM, HiResCAM and LayerCAM read. Early decoder stages are coarser; the last one is close to the model's output itself.</dd>
+<dt>Compare with (CT)</dt><dd>Which reference map is shown third, next to the chosen method, or none.</dd>
+<dt>Finding, Image (X-ray)</dt><dd>The finding to explain and the image. "detected" means the model reports it, "missed" means it does not.</dd>
+<dt>Only images where the model detects the finding</dt><dd>On the classification Global tab, leaves out missed images.</dd>
+<dt>Recompute live, Upload a CT</dt><dd>Only in a local copy of the project. The online demo shows stored results.</dd>
+<dt>Green, dashed cyan</dt><dd>On CT, green outlines the organ the model predicted. On X-rays, green is the radiologist's box and dashed cyan is the detector's box.</dd>
+</dl>
+
+<h2 id="data">Datasets</h2>
+<dl>
+<dt>CT: TotalSegmentator dataset v2.0.1</dt><dd>Public CT scans with organ masks (Wasserthal et al., Radiology: AI, 2023, CC BY 4.0). The viewer uses 18 cases from the test split, mostly from Siemens scanners.</dd>
+<dt>X-ray: NIH ChestX-ray14</dt><dd>Public chest X-rays from the NIH Clinical Center (Wang et al., CVPR 2017). Only the images with a box drawn for a finding are used, so the maps can be checked against it. Images are resized to 224 pixels for classification.</dd>
+<dt>Training data of the X-ray models</dt><dd>The classifier was trained on PadChest and the detector on VinDr-CXR. The NIH images are new to both.</dd>
+</dl>
+
+<h2 id="models">Models</h2>
+<dl>
+<dt>TotalSegmentator (nnU-Net, 3 mm)</dt><dd>The fast, low-resolution version, one fold. <a href="https://github.com/wasserth/TotalSegmentator">Code</a>.</dd>
+<dt>DenseNet121 (PadChest)</dt><dd>From <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a>; weights CC BY 4.0.</dd>
+<dt>YOLO26l (VinDr-CXR)</dt><dd>A <a href="https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l">published checkpoint</a>, AGPL-3.0.</dd>
+</dl>
+
+<h2 id="methods">Explanation methods</h2>
+<dl>
+<dt>Grad-CAM, Seg-Grad-CAM</dt><dd>Looks at the internal feature maps of one layer and weights them by how much they raise the answer. Quick and coarse. "Seg" is the version for segmentation.</dd>
+<dt>HiResCAM, LayerCAM</dt><dd>Variants of Grad-CAM that weight every position separately, which gives finer maps.</dd>
+<dt>Integrated Gradients</dt><dd>Starts from a blank or blurred input, turns it into the real one step by step, and adds up how each point changes the answer.</dd>
+<dt>Expected Gradients</dt><dd>Integrated Gradients that starts from parts of other scans instead of one blank input.</dd>
+<dt>Occlusion</dt><dd>Hides one block of the image at a time and measures how much the answer drops.</dd>
+<dt>D-RISE</dt><dd>Hides many random parts and marks what was visible when the detection survived.</dd>
+<dt>LIME</dt><dd>Cuts the image into small regions, hides random sets of them, and fits a simple model of which regions matter.</dd>
+<dt>KernelSHAP</dt><dd>Also hides regions, and shares the answer out between them using Shapley values, a rule for fair credit from game theory.</dd>
+<dt>Deep SHAP</dt><dd>Estimates the same kind of credit directly inside the network, by comparing this X-ray with 16 other X-rays.</dd>
+</dl>
+
+<h2 id="reference">Reference maps</h2>
+<p>A reference map is not an explanation. It never looks inside the model, so a method has to beat it to say anything useful.</p>
+<dl>
+<dt>Distance to organ (CT)</dt><dd>Colours voxels by how close they are to the predicted organ.</dd>
+<dt>Where boxes usually are (X-ray)</dt><dd>Shows where boxes of this finding lie in other patients. It never looks at the image.</dd>
+</dl>
+
+<h2 id="scores">Scores and tests</h2>
+<p>Two different questions are asked. <strong>Location:</strong> is the map where the organ or finding is? <strong>Faithfulness:</strong> does the model really use what the map marks? A map can pass one and fail the other.</p>
+<dl>
+<dt>Attribution inside organ, inside the box</dt><dd>Location. How much of the map lies inside the organ or the radiologist's box. CT counts the squared values, so strong points weigh more.</dd>
+<dt>Pointing game</dt><dd>Location. Is the strongest point of the map inside the box? The hit rate is the share of images where it is.</dd>
+<dt>Dice</dt><dd>Not about the explanation: how well the predicted organ overlaps the reference mask. 1 is a perfect match.</dd>
+<dt>Deletion (lower is better)</dt><dd>Faithfulness. Hide the most relevant points first and watch the model's answer. If the map is right, the answer falls fast.</dd>
+<dt>Insertion (higher is better)</dt><dd>Faithfulness. Start with a hidden image and reveal the most relevant points first. If the map is right, the answer returns fast.</dd>
+<dt>ROAD gap (higher is better)</dt><dd>Faithfulness. Remove points and fill them in from their neighbours, so the image stays natural. The gap is the model's answer after removing the least relevant points minus its answer after removing the most relevant ones.</dd>
+<dt>Weight randomisation (closer to 0 is better)</dt><dd>A sanity check. Scramble the model's weights and draw the map again. If the map barely changes, it did not depend on what the model learned. The number is the similarity (rank correlation) between the two maps.</dd>
+<dt>Consistency between cases (CT)</dt><dd>Do the maps of one method look alike from patient to patient, measured by distance to the organ surface? 1 means yes. Consistent does not mean correct.</dd>
+<dt>Deletion and insertion on detection</dt><dd>Done in blocks instead of single points, and given as a share of the score on the full image.</dd>
+<dt>95% interval</dt><dd>The range in brackets after an average. A wide range means the number is uncertain.</dd>
+<dt>vs reference, vs baseline</dt><dd>The method minus the reference map, on the same cases. If the interval includes 0, there is no clear difference.</dd>
+</dl>
+
+<h2 id="labels">All labels chart (classification)</h2>
+<p>Under each X-ray, one row per label of the classifier.</p>
+<dl>
+<dt>Model score</dt><dd>The model's output for the label, rescaled so that 0.50 is its own threshold for "detected". It is not the probability that the patient has the finding.</dd>
+<dt>Deep SHAP relevance</dt><dd>The sum of the Deep SHAP map for that label, on the model's internal (logit) scale. Plus means this X-ray pushes the label up compared with 16 other X-rays, minus means it pushes it down. Only rows of the same image should be compared.</dd>
+</dl>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The CT tests of faithfulness use only 6 cases (liver and pancreas). Read them as examples, not as a benchmark.</li>
+<li>No statistical significance tests are reported.</li>
+<li>Small organs are only a few voxels wide at 3 mm.</li>
+<li>Radiologists' boxes cover only some findings, and a box is a rough outline.</li>
+<li>The detector finds few of the small findings, and only its correct detections are explained.</li>
+</ul>
+</main></body></html>

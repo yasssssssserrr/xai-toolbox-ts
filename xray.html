@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: chest X-ray classification</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=625fe8ce"></head><body>
+<link rel="stylesheet" href="style.css?v=006bf804"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="docs.html">Documentation</a></nav>
 </header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
@@ -25,18 +25,21 @@
    <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
    <figure><canvas id="c2" role="img"></canvas><figcaption id="cap2"></figcaption></figure></div>
   <div class="legend" aria-hidden="true" style="margin-top:14px"><span>low</span><i></i><span>high evidence for the finding</span></div>
-  <dl class="facts" id="facts"></dl></section>
+  <dl class="facts" id="facts"></dl>
+  <h3>All labels of the model for this X-ray</h3>
+  <p class="note">Score: how strongly the model reports each label. Deep SHAP relevance: how much this X-ray pushes that label up (+) or down (-), compared with 16 other X-rays. It is shown for every method choice. The selected finding is marked. <a href="docs.html#labels">More</a></p>
+  <div class="scroll" id="labels"></div></section>
  <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
   <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
- <p id="headline"><strong>Every method beats a map of where boxes usually sit on whether the model relies on the highlighted pixels. None beats it at landing inside the radiologist's box.</strong></p>
- <details><summary>Details and limits</summary><p>"Relies on" means deletion, insertion and ROAD, where Integrated Gradients is clearly ahead. Averaged over 984 boxed findings from 726 patients; single findings differ. A map can follow the model well and still not point where a radiologist would.</p></details>
+ <p id="headline"><strong>Every method is better at marking pixels the model really uses than a map that never looks at the image. None is better than that map at staying inside the radiologist's box.</strong></p>
+ <details><summary>Details and limits</summary><p>The "map that never looks at the image" shows where boxes of this finding usually sit in other patients. "Really uses" means the <a href="docs.html#scores">deletion, insertion and ROAD</a> tests, where Integrated Gradients is clearly ahead. Averaged over 984 boxed findings from 726 patients; single findings differ. A map can follow the model well and still not point where a radiologist would.</p></details>
 </section>
   <div id="tables"></div></section>
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a> DenseNet121 trained on PadChest (CC BY 4.0). <strong>Not for medical use.</strong></footer>
-<script src="xray_data.js"></script>
+<script src="xray_data.js?v=3ad61876"></script>
 <script src="bar.js?v=2dfb254b"></script>
 <script>window.PAGE={dir:'xray',scripts:'fetch_xrays.py, then classify.py',score:'Model score for',
  scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'detected':'missed'}, threshold 0.50)`,
  note:(g,shown)=>`${g.targets} boxed targets from ${g.patients} patients; the model detects ${g.detected}. Weight randomisation is measured on the ${shown} images shown per finding; a LIME map that turns blank on the scrambled model counts as 0.`};</script>
-<script src="viewer.js?v=566db120"></script></body></html>
+<script src="viewer.js?v=49f9af67"></script></body></html>

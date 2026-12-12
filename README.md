@@ -11,6 +11,8 @@ reference. **Research demo, not for clinical use.**
 This MVP ships three models, one each for segmentation, classification and detection, chosen in a bar at the top of the
 viewer. Supporting other models is a possible extension and is not implemented.
 
+[Documentation](https://xai-toolbox.amplify.app/docs.html): every control, dataset, method and score in plain words.
+
 ## Main finding
 
 **No compared method beat a plain distance-to-organ map on ROAD**, a test of whether the model relies on the

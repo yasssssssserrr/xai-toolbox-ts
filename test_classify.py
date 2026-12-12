@@ -1,4 +1,8 @@
 """Run: python -m pytest test_classify.py  (numpy, scipy, torch, pytest; no weights, no GPU)."""
+import math
+import json
+from pathlib import Path
+
 import numpy as np
 import torch
 from captum.attr import DeepLift
@@ -52,3 +56,14 @@ def test_relu_max_pool_matches_max_pool_and_keeps_deeplift_complete():
     net = torch.nn.Sequential(classify.relu_max_pool(), torch.nn.Flatten(), torch.nn.Linear(32, 1)).eval()
     attributions = DeepLift(net).attribute(x, baselines=base, target=0)
     assert torch.isclose(attributions.sum(), (net(x) - net(base))[0, 0], atol=1e-5)
+
+
+def test_every_shown_image_has_a_named_score_and_relevance_for_each_label():
+    text = (Path(__file__).parent / "xray_data.js").read_text("utf-8")
+    data = json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))
+    rows = [r for images in data["images"].values() for r in images]
+    assert rows
+    for r in rows:
+        labels = {l["label"]: l for l in r["labels"]}
+        assert "" not in labels and len(labels) == len(r["labels"]) > 1
+        assert all(0 <= l["score"] <= 1 and math.isfinite(l["relevance"]) for l in labels.values())

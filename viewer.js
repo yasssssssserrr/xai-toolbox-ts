@@ -33,12 +33,17 @@ async function render(){
  const s=r.scores[m],b=r.scores[ref],pc=v=>(v*100).toFixed(0)+'%',two=v=>v.toFixed(2);
  $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} <small>vs ${pc(b.inside)} for the reference</small>`],
   ...X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} <small>vs ${two(b[k])} for the reference</small>`])
- ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');}
+ ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
+ if(r.labels)labelChart(r,f)}
+// every label of the classifier for the image on screen: its score, and Deep SHAP's total relevance for it
+function labelChart(r,f){const rows=[...r.labels].sort((a,b)=>b.score-a.score),top=Math.max(...rows.map(l=>Math.abs(l.relevance)),1e-9);
+ $('labels').innerHTML=`<table><thead><tr><th scope="col">Label</th><th scope="col">Model score (0.50 = detected)</th><th scope="col">Deep SHAP relevance</th></tr></thead><tbody>${rows.map(l=>{const w=Math.abs(l.relevance)/top*50;
+  return `<tr${l.label===f?' class="picked"':''}><th scope="row">${l.label}</th><td><span class="bar"><i style="width:${l.score*100}%"></i></span>${l.score.toFixed(2)}</td><td><span class="bar signed"><i class="${l.relevance<0?'neg':''}" style="width:${w}%;left:${l.relevance<0?50-w:50}%"></i></span>${l.relevance>0?'+':''}${l.relevance.toFixed(2)}</td></tr>`}).join('')}</tbody></table>`}
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function tables(){
  const key=$('gfind').value,g=X.stats[key],found=$('gfound').checked,S_=found?g.found:g.all;
- let h=`<p class="note">${P.note(g,X.images[X.findings[0]].length)} Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. Descriptive: no significance test or correction for multiple comparisons.</p>`;
+ let h=`<p class="note">${P.note(g,X.images[X.findings[0]].length)} Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. Descriptive: no significance test or correction for multiple comparisons.</p><p class="note"><strong>How to read:</strong> one table per test, one row per method. The first number is the method's average, the brackets show how uncertain it is. "vs reference" is the method minus the map that never looks at the image; if its brackets include 0, there is no clear difference. <a href="docs.html#scores">What each test means</a></p>`;
  if(!S_){$('gbody').innerHTML=h+'<p>The model detects none of these.</p>';return}
  for(const [m,label,better] of X.metrics){const rows=S_[m];
   h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">Patients</th><th scope="col">Mean [95% CI]</th><th scope="col">vs reference [95% CI]</th></tr></thead><tbody>${X.methods.map(([i,l])=>{const r=rows[i];return r?`<tr><th scope="row">${l}</th><td>${r.n}</td><td>${ci(r)}</td><td>${r.vs?ci(r.vs):'-'}</td></tr>`:`<tr><th scope="row">${l}</th><td colspan="3">n/a</td></tr>`}).join('')}</tbody></table></div>`}

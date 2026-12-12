@@ -82,6 +82,11 @@ def positive(a: np.ndarray) -> np.ndarray:
     return np.clip(a / hi, 0, 1) if hi > 0 else a
 
 
+def operating_score(p: float, thresh: float) -> float:
+    """Probability rescaled so that the model's own threshold for this label sits at 0.5."""
+    return p / (thresh * 2) if p < thresh else 1 - (1 - p) / ((1 - thresh) * 2)
+
+
 # ---- model
 def relu_max_pool():
     """3x3, stride 2 max pooling written as max(a, b) = a + relu(b - a), for non-negative inputs.
@@ -182,6 +187,22 @@ def explain(net, x, target: int, backgrounds, seed: int = 0, only=None) -> dict[
             continue
         out[name] = f().detach()[0, 0].cpu().numpy()
     return out
+
+
+def label_relevance(net, x, names: list[str], threshs, backgrounds) -> list[dict]:
+    """Score and total Deep SHAP relevance of every label the model has, for one image.
+
+    The total is the sum of the attribution map: positive pushes the label up compared with the background X-rays.
+    """
+    import torch
+    from captum import attr
+
+    with torch.no_grad():
+        probs = torch.sigmoid(net(x))[0].tolist()
+    explainer = attr.DeepLiftShap(net)
+    return [{"label": name.replace("_", " "), "score": operating_score(probs[k], float(threshs[k])),
+             "relevance": float(explainer.attribute(x, baselines=backgrounds, target=k).sum())}
+            for k, name in enumerate(names) if name and np.isfinite(threshs[k])]
 
 
 def completeness_error(net, x, target: int, backgrounds, amap: np.ndarray) -> float:
@@ -312,7 +333,7 @@ def main() -> None:
             p = float(torch.sigmoid(net(x)[0, target]))
         t = float(threshs[target])
         rec = {"finding": finding, "image": image, "patient": patient, "completeness_error": error,
-               "score": p / (t * 2) if p < t else 1 - (1 - p) / ((1 - t) * 2), "detected": p >= t,
+               "score": operating_score(p, t), "detected": p >= t,
                "box": [[round(v * SIZE / (width if i % 2 == 0 else height), 1) for i, v in enumerate(r["box"])] for r in group],
                "scores": {k: {"inside": inside_box(v, mask), "pointing": pointing_hit(v, mask),
                               **faithfulness(net, x, v, target, t, seed=n)} for k, v in maps.items()}}
@@ -331,6 +352,14 @@ def main() -> None:
         if n % 20 == 0:
             print(f"{n + 1}/{len(keys)} {finding} {image} completeness error {error:.3f}", flush=True)
 
+    for r in records:  # every label of the model, for the images the page shows; also fills older cache files
+        if (r["finding"], r["image"]) not in shown or "labels" in r:
+            continue
+        x = load_image(DATA / r["image"])[0].to(device)
+        backgrounds = torch.cat([v for i, v in pool_x.items() if i.split("_")[0] != r["patient"]][:BACKGROUNDS]).to(device)
+        r["labels"] = label_relevance(net, x, names, threshs, backgrounds)
+        (RUNS / f"{r['finding']}_{r['image'][:-4]}.json").write_text(json.dumps(r))
+
     worst = max(r["completeness_error"] for r in records)
     print(f"{len(records)} targets; Deep SHAP completeness error median "
           f"{np.median([r['completeness_error'] for r in records]):.3f}, worst {worst:.3f}")
@@ -344,7 +373,7 @@ def main() -> None:
                         "detected": sum(r["detected"] for r in rs), "all": summary(rs),
                         "found": summary([r for r in rs if r["detected"]]) if any(r["detected"] for r in rs) else None}
                   for key, rs in [("all", records)] + [(f, [r for r in records if r["finding"] == f]) for f in findings]},
-        "images": {f: [{k: r[k] for k in ("image", "score", "detected", "box", "scores")}
+        "images": {f: [{k: r[k] for k in ("image", "score", "detected", "box", "scores", "labels")}
                        for r in records if r["finding"] == f and (f, r["image"]) in shown] for f in findings},
     }
     (HERE / "xray_data.js").write_text("window.XRAY=" + json.dumps(data) + ";", encoding="utf-8")
