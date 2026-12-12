@@ -13,7 +13,7 @@ reference. **Research demo, not for clinical use.**
 ## What you can do
 
 - **Compare methods:** Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
-  and occlusion, on 6 CT cases: liver, pancreas, spleen, both kidneys, gallbladder, stomach, aorta, inferior vena
+  and occlusion, on 18 CT cases: liver, pancreas, spleen, both kidneys, gallbladder, stomach, aorta, inferior vena
   cava and urinary bladder (where the scan contains them).
 - **Judge them:** location, consistency between cases, and, for liver and pancreas, faithfulness (ROAD, deletion,
   insertion, weight randomisation) with 95% intervals against a distance baseline. See [docs/GLOBAL.md](docs/GLOBAL.md).
@@ -34,7 +34,8 @@ this repository. Put both folders side by side, then:
 To add organs or cases, compute their maps first (about 30 s per organ on the GPU), then run `build.py` again:
 
 ```powershell
-..\xai-totalsegmentator\.venv\Scripts\python.exe precompute.py ..\xai-totalsegmentator\data\s0013 --organs spleen aorta
+..\xai-totalsegmentator\.venv\Scripts\python.exe fetch_cases.py s0236                          # CT and masks into data/
+..\xai-totalsegmentator\.venv\Scripts\python.exe precompute.py data\s0236 --organs spleen aorta
 ```
 
 Set `XAI_DEVICE=cpu` to leave the GPU free. A plain static web server shows the stored maps without live recompute
@@ -46,6 +47,7 @@ or upload.
 |---|---|
 | `methods.json` | Method registry. Add an entry to add a method or layer option |
 | `analysis.py` | Global analysis: distance profiles, consistency, statistics ([method and limits](docs/GLOBAL.md)) |
+| `fetch_cases.py` | Downloads named dataset cases into `data/` |
 | `precompute.py` | Computes maps for more organs or cases into `runs/` |
 | `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
 | `index.html` | The viewer, no framework and no external requests |
@@ -56,7 +58,8 @@ On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad
 
 ## Limits
 
-- Six cases, one fold of the `--fast` model. Treat the numbers as examples, not as a benchmark.
+- 18 cases for maps and consistency, but only 6 for faithfulness. One fold of the `--fast` model. Treat the numbers as
+  examples, not as a benchmark.
 - "Inside organ" measures location, not faithfulness. Deletion and insertion were only tested for Seg-Grad-CAM,
   Integrated Gradients and occlusion, on liver and pancreas.
 - Organs beyond liver and pancreas have no Expected Gradients, and no Dice unless a reference mask is present.
@@ -68,5 +71,6 @@ On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad
 ## Data
 
 CT images: TotalSegmentator dataset v2.0.1, Wasserthal et al., *Radiology: Artificial Intelligence*, 2023,
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cases s0013, s0029, s0038, s0040, s0119 and s0235,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cases s0013, s0029, s0038, s0040, s0119, s0235, s0236, s0244, s0291, s0308, s0311, s0423, s0440, s0441, s0450,
+s0470, s0499 and s0505,
 cropped, subsampled and overlaid with model outputs.

@@ -24,11 +24,13 @@ independent of the model's weights, so it has no randomisation value. Nothing he
 anatomical distance; the distance map is only a comparison method.
 
 Per method: n, mean, sample SD and a 95% t-interval. Comparisons with the distance baseline are paired by case.
-There are no p-values: six cases are too few and many comparisons are shown.
+There are no p-values: six scored cases are too few and many comparisons are shown.
 
 ## Limits
 
-- Six cases, all Siemens scanners, one fold of the 3 mm `--fast` model.
+- Profiles and consistency use up to 18 test-split cases, mostly Siemens scanners, one fold of the 3 mm `--fast`
+  model. Faithfulness and randomisation use only the 6 audited cases, and so does Expected Gradients: compare its
+  profile with the others with that in mind.
 - t-intervals assume roughly normal values, and can leave the range of a bounded metric.
 - Faithfulness and randomisation exist for liver and pancreas only; other organs have profiles and consistency.
 - Integrated Gradients used 8 steps in the randomisation test, and Expected Gradients used fewer samples than for

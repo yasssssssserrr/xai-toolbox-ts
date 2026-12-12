@@ -5,4 +5,6 @@ cases/
 uploads/
 # precomputed here
 runs/
+# downloaded CTs
+data/
 __pycache__/

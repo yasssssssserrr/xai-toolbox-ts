@@ -222,7 +222,7 @@ function globalDetail(org){const G=X.global,o=G.organs[org];if(!o){$('faith').in
  <h3>Faithfulness and sanity</h3>`;
  if(!o.stats){$('faith').innerHTML=h+`<p class="note">Not audited for ${organName(org).toLowerCase()}. The audit covers liver and pancreas.</p>`;return}
  const S=o.stats;
- h+=`<p class="note">Mean and 95% t-interval over ${S.cases.length} cases. "vs baseline" is the mean per-case difference to the distance baseline, its interval, and the cases where the method was better. With so few cases this is descriptive, not a significance test.</p>`;
+ h+=`<p class="note">Mean and 95% t-interval over ${S.cases.length} cases. "vs baseline" is the mean per-case difference to the distance baseline, its interval, and the cases where the method was better. Only the audited cases have these scores. With so few, this is descriptive, not a significance test.</p>`;
  for(const [m,label,better] of G.metrics){const rows=S.metrics[m];
   h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">n</th><th scope="col">Mean [95% CI]</th><th scope="col">SD</th><th scope="col">vs baseline [95% CI]</th><th scope="col">Better in</th></tr></thead><tbody>${ids.map(i=>{const r=rows[i];
    if(!r)return `<tr><th scope="row">${name[i]}</th><td colspan="5">n/a${i==='distance'&&m==='randomised'?' (does not use the model weights)':i==='random'?'':' (not computed in the audit)'}</td></tr>`;
