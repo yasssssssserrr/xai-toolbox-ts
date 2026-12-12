@@ -22,15 +22,17 @@ function draw(cv,d,boxes,map,aria,predicted){
 async function render(){
  const r=rec(),f=$('find').value,id=stem(f,r.image),m=S.method,thr=$('thr').value;
  $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('mnote').textContent=X.methods.find(x=>x[0]===m)[2];
- let d;try{d=await load(id)}catch(_){$('facts').textContent='Could not load this image.';return}
+ const views=document.querySelector('.views');views.setAttribute('aria-busy','true');
+ let d;try{d=await load(id)}catch(_){views.removeAttribute('aria-busy');$('facts').textContent='Could not load this image.';return}
  if(rec()!==r||S.method!==m)return;
+ views.removeAttribute('aria-busy');
  draw($('c0'),d,r.box,null,`${f} X-ray with box`,r.predicted);
  draw($('c1'),d,r.box,d.maps[m],`${names[m]} heat map for ${f}`,r.predicted);
  draw($('c2'),d,r.box,d.maps[ref],`${names[ref]} heat map for ${f}`,r.predicted);
  $('cap1').textContent=names[m];$('cap2').textContent=names[ref];
  const s=r.scores[m],b=r.scores[ref],pc=v=>(v*100).toFixed(0)+'%',two=v=>v.toFixed(2);
- $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} vs ${pc(b.inside)} for the reference`],
-  ...X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} vs ${two(b[k])} for the reference`])
+ $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} <small>vs ${pc(b.inside)} for the reference</small>`],
+  ...X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} <small>vs ${two(b[k])} for the reference</small>`])
  ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');}
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;

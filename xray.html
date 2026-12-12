@@ -5,7 +5,9 @@
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small>Chest X-ray classification, stored results</small></h1>
  <nav class="tasks" aria-label="Task"><a href="index.html">Segmentation</a><a href="xray.html" aria-current="page">Classification</a><a href="detect.html">Detection</a></nav></header>
-<section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2><p id="headline"><strong>Every method beats a map of where boxes usually sit on whether the model relies on the highlighted pixels</strong> (deletion, insertion and ROAD), with Integrated Gradients clearly ahead. <strong>None beats it at landing inside the radiologist's box.</strong> Averaged over 984 boxed findings from 726 patients; single findings differ. A map can follow the model well and still not point where a radiologist would.</p>
+<section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
+ <p id="headline"><strong>Every method beats a map of where boxes usually sit on whether the model relies on the highlighted pixels. None beats it at landing inside the radiologist's box.</strong></p>
+ <details><summary>Details and limits</summary><p>"Relies on" means deletion, insertion and ROAD, where Integrated Gradients is clearly ahead. Averaged over 984 boxed findings from 726 patients; single findings differ. A map can follow the model well and still not point where a radiologist would.</p></details>
  <button id="seeNumbers">See the numbers</button></section>
 <div class="layout">
 <aside class="side" aria-label="Controls">

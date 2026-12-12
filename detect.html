@@ -5,8 +5,9 @@
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small>Chest X-ray detection, stored results</small></h1>
  <nav class="tasks" aria-label="Task"><a href="index.html">Segmentation</a><a href="xray.html">Classification</a><a href="detect.html" aria-current="page">Detection</a></nav></header>
-<section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2><p id="headline"><strong>D-RISE follows the detector best</strong>: it beats a map of where boxes usually sit on both deletion and insertion. <strong>No method beats that map at landing inside the radiologist's box</strong>, averaged over all detections. D-RISE and occlusion have a head start: they are built from the same block hiding that the two tests use. Grad-CAM and Integrated Gradients break into speckles that are often strongest on the image border. Based on 70 correct detections from 66 patients.</p>
- <p class="note">With one guess per finding, the detector clearly beats a box always drawn in the usual place <strong>only on effusion</strong>: 12 of 126 against 0. It finds 93 of 103 enlarged hearts (usual box: 97), 5 of 82 pneumothoraces (usual box: 6) and 13 of 391 other boxes (usual box: 13). It also draws about 16 boxes per image, and wrong boxes are not counted here. The explained detections are correct boxes of the first three findings, even where the detector ranked a wrong box higher. It is our rebuild of a published detector head that came without code.</p>
+<section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
+ <p id="headline"><strong>D-RISE follows the detector best. The detector itself clearly beats a box drawn in the usual place only on effusion.</strong></p>
+ <details><summary>Details and limits</summary><p>D-RISE beats a map of where boxes usually sit on both deletion and insertion. No method beats that map at landing inside the radiologist's box, averaged over all detections. D-RISE and occlusion have a head start: they are built from the same block hiding that the two tests use. Grad-CAM and Integrated Gradients break into speckles that are often strongest on the image border. Based on 70 correct detections from 66 patients.</p><p>With one guess per finding, the detector finds 12 of 126 effusions (usual box: 0), 93 of 103 enlarged hearts (usual box: 97), 5 of 82 pneumothoraces (usual box: 6) and 13 of 391 other boxes (usual box: 13). It also draws about 16 boxes per image, and wrong boxes are not counted here. The explained detections are correct boxes of the first three findings, even where the detector ranked a wrong box higher. It is our rebuild of a published detector head that came without code.</p></details>
  <button id="seeNumbers">See the numbers</button></section>
 <div class="layout">
 <aside class="side" aria-label="Controls">
@@ -23,7 +24,7 @@
  <div class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-local" aria-selected="true" aria-controls="local">Local: one image</button><button role="tab" id="t-global" aria-selected="false" aria-controls="global" tabindex="-1">Global: all explained detections</button></div>
  <section id="local" role="tabpanel" aria-labelledby="t-local">
   <div class="views">
-   <figure><canvas id="c0" role="img"></canvas><figcaption>Radiologist's box in green, detector's box dashed blue</figcaption></figure>
+   <figure><canvas id="c0" role="img"></canvas><figcaption>Radiologist's box in green, detector's box dashed cyan</figcaption></figure>
    <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
    <figure><canvas id="c2" role="img"></canvas><figcaption id="cap2"></figcaption></figure></div>
   <div class="legend" aria-hidden="true" style="margin-top:14px"><span>low</span><i></i><span>high evidence for the detection</span></div>

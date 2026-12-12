@@ -5,7 +5,8 @@
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small id="sub">TotalSegmentator, runs on this computer</small></h1><nav class="tasks" aria-label="Task"><a href="index.html" aria-current="page">Segmentation</a><a href="xray.html">Classification</a><a href="detect.html">Detection</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
- <p><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, a test of whether the model relies on the highlighted voxels, in any of the 6 audited cases (liver and pancreas). LayerCAM came closest. Deletion and insertion are more mixed. <span>One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</span></p>
+ <p id="headline"><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, in any of the 6 audited cases (liver and pancreas).</p>
+ <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest. Deletion and insertion are more mixed. One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</p></details>
  <button id="seeNumbers">See the numbers</button></section>
 <div class="layout">
 <aside class="side" aria-label="Controls">
@@ -113,7 +114,7 @@ function render(){
  const t=r.timing_s&&typeof r.timing_s==='object'?Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0).toFixed(1)+' s (whole run)':'n/a';
  $('facts').innerHTML=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels</dd></div>
  <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
- <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` vs ${pc(r.inside_mass[ref])} for ${M[ref].label}`:''}</dd></div>
+ <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>
  <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;}
 function pick(){drawOrgans();const r=run();if(!r){return}
  if(!r.d){$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),e=>{if(run()===r)$('facts').textContent='Could not load this case'+(e&&e.message?': '+e.message:'.')});return}
@@ -154,7 +155,7 @@ function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===o
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
-const COLORS={seg_gradcam:'#7c3aed',layercam:'#0e7490',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#111827',occlusion:'#15803d'};
+const COLORS={seg_gradcam:'#a78bfa',layercam:'#38bdf8',integrated_gradients:'#fbbf24',expected_gradients:'#f472b6',distance:'#e6edf7',occlusion:'#4ade80'};
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o.profiles[i]),W=640,H=280,L=40,B=34,n=G.edges_mm.length-1;
