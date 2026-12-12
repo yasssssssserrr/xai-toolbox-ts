@@ -18,6 +18,25 @@ liver (0.81 against 0.76), but it mostly restates the model's own output.
 
 ![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
 
+## Chest X-ray classification
+
+A second task: TorchXRayVision DenseNet121 (trained on PadChest) explained on the NIH images that have a finding box,
+with Grad-CAM, Integrated Gradients, occlusion, LIME, KernelSHAP and Deep SHAP ([live](https://xai-toolbox.amplify.app/xray.html)).
+
+**Every method beats a map of where boxes usually sit on deletion, insertion and ROAD**, with Integrated Gradients
+clearly ahead. **None beats it at landing inside the radiologist's box.** Averaged over 984 boxed findings from 726
+patients; single findings differ. Not for medical use.
+
+```powershell
+uv pip install --no-deps --target vendor torchxrayvision==1.5.7
+python fetch_xrays.py    # about 350 MB
+python classify.py       # about an hour on an RTX 5060 Ti; resumes if interrupted
+```
+
+(`python` is the environment of the segmentation project.) Images: [NIH ChestX-ray14](https://nihcc.app.box.com/v/ChestXray-NIHCC),
+provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017), fetched from a Hugging Face mirror. Model
+weights CC BY 4.0.
+
 ![All cases: mean attribution by distance to the organ surface, and consistency between cases](docs/global.png)
 
 ## What you can do

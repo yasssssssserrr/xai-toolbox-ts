@@ -8,3 +8,7 @@ runs/
 # downloaded CTs
 data/
 __pycache__/
+# X-ray package (pip --no-deps --target) and generated classification data
+vendor/
+xray/
+xray_data.js
