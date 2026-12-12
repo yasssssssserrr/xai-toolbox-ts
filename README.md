@@ -2,6 +2,8 @@
 
 See what a CT segmentation model looks at, and check whether the explanation can be trusted.
 
+**[Live demo](https://xai-toolbox.amplify.app)** (stored results; live recompute and upload need a local clone).
+
 A small web viewer for explanation maps of [TotalSegmentator](https://github.com/wasserth/TotalSegmentator)
 (nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple distance-to-organ
 reference. **Research demo, not for clinical use.**
