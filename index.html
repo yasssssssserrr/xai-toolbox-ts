@@ -14,8 +14,8 @@ header h1{margin:0;font-size:1.15rem;font-weight:600}header small{opacity:.9;fon
 .layout{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:20px;padding:20px;max-width:1500px;margin:0 auto}
 @media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}}
 #main,.side{min-width:0}
-.finding{max-width:1460px;margin:16px auto 0;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:var(--r)}.finding h2{margin:0 0 4px}.finding p{margin:0 0 8px;max-width:900px}
-@media(max-width:900px){.finding{margin:12px 12px 0}}
+.finding{box-sizing:border-box;width:calc(100% - 40px);max-width:1420px;margin:16px auto 0;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:var(--r)}.finding h2{margin:0 0 4px}.finding p{margin:0 0 8px;max-width:900px}
+@media(max-width:900px){.finding{width:calc(100% - 24px);margin-top:12px}}
 .side{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
 h2{margin:0 0 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
