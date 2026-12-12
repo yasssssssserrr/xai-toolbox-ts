@@ -99,11 +99,14 @@ table{border-collapse:collapse;width:100%;max-width:860px;font-size:.9rem}th,td{
 <script src="data.js"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
-const ORGAN={liver:'Liver',pancreas:'Pancreas',kidney_right:'Right kidney',kidney_left:'Left kidney'};
+const organName=o=>{const side=o.match(/_(left|right)(?=_|$)/),n=(side?side[1]+' ':'')+o.replace(/_(left|right)(?=_|$)/,'').replaceAll('_',' ');return n[0].toUpperCase()+n.slice(1)};
 const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const volumes=v=>({ct:dec(v.ct),mask:dec(v.mask),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))});
 const loading={};
-function load(r){return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js`;
+async function loadOrgan(r){const res=await fetch(`/api/organ?upload=${r.upload}&organ=${r.organ}`),v=await res.json();if(!res.ok)throw new Error(v.error);
+ Object.assign(r,{shape:v.shape,mask_voxels:v.voxels,d:volumes(v)})}
+function load(r){if(r.upload)return loading[r.id]??=loadOrgan(r).finally(()=>delete loading[r.id]);
+ return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js`;
  s.onload=()=>{r.d=volumes(window.XAI_CASES[r.id]);ok()};s.onerror=()=>{delete loading[r.id];s.remove();fail()};document.head.append(s)})}
 const S={source:'stored',case:X.runs[0].case,organ:'liver',method:'layercam',choice:{},live:{},up:null,liveIds:null,slice:{}};
 for(const m of X.methods)if(m.param)S.choice[m.id]=m.param.options[m.param.default].key;
@@ -118,7 +121,9 @@ const run=()=>S.source==='upload'?(S.up&&S.up.runs[S.organ]):storedRun();
 const organList=()=>S.source==='upload'?Object.keys(S.up?S.up.runs:{}):X.runs.filter(r=>r.case===S.case).map(r=>r.organ);
 
 function drawOrgans(){const l=organList();if(!l.includes(S.organ))S.organ=l.includes('liver')?'liver':l[0];
- seg($('organs'),'organ',l.length?l.map(o=>[o,ORGAN[o]]):[['','No organ yet',true]],S.organ,o=>{S.organ=o;pick()});}
+ const box=$('organs'),many=l.length>6;box.className=many?'':'seg';
+ if(many){box.innerHTML='<select aria-labelledby="organLbl" style="width:100%"></select>';const s=box.firstChild;fill(s,l.map(o=>[o,organName(o)]));s.value=S.organ;s.onchange=()=>{S.organ=s.value;pick()}}
+ else seg(box,'organ',l.length?l.map(o=>[o,organName(o)]):[['','No organ yet',true]],S.organ,o=>{S.organ=o;pick()});}
 function drawMethods(){
  $('methods').innerHTML=X.methods.filter(m=>!m.reference).map(m=>`<label><input type="radio" name="method" value="${m.id}"${m.id===S.method?' checked':''}><span>${m.label}</span></label>`).join('');
  $('methods').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.method=i.value;panel();render()});}
@@ -142,7 +147,7 @@ function render(){
  const r=run();if(!r||!r.d){return}
  const z=Math.min(+$('slice').value,r.shape[0]-1),a=$('alpha').value/100,thr=+$('thr').value,m=M[S.method],id=mapId(m),ref=$('ref').value;
  $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('sliceOut').value=`${z+1} of ${r.shape[0]}`;
- const lv=S.live[liveKey()],map=(lv&&lv.map)||r.d.maps[id],nm=`${ORGAN[r.organ]}, slice ${z+1} of ${r.shape[0]}`;
+ const lv=S.live[liveKey()],map=(lv&&lv.map)||r.d.maps[id],nm=`${organName(r.organ)}, slice ${z+1} of ${r.shape[0]}`;
  draw($('c0'),r,z,null,0,0,`CT slice, ${nm}, predicted organ outlined`);
  draw($('c1'),r,z,map,a,thr,`${label(m)} heat map over the CT, ${nm}`);
  $('cap1').textContent=map?label(m)+(lv?' (live recompute)':''):label(m)+(M[S.method].live?': press "Recompute live" to compute it':': not available for this run');
@@ -150,12 +155,12 @@ function render(){
  if(ref&&r.d.maps[ref])draw($('c2'),r,z,r.d.maps[ref],a,thr,`${M[ref].label} over the CT, ${nm}`);
  const pc=v=>v==null?'n/a':(v*100).toFixed(1)+'%',inside=lv?lv.inside:r.inside_mass&&r.inside_mass[id];
  const t=r.timing_s&&typeof r.timing_s==='object'?Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0).toFixed(1)+' s (whole run)':'n/a';
- $('facts').innerHTML=`<div><dt>Organ</dt><dd>${ORGAN[r.organ]}, ${r.mask_voxels} predicted voxels</dd></div>
- <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (uploaded scan)':r.dice.toFixed(3)}</dd></div>
+ $('facts').innerHTML=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels</dd></div>
+ <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
  <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` vs ${pc(r.inside_mass[ref])} for ${M[ref].label}`:''}</dd></div>
  <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;}
 function pick(){drawOrgans();const r=run();if(!r){return}
- if(!r.d){$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),()=>{$('facts').textContent='Could not load this case.'});return}
+ if(!r.d){$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),e=>{if(run()===r)$('facts').textContent='Could not load this case'+(e&&e.message?': '+e.message:'.')});return}
  $('slice').max=r.shape[0]-1;$('slice').value=S.slice[r.id]??(r.shape[0]>>1);$('liveMsg').textContent='';panel();render();}
 function setSource(s){S.source=s;$('storedBox').hidden=s!=='stored';$('uploadBox').hidden=s!=='upload';pick();}
 // ---- live recompute
@@ -171,10 +176,9 @@ $('liveBtn').onclick=async()=>{const r=run(),key=liveKey();$('liveBtn').disabled
 // ---- upload
 const upMsg=(t,c='')=>{$('upMsg').textContent=t;$('upMsg').className='msg '+c};
 function adoptUpload(id,job){const runs={};
- for(const [o,v] of Object.entries(job.organs))runs[o]={id:`u:${id}/${o}`,upload:id,case:'uploaded CT',organ:o,shape:v.shape,dice:null,mask_voxels:v.voxels,device:null,timing_s:null,inside_mass:{},
-  d:{ct:dec(v.ct),mask:dec(v.mask),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))}};
+ for(const o of Object.keys(job.organs))runs[o]={id:`u:${id}/${o}`,upload:id,case:'uploaded CT',organ:o,dice:null,device:null,timing_s:null,inside_mass:{}};
  S.up={id,runs};$('upDelete').hidden=false;const n=Object.keys(runs).length;
- upMsg(n?`Found ${n} organ${n>1?'s':''}: ${Object.keys(runs).map(o=>ORGAN[o]).join(', ')}.`:'No supported organ was found in this scan.',n?'ok':'err');
+ upMsg(n?`Found ${n} organ${n>1?'s':''}: ${n>1?'choose one under Organ':organName(Object.keys(runs)[0])}.`:'No supported organ was found in this scan.',n?'ok':'err');
  history.replaceState(null,'','?upload='+id);S.organ='liver';pick();}
 async function poll(id){for(;;){const j=await(await fetch('/api/job?id='+id)).json();
   if(j.error&&!j.state)throw new Error(j.error);if(j.state==='error')throw new Error(j.error);
@@ -189,13 +193,13 @@ $('upDelete').onclick=async()=>{if(!S.up)return;await fetch('/api/upload/delete?
  S.up=null;$('file').value='';$('upDelete').hidden=true;upMsg('Upload deleted from this computer.');history.replaceState(null,'','?');pick();};
 // ---- global tab
 function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];faithTable(org);
- seg($('gOrgans'),'gorgan',[...new Set(X.runs.map(r=>r.organ))].map(o=>[o,ORGAN[o]]),org,o=>{S.gOrgan=o;globalTab()});
+ seg($('gOrgans'),'gorgan',[...new Set(X.runs.map(r=>r.organ))].map(o=>[o,organName(o)]),org,o=>{S.gOrgan=o;globalTab()});
  for(const m of X.methods)for(const o of(m.param?m.param.options:[{key:null}]))rows.push([label(m,o.key),mapId(m,o.key)]);
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
 const FAITH=[['gradcam_decoder','Seg-Grad-CAM, decoder stage 1'],['gradcam_bottleneck','Seg-Grad-CAM, bottleneck'],['integrated_gradients','Integrated Gradients'],['occlusion','Occlusion'],['random','Random voxel order']];
-function faithTable(org){const F=X.faith&&X.faith[org];if(!F){$('faith').innerHTML='';return}
+function faithTable(org){const F=X.faith&&X.faith[org];if(!F){$('faith').innerHTML=`<p class="note">Faithfulness was not audited for ${organName(org).toLowerCase()}.</p>`;return}
  const cell=v=>v?`${v[0].toFixed(2)} \u00b1 ${v[1].toFixed(2)}${v[2]?` (beats random in ${v[2]})`:''}`:'n/a';
  $('faith').innerHTML=`<h3>Faithfulness: does the model rely on the highlighted voxels?</h3><p class="note">Deletion removes the highest-ranked voxels first (lower is better). Insertion adds them first (higher is better). Mean \u00b1 SD over the cases, from the saved audit; only these methods were tested.</p>
  <div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Deletion (lower is better)</th><th scope="col">Insertion (higher is better)</th></tr></thead><tbody>${FAITH.map(([k,l])=>`<tr><th scope="row">${l}</th><td>${cell(F.deletion[k])}</td><td>${cell(F.insertion[k])}</td></tr>`).join('')}</tbody></table></div>`}

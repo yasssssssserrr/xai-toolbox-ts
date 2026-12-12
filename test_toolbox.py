@@ -21,7 +21,11 @@ def test_crop_slices_pads_around_the_organ_inside_the_volume():
     assert xx.start == 22
 
 
-@pytest.mark.parametrize("query", [{"run": "../x"}, {"upload": "../../x", "organ": "liver"},
+def test_every_structure_of_the_model_is_a_valid_organ():
+    assert server.CLASS_IDS["spleen"] == 1 and len(server.CLASS_IDS) == 117
+
+
+@pytest.mark.parametrize("query", [{"run": "../x"}, {"run": "s0013_nonsense"}, {"run": "s0013_../x"}, {"upload": "../../x", "organ": "liver"},
                                    {"upload": "0" * 32, "organ": "heart"}])
 def test_bad_case_requests_are_refused(query):
     with pytest.raises(server.BadRequest):

@@ -13,11 +13,12 @@ reference. **Research demo, not for clinical use.**
 ## What you can do
 
 - **Compare methods:** Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
-  and occlusion, on 6 CT cases, for liver and pancreas.
+  and occlusion, on 6 CT cases: liver, pancreas, spleen, both kidneys, gallbladder, stomach, aorta, inferior vena
+  cava and urinary bladder (where the scan contains them).
 - **Judge them:** location (how much attribution falls inside the organ) and faithfulness (deletion and insertion
-  scores from a saved audit).
-- **Recompute live** and **upload your own CT** (`.nii`, `.nii.gz`) when you run it locally. Uploads also offer both
-  kidneys.
+  scores from a saved audit of liver and pancreas).
+- **Recompute live** and **upload your own CT** (`.nii`, `.nii.gz`) when you run it locally. An upload offers every one
+  of the model's 117 structures that it finds in the scan.
 
 ## Run locally
 
@@ -30,6 +31,12 @@ this repository. Put both folders side by side, then:
 ..\xai-totalsegmentator\.venv\Scripts\python.exe -m pytest test_toolbox.py
 ```
 
+To add organs or cases, compute their maps first (about 30 s per organ on the GPU), then run `build.py` again:
+
+```powershell
+..\xai-totalsegmentator\.venv\Scripts\python.exe precompute.py ..\xai-totalsegmentator\data\s0013 --organs spleen aorta
+```
+
 Set `XAI_DEVICE=cpu` to leave the GPU free. A plain static web server shows the stored maps without live recompute
 or upload.
 
@@ -38,6 +45,7 @@ or upload.
 | File | Role |
 |---|---|
 | `methods.json` | Method registry. Add an entry to add a method or layer option |
+| `precompute.py` | Computes maps for more organs or cases into `runs/` |
 | `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
 | `index.html` | The viewer, no framework and no external requests |
 | `server.py` | Local only: live recompute and CT upload. It has no authentication; do not expose it |
@@ -49,7 +57,9 @@ On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad
 
 - Six cases, one fold of the `--fast` model. Treat the numbers as examples, not as a benchmark.
 - "Inside organ" measures location, not faithfulness. Deletion and insertion were only tested for Seg-Grad-CAM,
-  Integrated Gradients and occlusion.
+  Integrated Gradients and occlusion, on liver and pancreas.
+- Organs beyond liver and pancreas have no Expected Gradients, and no Dice unless a reference mask is present.
+- Small or thin structures are only a few voxels wide at 3 mm; read their maps with care.
 - NIfTI only, no DICOM. Uploaded scans have no reference segmentation, so no Dice.
 - Slices are cropped to the organ and every 3rd one is kept.
 - Not audited with a screen reader.

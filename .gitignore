@@ -3,4 +3,6 @@ data.js
 cases/
 # user-uploaded CTs, local only
 uploads/
+# precomputed here
+runs/
 __pycache__/

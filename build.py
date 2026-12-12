@@ -68,10 +68,10 @@ def build_run(run: Path, methods: list[dict]) -> dict | None:
         for mid, key in map_ids(m):
             if m["source"] == "builtin":
                 maps[mid] = norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
-            elif m["source"] in files:
+            elif m["source"] in files and key in files[m["source"]].files:
                 maps[mid] = norm(files[m["source"]][key], signed=bool(m.get("signed")))
             else:
-                print(f"{run.name}: {m['source']} missing, {mid} skipped")
+                print(f"{run.name}: {mid} not computed, skipped")
     # share of squared attribution inside the predicted organ (location, not explanation)
     inside = {k: float((v[mask] ** 2).sum() / max((v**2).sum(), 1e-12)) for k, v in maps.items()}
     return {
@@ -95,7 +95,8 @@ def faithfulness() -> dict:
 
 def main() -> None:
     methods = json.loads((HERE / "methods.json").read_text(encoding="utf-8"))
-    runs = [b for p in sorted((REPO / "runs").glob("s*_*")) if (b := build_run(p, methods))]
+    found = {p.name: p for root in (REPO / "runs", HERE / "runs") for p in root.glob("s*_*")}  # local ones win
+    runs = [b for _, p in sorted(found.items()) if (b := build_run(p, methods))]
     if not runs:
         sys.exit(f"no runs found under {REPO / 'runs'}")
     (HERE / "cases").mkdir(exist_ok=True)

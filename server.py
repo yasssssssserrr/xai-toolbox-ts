@@ -8,8 +8,8 @@ Everything stays on this machine: uploads are written under ./uploads/<id>/ and 
 One GPU job at a time (a lock); the model loads on first use. XAI_DEVICE=cpu keeps the GPU free.
 
 Upload flow: NIfTI -> 3 mm canonical resampling + nnU-Net normalisation (as TotalSegmentator does) -> sliding-window
-segmentation of the whole scan to find each organ -> one 112x112x128 patch around it -> the predicted organ mask on
-that patch (one forward pass, as in the audit). Explanations then run on that patch like on the stored cases.
+segmentation of the whole scan, which finds every structure of the model. When you pick one, it gets a 112x112x128
+patch around it and its predicted mask (one forward pass, as in the audit), and explanations run on that patch.
 """
 import json
 import os
@@ -26,6 +26,7 @@ from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt
+from totalsegmentator.map_to_binary import class_map
 
 import build  # REPO, norm, crop_slices, u8: the same normalisation and crop as the stored maps
 
@@ -34,11 +35,12 @@ sys.path.insert(0, str(REPO / "src"))
 PORT = int(os.environ.get("XAI_PORT", "8765"))
 UPLOADS = HERE / "uploads"
 MAX_UPLOAD_BYTES, MAX_VOXELS, MIN_ORGAN_VOXELS = 1_500_000_000, 12_000_000, 50
-ORGANS = ("liver", "pancreas", "kidney_right", "kidney_left")  # same ids as xai_ts.model.CLASS_IDS
+CLASS_IDS = {name: i for i, name in class_map["total"].items()}  # all 117 structures of the --fast model
 METHODS = {m["id"]: m for m in json.loads((HERE / "methods.json").read_text(encoding="utf-8"))}
 LIVE = {i: m for i, m in METHODS.items() if "live" in m}
 LAYERS = {o["key"].split("|")[1] for m in LIVE.values() if m["live"]["kind"] == "cam" for o in m["param"]["options"]}
-RUN_RE, ID_RE = re.compile(r"^s\d+_(liver|pancreas)$"), re.compile(r"^[0-9a-f]{32}$")
+RUN_RE, ID_RE = re.compile(r"^s\d+_([A-Za-z0-9_]+)$"), re.compile(r"^[0-9a-f]{32}$")
+RUN_ROOTS = (HERE / "runs", REPO / "runs")  # precomputed here, then the audit's
 LOCK, STATE, JOBS = threading.Lock(), {}, {}
 
 
@@ -61,18 +63,16 @@ def load_case(q: dict):
     """(x patch, organ mask, class id, stored-maps folder or None) for a stored run or an uploaded organ."""
     if q.get("upload"):
         uid, organ = q["upload"], q.get("organ")
-        if not ID_RE.match(uid) or organ not in ORGANS:
+        if not ID_RE.match(uid) or organ not in CLASS_IDS:
             raise BadRequest("unknown upload or organ")
-        f = UPLOADS / uid / f"{organ}.npz"
-        if not f.exists():
-            raise BadRequest("organ not found in this upload")
-        d = np.load(f)
+        d = np.load(prepare_organ(uid, organ))
         return d["x"], d["mask"].astype(bool), int(d["class_id"]), None
     run = q.get("run")
-    if not RUN_RE.match(run or ""):
+    match = RUN_RE.match(run or "")
+    if not match or match[1] not in CLASS_IDS:
         raise BadRequest("unknown run")
-    folder = REPO / "runs" / run
-    if not (folder / "maps.npz").exists():
+    folder = next((r / run for r in RUN_ROOTS if (r / run / "maps.npz").exists()), None)
+    if folder is None:
         raise BadRequest("run not found")
     d = np.load(folder / "maps.npz")
     return d["x"].astype(np.float32), d["mask"].astype(bool), json.loads((folder / "results.json").read_text())["class_id"], folder
@@ -132,57 +132,92 @@ def explain(q: dict, method_id: str, layer: str | None, value: int | None) -> di
             "inside_mass": float((m[mask] ** 2).sum() / max((m**2).sum(), 1e-12))}
 
 
+def scan_ct(path, step=lambda s: None, reference=None):
+    """CT file -> (normalised image (1,Z,Y,X), predicted label map) on the 3 mm grid.
+
+    With `reference` (label map on the CT's own grid) it is resampled the same way and returned as a third value."""
+    import nibabel as nib
+    import torch
+
+    from xai_ts.model import _resample
+
+    p = model()
+    step("Resampling to 3 mm and normalising")
+    ct = nib.load(path)
+    if ct.ndim != 3:
+        raise BadRequest("the file must be a single 3D CT volume")
+    with tempfile.TemporaryDirectory() as tmp:
+        nib.save(_resample(ct, order=1, dtype=np.int32), f"{tmp}/img_0000.nii.gz")
+        seg = None
+        if reference is not None:
+            seg = f"{tmp}/seg.nii.gz"
+            nib.save(_resample(nib.Nifti1Image(reference, ct.affine), order=0, dtype=np.uint8), seg)
+        pre = p.configuration_manager.preprocessor_class(verbose=False)
+        data, gt, _ = pre.run_case([f"{tmp}/img_0000.nii.gz"], seg, p.plans_manager, p.configuration_manager, p.dataset_json)
+    x = data.astype(np.float32)
+    if int(np.prod(x.shape[1:])) > MAX_VOXELS:
+        raise BadRequest("the volume is too large for a local run (over 12 million voxels at 3 mm)")
+    step("Segmenting the whole scan to locate organs")
+    with torch.no_grad():
+        labels = p.predict_sliding_window_return_logits(torch.from_numpy(x)).argmax(0).cpu().numpy()
+    labels = labels.astype(np.uint8)
+    return (x, labels) if reference is None else (x, labels, gt[0])
+
+
+def organ_patch(x: np.ndarray, labels: np.ndarray, class_id: int) -> tuple[np.ndarray, np.ndarray]:
+    """One network patch around the structure, and its predicted mask on that patch."""
+    import torch
+
+    from xai_ts.volume import crop, patch_around
+
+    p = model()
+    sl = patch_around(labels.shape, np.argwhere(labels == class_id).mean(0), tuple(p.configuration_manager.patch_size))
+    xp = crop(x, sl)[0]
+    with torch.no_grad():
+        mask = p.network(torch.from_numpy(xp)[None, None].to(STATE["device"]))[0].argmax(0).cpu().numpy() == class_id
+    return xp, mask
+
+
+def prepare_organ(uid: str, organ: str):
+    """Patch and mask of one organ of an upload, built on first use and cached. Call with LOCK held."""
+    if not ID_RE.match(uid) or organ not in CLASS_IDS:
+        raise BadRequest("unknown upload or organ")
+    f, scan = UPLOADS / uid / f"{organ}.npz", UPLOADS / uid / "scan.npz"
+    if not f.exists():
+        if not scan.exists():
+            raise BadRequest("unknown upload")
+        d, c = np.load(scan), CLASS_IDS[organ]
+        if (d["labels"] == c).sum() < MIN_ORGAN_VOXELS:
+            raise BadRequest("organ not found in this upload")
+        xp, mask = organ_patch(d["x"], d["labels"], c)
+        if mask.sum() < MIN_ORGAN_VOXELS:
+            raise BadRequest("too little of this organ was predicted to explain it")
+        np.savez(f, x=xp, mask=mask, class_id=c, lohi=np.percentile(d["x"], [1, 99.5]))
+    return f
+
+
+def organ_view(uid: str, organ: str) -> dict:
+    """What the page draws for one organ of an upload."""
+    d = np.load(prepare_organ(uid, organ))
+    xp, mask, (lo, hi) = d["x"], d["mask"], d["lohi"]
+    zi, yy, xx = build.crop_slices(mask)
+    crop3 = lambda v: v[zi][:, yy, xx]  # noqa: E731
+    ref = build.norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
+    return {"voxels": int(mask.sum()), "shape": [len(zi), int(yy.stop - yy.start), int(xx.stop - xx.start)],
+            "ct": build.u8(crop3(np.clip((xp - lo) / (hi - lo), 0, 1)) * 255), "mask": build.u8(crop3(mask) * 255),
+            "maps": {"distance": build.u8(crop3(ref) * 255)}}
+
+
 def segment_job(uid: str, path) -> None:
-    """Find the organs of an uploaded CT and store one explanation patch per organ found."""
+    """Segment an uploaded CT once and list the structures found."""
     job = JOBS[uid]
     try:
         with LOCK:
-            import nibabel as nib
-            import torch
-
             job.update(state="running", step="Loading the segmentation model")
-            from xai_ts.model import CLASS_IDS, _resample
-            from xai_ts.volume import crop, patch_around
-
-            assert set(CLASS_IDS) == set(ORGANS), "organ list out of sync with xai_ts"
-            p = model()
-            job["step"] = "Resampling to 3 mm and normalising"
-            ct = nib.load(path)
-            if ct.ndim != 3:
-                raise BadRequest("the file must be a single 3D CT volume")
-            with tempfile.TemporaryDirectory() as tmp:
-                nib.save(_resample(ct, order=1, dtype=np.int32), f"{tmp}/img_0000.nii.gz")
-                pre = p.configuration_manager.preprocessor_class(verbose=False)
-                data, _, _ = pre.run_case([f"{tmp}/img_0000.nii.gz"], None, p.plans_manager, p.configuration_manager, p.dataset_json)
-            x = data.astype(np.float32)
-            if int(np.prod(x.shape[1:])) > MAX_VOXELS:
-                raise BadRequest("the volume is too large for a local run (over 12 million voxels at 3 mm)")
-            job["step"] = "Segmenting the whole scan to locate organs"
-            with torch.no_grad():
-                labels = p.predict_sliding_window_return_logits(torch.from_numpy(x)).argmax(0).cpu().numpy()
-            patch, net, device = tuple(p.configuration_manager.patch_size), p.network, STATE["device"]
-            lo, hi = np.percentile(x, [1, 99.5])
-            for organ, c in CLASS_IDS.items():
-                job["step"] = f"Preparing the {organ.replace('_', ' ')}"
-                where = np.argwhere(labels == c)
-                if len(where) < MIN_ORGAN_VOXELS:
-                    continue
-                sl = patch_around(labels.shape, where.mean(0), patch)
-                xp = crop(x, sl)[0]
-                with torch.no_grad():
-                    mask = net(torch.from_numpy(xp)[None, None].to(device))[0].argmax(0).cpu().numpy() == c
-                if mask.sum() < MIN_ORGAN_VOXELS:
-                    continue
-                np.savez(UPLOADS / uid / f"{organ}.npz", x=xp, mask=mask, class_id=c)
-                zi, yy, xx = build.crop_slices(mask)
-                crop3 = lambda v: v[zi][:, yy, xx]  # noqa: E731
-                ref = build.norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
-                job["organs"][organ] = {
-                    "voxels": int(mask.sum()), "shape": [len(zi), int(yy.stop - yy.start), int(xx.stop - xx.start)],
-                    "ct": build.u8(crop3(np.clip((xp - lo) / (hi - lo), 0, 1)) * 255), "mask": build.u8(crop3(mask) * 255),
-                    "maps": {"distance": build.u8(crop3(ref) * 255)}}
-            if device == "cuda":
-                torch.cuda.empty_cache()
+            x, labels = scan_ct(path, lambda s: job.update(step=s))
+            np.savez(UPLOADS / uid / "scan.npz", x=x, labels=labels)
+            counts = np.bincount(labels.ravel(), minlength=len(CLASS_IDS) + 1)
+            job["organs"] = {o: {"voxels": int(counts[c])} for o, c in CLASS_IDS.items() if counts[c] >= MIN_ORGAN_VOXELS}
         job.update(state="done", step="Done")
     except BadRequest as e:
         job.update(state="error", error=str(e))
@@ -216,11 +251,13 @@ class Handler(SimpleHTTPRequestHandler):
         if u.path == "/api/job":
             job = JOBS.get(q.get("id", ""))
             return self.reply(200, job) if job else self.reply(404, {"error": "unknown upload"})
-        if u.path != "/api/explain":
+        if u.path not in ("/api/explain", "/api/organ"):
             return super().do_GET()
         try:
             value = int(q["value"]) if "value" in q else None
             with LOCK:
+                if u.path == "/api/organ":
+                    return self.reply(200, organ_view(q.get("upload", ""), q.get("organ", "")))
                 return self.reply(200, explain(q, q.get("method"), q.get("layer"), value))
         except (BadRequest, ValueError) as e:
             return self.reply(400, {"error": str(e)})
