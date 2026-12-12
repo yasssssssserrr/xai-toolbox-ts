@@ -1,0 +1,61 @@
+# XAI toolbox for TotalSegmentator
+
+See what a CT segmentation model looks at, and check whether the explanation can be trusted.
+
+A small web viewer for explanation maps of [TotalSegmentator](https://github.com/wasserth/TotalSegmentator)
+(nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple distance-to-organ
+reference. **Research demo, not for clinical use.**
+
+![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
+
+![All cases: share of attribution inside the organ, and deletion and insertion scores](docs/global.png)
+
+## What you can do
+
+- **Compare methods:** Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
+  and occlusion, on 6 CT cases, for liver and pancreas.
+- **Judge them:** location (how much attribution falls inside the organ) and faithfulness (deletion and insertion
+  scores from a saved audit).
+- **Recompute live** and **upload your own CT** (`.nii`, `.nii.gz`) when you run it locally. Uploads also offer both
+  kidneys.
+
+## Run locally
+
+The toolbox reads saved runs, code and weights from a sibling `xai-totalsegmentator` folder, which is not part of
+this repository. Put both folders side by side, then:
+
+```powershell
+..\xai-totalsegmentator\.venv\Scripts\python.exe build.py    # writes data.js and cases/
+..\xai-totalsegmentator\.venv\Scripts\python.exe server.py   # then open http://127.0.0.1:8765/index.html
+..\xai-totalsegmentator\.venv\Scripts\python.exe -m pytest test_toolbox.py
+```
+
+Set `XAI_DEVICE=cpu` to leave the GPU free. A plain static web server shows the stored maps without live recompute
+or upload.
+
+## How it works
+
+| File | Role |
+|---|---|
+| `methods.json` | Method registry. Add an entry to add a method or layer option |
+| `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
+| `index.html` | The viewer, no framework and no external requests |
+| `server.py` | Local only: live recompute and CT upload. It has no authentication; do not expose it |
+
+On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad-CAM reproduces the stored map
+(correlation above 0.999).
+
+## Limits
+
+- Six cases, one fold of the `--fast` model. Treat the numbers as examples, not as a benchmark.
+- "Inside organ" measures location, not faithfulness. Deletion and insertion were only tested for Seg-Grad-CAM,
+  Integrated Gradients and occlusion.
+- NIfTI only, no DICOM. Uploaded scans have no reference segmentation, so no Dice.
+- Slices are cropped to the organ and every 3rd one is kept.
+- Not audited with a screen reader.
+
+## Data
+
+CT images: TotalSegmentator dataset v2.0.1, Wasserthal et al., *Radiology: Artificial Intelligence*, 2023,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cases s0013, s0029, s0038, s0040, s0119 and s0235,
+cropped, subsampled and overlaid with model outputs.

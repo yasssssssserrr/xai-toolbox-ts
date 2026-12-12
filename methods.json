@@ -1,0 +1,33 @@
+[
+  {"id": "seg_gradcam", "label": "Seg-Grad-CAM", "source": "extra_maps.npz", "live": {"kind": "cam", "mode": "gradcam"},
+   "note": "Gradient-weighted activations of one network layer, targeted at the predicted organ. At the last decoder stage it restates the logit map.",
+   "param": {"id": "layer", "label": "Layer", "default": 1, "options": [
+     {"label": "decoder stage 3 (last)", "key": "gradcam|decoder.stages.3"},
+     {"label": "decoder stage 1", "key": "gradcam|decoder.stages.1"},
+     {"label": "decoder stage 0", "key": "gradcam|decoder.stages.0"},
+     {"label": "encoder stage 4 (bottleneck)", "key": "gradcam|encoder.stages.4"}]}},
+  {"id": "hirescam", "label": "HiResCAM", "source": "extra_maps.npz", "live": {"kind": "cam", "mode": "hirescam"},
+   "note": "Element-wise gradient x activation instead of channel-averaged weights.",
+   "param": {"id": "layer", "label": "Layer", "default": 1, "options": [
+     {"label": "decoder stage 3 (last)", "key": "hirescam|decoder.stages.3"},
+     {"label": "decoder stage 1", "key": "hirescam|decoder.stages.1"},
+     {"label": "decoder stage 0", "key": "hirescam|decoder.stages.0"},
+     {"label": "encoder stage 4 (bottleneck)", "key": "hirescam|encoder.stages.4"}]}},
+  {"id": "layercam", "label": "LayerCAM", "source": "extra_maps.npz", "live": {"kind": "cam", "mode": "layercam"},
+   "note": "Positive gradients weight each activation position, giving finer maps than Grad-CAM.",
+   "param": {"id": "layer", "label": "Layer", "default": 1, "options": [
+     {"label": "decoder stage 3 (last)", "key": "layercam|decoder.stages.3"},
+     {"label": "decoder stage 1", "key": "layercam|decoder.stages.1"},
+     {"label": "decoder stage 0", "key": "layercam|decoder.stages.0"},
+     {"label": "encoder stage 4 (bottleneck)", "key": "layercam|encoder.stages.4"}]}},
+  {"id": "integrated_gradients", "label": "Integrated Gradients", "source": "maps.npz", "key": "integrated_gradients", "signed": true,
+   "live": {"kind": "ig", "param": {"id": "steps", "label": "Steps", "options": [4, 8, 16, 32], "default": 8}},
+   "note": "Path-integrated gradients from a blurred baseline (32 steps). Shown as absolute value."},
+  {"id": "expected_gradients", "label": "Expected Gradients", "source": "extra_maps.npz", "key": "expected_gradients", "signed": true,
+   "note": "Integrated gradients averaged over baselines drawn from other scans."},
+  {"id": "occlusion", "label": "Occlusion (48 mm cubes)", "source": "maps.npz", "key": "occlusion",
+   "live": {"kind": "occlusion", "param": {"id": "block", "label": "Cube size (voxels, 3 mm each)", "options": [16, 24, 32], "default": 24}},
+   "note": "Score drop when a cube is replaced by a fill value."},
+  {"id": "distance", "label": "Distance to organ (reference)", "source": "builtin", "key": "distance", "reference": true,
+   "note": "Not an explanation: voxels ranked by closeness to the predicted organ. A method that does not beat it explains location only."}
+]

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAI toolbox for TotalSegmentator</title>
+<style>
+:root{--primary:#0e7490;--primary-dark:#155e75;--on-primary:#fff;--bg:#f3f8f9;--card:#fff;--fg:#134e4a;--muted:#475569;--border:#cbd5e1;
+ --soft:#e0f2f1;--danger:#b91c1c;--ok:#15803d;--viewer:#0b1215;--r:10px;--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--primary);color:var(--on-primary);padding:8px 12px;border-radius:6px;z-index:9}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--primary-dark);color:var(--on-primary)}
+header h1{margin:0;font-size:1.15rem;font-weight:600}header small{opacity:.9;font-weight:400;margin-left:8px}
+#status{font-size:.85rem;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+.layout{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:20px;padding:20px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}}
+#main,.side{min-width:0}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+h2{margin:0 0 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+h2 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:.75rem;margin-right:8px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-top:10px}
+select,input[type=text]{min-height:44px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;font:inherit;color:var(--fg);background:#fff}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--primary)}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--primary);background:#fff;color:var(--primary-dark);cursor:pointer;transition:background-color .15s,color .15s}
+button:hover:not(:disabled){background:var(--soft)}button.primary{background:var(--primary);color:var(--on-primary)}button.primary:hover:not(:disabled){background:var(--primary-dark)}
+button:disabled{opacity:.55;cursor:not-allowed}button.link{border-color:transparent;color:var(--danger);min-height:36px;padding:4px 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+.seg input:checked+span{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}.seg input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+.seg input:disabled+span{opacity:.5;cursor:not-allowed}
+.methods{display:flex;flex-direction:column;gap:6px}.methods label{position:relative;display:block}.methods input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.methods span{display:block;min-height:44px;padding:8px 12px;border:2px solid var(--border);border-radius:8px;background:#fff}
+.methods span small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.methods input:checked+span{border-color:var(--primary);background:var(--soft)}.methods input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}.msg{font-size:.88rem;margin:8px 0 0;min-height:1.3em}.msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
+.drop{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:14px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;color:var(--muted)}.tabs button[aria-selected=true]{border-bottom-color:var(--primary);color:var(--primary-dark);font-weight:600}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+figure{margin:0}canvas{width:100%;height:auto;image-rendering:pixelated;background:var(--viewer);border-radius:8px;display:block}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px;margin:14px 0}
+.legend{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}.legend i{flex:0 0 140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3a3f43,#ff7800)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.facts div{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px}.facts dt{font-size:.78rem;color:var(--muted)}.facts dd{margin:2px 0 0;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(180px,300px) 1fr 100px;align-items:center;gap:10px;margin:6px 0;font-size:.92rem}
+.track{position:relative;height:16px;background:#e5ecee;border-radius:4px}.rng{position:absolute;top:0;height:16px;background:#7cc7d6;border-radius:4px}.mean{position:absolute;top:-2px;height:20px;width:4px;background:var(--primary-dark);border-radius:2px}
+table{border-collapse:collapse;width:100%;max-width:860px;font-size:.9rem}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}.scroll{overflow-x:auto}h3{font-size:1rem;margin:22px 0 4px}
+.note{color:var(--muted);font-size:.85rem;max-width:860px}footer{padding:4px 20px 24px;max-width:1500px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<a class="skip" href="#main">Skip to the viewer</a>
+<header><h1>XAI toolbox <small id="sub">TotalSegmentator, runs on this computer</small></h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<div class="layout">
+<aside class="side" aria-label="Controls">
+ <section class="card" aria-labelledby="h-data"><h2 id="h-data"><b>1</b>Data</h2>
+  <div class="seg" role="radiogroup" aria-label="Data source">
+   <label><input type="radio" name="source" value="stored" checked><span>Example cases</span></label>
+   <label><input type="radio" name="source" value="upload" id="srcUpload"><span>Upload a CT</span></label></div>
+  <div id="storedBox"><label class="f" for="case">Case</label><select id="case"></select></div>
+  <div id="uploadBox" hidden class="drop">
+   <p class="hint">NIfTI file (.nii or .nii.gz), one 3D CT. It is copied only into this toolbox's <code>uploads</code> folder, segmented on this computer, and you can delete it below.</p>
+   <input type="file" id="file" accept=".nii,.gz,.nii.gz" aria-label="Choose a CT file">
+   <p class="msg" id="upMsg" role="status" aria-live="polite"></p>
+   <button class="link" id="upDelete" hidden>Delete this upload</button></div>
+  <label class="f" id="organLbl">Organ</label>
+  <div class="seg" role="radiogroup" aria-labelledby="organLbl" id="organs"></div>
+ </section>
+ <section class="card" aria-labelledby="h-method"><h2 id="h-method"><b>2</b>Explanation method</h2>
+  <div class="methods" id="methods" role="radiogroup" aria-label="Explanation method"></div>
+  <label class="f" for="ref">Compare with</label><select id="ref"></select></section>
+ <section class="card" aria-labelledby="h-par"><h2 id="h-par"><b>3</b>Parameters</h2>
+  <label class="f" id="choiceWrap">Layer<select id="choice"></select></label>
+  <label class="f" id="liveWrap"><span id="liveLbl"></span><select id="liveVal"></select></label>
+  <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">0</output>%</span></label><input type="range" id="thr" min="0" max="95" value="0">
+  <label class="f" for="alpha"><span>Heat opacity: <output id="alphaOut">60</output>%</span></label><input type="range" id="alpha" min="0" max="100" value="60">
+  <p class="hint" id="mnote"></p>
+  <div id="livePanel" hidden><button class="primary" id="liveBtn" style="margin-top:10px">Recompute live</button>
+  <p class="msg" id="liveMsg" role="status" aria-live="polite"></p></div>
+  <p class="hint" id="liveOff">This view shows stored maps. Live recompute and CT upload work only in a local clone.</p>
+ </section>
+</aside>
+<main id="main">
+ <div class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-local" aria-selected="true" aria-controls="local">Local: one case</button><button role="tab" id="t-global" aria-selected="false" aria-controls="global" tabindex="-1">Global: all cases</button></div>
+ <section id="local" role="tabpanel" aria-labelledby="t-local">
+  <div class="views">
+   <figure><canvas id="c0" role="img"></canvas><figcaption>CT with the predicted organ outlined in green</figcaption></figure>
+   <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
+   <figure><canvas id="c2" role="img"></canvas><figcaption id="cap2"></figcaption></figure></div>
+  <div class="controls"><div><label class="f" for="slice" style="margin-top:0"><span>Slice <output id="sliceOut"></output></span></label><input type="range" id="slice" min="0" value="0"></div>
+   <div class="legend" aria-hidden="true"><span>low</span><i></i><span>high relevance</span></div></div>
+  <dl class="facts" id="facts"></dl></section>
+ <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
+  <div class="seg" role="radiogroup" aria-label="Organ" id="gOrgans"></div>
+  <p class="note">Share of squared attribution that falls inside the predicted organ, one value per example case (bar = min to max over cases, tick = mean). It measures where a map puts its mass, not whether the model relies on it. The distance reference puts its mass there by construction, so a method that does not beat it explains location only.</p>
+  <div id="gbars"></div><div id="faith"></div></section>
+</main></div>
+<footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
+<script src="data.js"></script>
+<script>
+const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
+const ORGAN={liver:'Liver',pancreas:'Pancreas',kidney_right:'Right kidney',kidney_left:'Left kidney'};
+const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const volumes=v=>({ct:dec(v.ct),mask:dec(v.mask),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))});
+const loading={};
+function load(r){return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js`;
+ s.onload=()=>{r.d=volumes(window.XAI_CASES[r.id]);ok()};s.onerror=()=>{delete loading[r.id];s.remove();fail()};document.head.append(s)})}
+const S={source:'stored',case:X.runs[0].case,organ:'liver',method:'layercam',choice:{},live:{},up:null,liveIds:null,slice:{}};
+for(const m of X.methods)if(m.param)S.choice[m.id]=m.param.options[m.param.default].key;
+const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};
+const seg=(box,name,items,val,on)=>{box.innerHTML=items.map(([v,t,dis])=>`<label><input type="radio" name="${name}" value="${v}"${v===val?' checked':''}${dis?' disabled':''}><span>${t}</span></label>`).join('');
+ box.querySelectorAll('input').forEach(i=>i.onchange=()=>on(i.value));};
+const mapId=(m,key)=>m.param?`${m.id}/${key??S.choice[m.id]}`:m.id;
+const label=(m,key)=>m.label+(m.param?` (${m.param.options.find(o=>o.key===(key??S.choice[m.id])).label})`:'');
+const cases=[...new Set(X.runs.map(r=>r.case))];
+const storedRun=()=>X.runs.find(r=>r.case===S.case&&r.organ===S.organ);
+const run=()=>S.source==='upload'?(S.up&&S.up.runs[S.organ]):storedRun();
+const organList=()=>S.source==='upload'?Object.keys(S.up?S.up.runs:{}):X.runs.filter(r=>r.case===S.case).map(r=>r.organ);
+
+function drawOrgans(){const l=organList();if(!l.includes(S.organ))S.organ=l.includes('liver')?'liver':l[0];
+ seg($('organs'),'organ',l.length?l.map(o=>[o,ORGAN[o]]):[['','No organ yet',true]],S.organ,o=>{S.organ=o;pick()});}
+function drawMethods(){
+ $('methods').innerHTML=X.methods.filter(m=>!m.reference).map(m=>`<label><input type="radio" name="method" value="${m.id}"${m.id===S.method?' checked':''}><span>${m.label}</span></label>`).join('');
+ $('methods').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.method=i.value;panel();render()});}
+function panel(){
+ const m=M[S.method],L=m.live,on=!!(L&&S.liveIds&&S.liveIds.includes(m.id));
+ $('mnote').textContent=m.note||'';$('choiceWrap').hidden=!m.param;
+ if(m.param){$('choiceWrap').firstChild.textContent=m.param.label;fill($('choice'),m.param.options.map(o=>[o.key,o.label]));$('choice').value=S.choice[m.id];}
+ $('livePanel').hidden=!on;$('liveOff').hidden=!!S.liveIds;$('liveWrap').hidden=!(on&&L.param);
+ if(on&&L.param){$('liveLbl').textContent=L.param.label;fill($('liveVal'),L.param.options.map(v=>[v,v]));$('liveVal').value=L.param.default;}
+ $('liveMsg').textContent='';}
+const liveKey=()=>{const m=M[S.method],r=run();return r?[r.id,m.id,m.param?S.choice[m.id]:'',m.live&&m.live.param?$('liveVal').value:''].join('|'):''};
+function draw(cv,r,z,map,alpha,thr,aria){
+ const [Z,H,W]=r.shape;cv.width=W;cv.height=H;cv.setAttribute('aria-label',aria);
+ const g=cv.getContext('2d'),im=g.createImageData(W,H),o=z*H*W;
+ for(let i=0;i<H*W;i++){const c=r.d.ct[o+i];let R=c,G=c,B=c;
+  if(map&&map[o+i]>=thr*2.55){const h=map[o+i]/255*alpha;R=R*(1-h)+255*h;G=G*(1-h)+120*h;B=B*(1-h);}
+  const m=r.d.mask[o+i],y=(i/W)|0,e=m&&(!r.d.mask[o+i-1]||!r.d.mask[o+i+1]||(y>0&&!r.d.mask[o+i-W])||(y<H-1&&!r.d.mask[o+i+W]));
+  if(e){R=0;G=255;B=0}im.data.set([R,G,B,255],i*4);}
+ g.putImageData(im,0,0);}
+function render(){
+ const r=run();if(!r||!r.d){return}
+ const z=Math.min(+$('slice').value,r.shape[0]-1),a=$('alpha').value/100,thr=+$('thr').value,m=M[S.method],id=mapId(m),ref=$('ref').value;
+ $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('sliceOut').value=`${z+1} of ${r.shape[0]}`;
+ const lv=S.live[liveKey()],map=(lv&&lv.map)||r.d.maps[id],nm=`${ORGAN[r.organ]}, slice ${z+1} of ${r.shape[0]}`;
+ draw($('c0'),r,z,null,0,0,`CT slice, ${nm}, predicted organ outlined`);
+ draw($('c1'),r,z,map,a,thr,`${label(m)} heat map over the CT, ${nm}`);
+ $('cap1').textContent=map?label(m)+(lv?' (live recompute)':''):label(m)+(M[S.method].live?': press "Recompute live" to compute it':': not available for this run');
+ $('c2').parentElement.hidden=!ref||!r.d.maps[ref];$('cap2').textContent=ref?M[ref].label:'';
+ if(ref&&r.d.maps[ref])draw($('c2'),r,z,r.d.maps[ref],a,thr,`${M[ref].label} over the CT, ${nm}`);
+ const pc=v=>v==null?'n/a':(v*100).toFixed(1)+'%',inside=lv?lv.inside:r.inside_mass&&r.inside_mass[id];
+ const t=r.timing_s&&typeof r.timing_s==='object'?Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0).toFixed(1)+' s (whole run)':'n/a';
+ $('facts').innerHTML=`<div><dt>Organ</dt><dd>${ORGAN[r.organ]}, ${r.mask_voxels} predicted voxels</dd></div>
+ <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (uploaded scan)':r.dice.toFixed(3)}</dd></div>
+ <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` vs ${pc(r.inside_mass[ref])} for ${M[ref].label}`:''}</dd></div>
+ <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;}
+function pick(){drawOrgans();const r=run();if(!r){return}
+ if(!r.d){$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),()=>{$('facts').textContent='Could not load this case.'});return}
+ $('slice').max=r.shape[0]-1;$('slice').value=S.slice[r.id]??(r.shape[0]>>1);$('liveMsg').textContent='';panel();render();}
+function setSource(s){S.source=s;$('storedBox').hidden=s!=='stored';$('uploadBox').hidden=s!=='upload';pick();}
+// ---- live recompute
+function query(r){const m=M[S.method],q=new URLSearchParams({method:m.id});
+ if(r.upload){q.set('upload',r.upload);q.set('organ',r.organ)}else q.set('run',r.id);
+ if(m.param)q.set('layer',S.choice[m.id].split('|')[1]);if(m.live.param)q.set('value',$('liveVal').value);return q}
+$('liveBtn').onclick=async()=>{const r=run(),key=liveKey();$('liveBtn').disabled=true;$('liveMsg').className='msg';
+ $('liveMsg').textContent='Computing (the first request loads the model)...';
+ try{const res=await fetch('/api/explain?'+query(r)),j=await res.json();if(!res.ok)throw new Error(j.error);
+  S.live[key]={map:dec(j.map),inside:j.inside_mass,text:`${j.seconds} s on ${j.device}`};
+  $('liveMsg').className='msg ok';$('liveMsg').textContent=`Done in ${j.seconds} s on ${j.device}`+(j.stored_corr==null?'':`; correlation with the stored map ${j.stored_corr.toFixed(3)}`);render();}
+ catch(e){$('liveMsg').className='msg err';$('liveMsg').textContent='Failed: '+e.message}finally{$('liveBtn').disabled=false}};
+// ---- upload
+const upMsg=(t,c='')=>{$('upMsg').textContent=t;$('upMsg').className='msg '+c};
+function adoptUpload(id,job){const runs={};
+ for(const [o,v] of Object.entries(job.organs))runs[o]={id:`u:${id}/${o}`,upload:id,case:'uploaded CT',organ:o,shape:v.shape,dice:null,mask_voxels:v.voxels,device:null,timing_s:null,inside_mass:{},
+  d:{ct:dec(v.ct),mask:dec(v.mask),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))}};
+ S.up={id,runs};$('upDelete').hidden=false;const n=Object.keys(runs).length;
+ upMsg(n?`Found ${n} organ${n>1?'s':''}: ${Object.keys(runs).map(o=>ORGAN[o]).join(', ')}.`:'No supported organ was found in this scan.',n?'ok':'err');
+ history.replaceState(null,'','?upload='+id);S.organ='liver';pick();}
+async function poll(id){for(;;){const j=await(await fetch('/api/job?id='+id)).json();
+  if(j.error&&!j.state)throw new Error(j.error);if(j.state==='error')throw new Error(j.error);
+  if(j.state==='done')return adoptUpload(id,j);upMsg(j.step+'...');await new Promise(r=>setTimeout(r,1500));}}
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;
+ if(!/\.nii(\.gz)?$/i.test(f.name)){upMsg('Please choose a .nii or .nii.gz file.','err');return}
+ const x=new XMLHttpRequest();x.open('POST','/api/upload?filename='+encodeURIComponent(f.name));x.setRequestHeader('X-XAI-Local','1');x.setRequestHeader('Content-Type','application/octet-stream');
+ x.upload.onprogress=e=>e.lengthComputable&&upMsg(`Uploading ${(e.loaded/e.total*100).toFixed(0)}%...`);
+ x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(_){}if(x.status!==202)return upMsg(j.error||'Upload failed.','err');
+  poll(j.id).catch(e=>upMsg(e.message,'err'))};x.onerror=()=>upMsg('Could not reach the local server.','err');x.send(f);};
+$('upDelete').onclick=async()=>{if(!S.up)return;await fetch('/api/upload/delete?id='+S.up.id,{method:'POST',headers:{'X-XAI-Local':'1'}});
+ S.up=null;$('file').value='';$('upDelete').hidden=true;upMsg('Upload deleted from this computer.');history.replaceState(null,'','?');pick();};
+// ---- global tab
+function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];faithTable(org);
+ seg($('gOrgans'),'gorgan',[...new Set(X.runs.map(r=>r.organ))].map(o=>[o,ORGAN[o]]),org,o=>{S.gOrgan=o;globalTab()});
+ for(const m of X.methods)for(const o of(m.param?m.param.options:[{key:null}]))rows.push([label(m,o.key),mapId(m,o.key)]);
+ $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
+  const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
+  return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
+const FAITH=[['gradcam_decoder','Seg-Grad-CAM, decoder stage 1'],['gradcam_bottleneck','Seg-Grad-CAM, bottleneck'],['integrated_gradients','Integrated Gradients'],['occlusion','Occlusion'],['random','Random voxel order']];
+function faithTable(org){const F=X.faith&&X.faith[org];if(!F){$('faith').innerHTML='';return}
+ const cell=v=>v?`${v[0].toFixed(2)} \u00b1 ${v[1].toFixed(2)}${v[2]?` (beats random in ${v[2]})`:''}`:'n/a';
+ $('faith').innerHTML=`<h3>Faithfulness: does the model rely on the highlighted voxels?</h3><p class="note">Deletion removes the highest-ranked voxels first (lower is better). Insertion adds them first (higher is better). Mean \u00b1 SD over the cases, from the saved audit; only these methods were tested.</p>
+ <div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Deletion (lower is better)</th><th scope="col">Insertion (higher is better)</th></tr></thead><tbody>${FAITH.map(([k,l])=>`<tr><th scope="row">${l}</th><td>${cell(F.deletion[k])}</td><td>${cell(F.insertion[k])}</td></tr>`).join('')}</tbody></table></div>`}
+function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}if(g)globalTab();history.replaceState(null,'',location.pathname+location.search+(g?'#global':''))}
+$('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
+document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};
+// ---- wiring
+fill($('case'),cases.map(c=>[c,c]));fill($('ref'),[['','(none)'],...X.methods.filter(m=>m.reference).map(m=>[m.id,m.label])]);$('ref').value=(X.methods.find(m=>m.reference)||{}).id||'';
+$('case').onchange=()=>{S.case=$('case').value;pick()};
+document.querySelectorAll('input[name=source]').forEach(i=>i.onchange=()=>setSource(i.value));
+['ref','slice','alpha','thr','liveVal'].forEach(i=>$(i).oninput=()=>{if(i==='slice'){const r=run();if(r)S.slice[r.id]=+$('slice').value}render()});
+$('choice').onchange=()=>{S.choice[S.method]=$('choice').value;render()};
+document.querySelectorAll('canvas').forEach(c=>c.addEventListener('wheel',e=>{e.preventDefault();const s=$('slice');s.value=Math.max(0,Math.min(+s.max,+s.value+(e.deltaY>0?1:-1)));s.oninput()},{passive:false}));
+drawMethods();panel();pick();if(location.hash==='#global')tab(true);
+(['127.0.0.1','localhost'].includes(location.hostname)?fetch('/api/status'):Promise.reject()).then(r=>r.ok?r.json():Promise.reject()).then(s=>{S.liveIds=s.live;$('status').textContent='Local server connected: live recompute and upload available';$('srcUpload').disabled=false;panel();
+ const id=new URLSearchParams(location.search).get('upload');if(id){document.querySelector('input[name=source][value=upload]').checked=true;setSource('upload');poll(id).catch(e=>upMsg(e.message,'err'))}})
+ .catch(()=>{$('status').textContent='Demo: stored maps only';$('sub').textContent='TotalSegmentator, stored results';$('srcUpload').disabled=true;$('srcUpload').parentElement.hidden=true});
+</script></body></html>
