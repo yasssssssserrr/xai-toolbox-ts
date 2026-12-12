@@ -1,5 +1,6 @@
 """Run: python -m pytest test_toolbox.py  (needs numpy, scipy, pytest; no model, no GPU)."""
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -8,6 +9,8 @@ import pytest
 
 import analysis
 import build
+import classify
+import detect_explain
 import server
 
 
@@ -78,3 +81,13 @@ def test_pages_link_the_current_scripts_and_styles():
             name = link.split("?")[0]
             digest = hashlib.sha256((here / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
             assert link == f"{name}?v={digest}", (page, link)
+
+
+def test_choice_bar_lists_the_methods_each_page_shows():
+    here = Path(__file__).parent
+    bar = json.loads(re.search(r"const METHODS=(\{.*?\});", (here / "bar.js").read_text("utf-8"), re.S).group(1))
+    stored = json.loads((here / "methods.json").read_text("utf-8"))
+    assert bar["index.html"] == [[m["id"], m["label"]] for m in stored if not m.get("reference")]
+    assert bar["xray.html"] == [list(m[:2]) for m in classify.METHODS]
+    assert bar["detect.html"] == [list(m[:2]) for m in detect_explain.METHODS]
+

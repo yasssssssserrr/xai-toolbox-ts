@@ -2,14 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: CT segmentation</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6f92bc2f"></head><body>
+<link rel="stylesheet" href="style.css?v=625fe8ce"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
-<section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
- <p id="headline"><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, in any of the 6 audited cases (liver and pancreas).</p>
- <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest. Deletion and insertion are more mixed. One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</p></details>
- <button id="seeNumbers">See the numbers</button></section>
 <div class="layout">
 <aside class="side" aria-label="Controls">
  <section class="card" aria-labelledby="h-data"><h2 id="h-data"><b>1</b>Data</h2>
@@ -48,13 +44,17 @@
    <div class="legend" aria-hidden="true"><span>low</span><i></i><span>high relevance</span></div></div>
   <dl class="facts" id="facts"></dl></section>
  <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
+  <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
+ <p id="headline"><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, in any of the 6 audited cases (liver and pancreas).</p>
+ <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest. Deletion and insertion are more mixed. One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</p></details>
+</section>
   <div class="seg" role="radiogroup" aria-label="Organ" id="gOrgans"></div>
   <p class="note">Share of squared attribution that falls inside the predicted organ, one value per example case (bar = min to max over cases, tick = mean). It measures where a map puts its mass, not whether the model relies on it. The distance reference puts its mass there by construction, so a method that does not beat it explains location only.</p>
   <div id="gbars"></div><div id="faith"></div></section>
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
 <script src="data.js"></script>
-<script src="bar.js?v=e6e72807"></script>
+<script src="bar.js?v=2dfb254b"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
 const organName=o=>{const side=o.match(/_(left|right)(?=_|$)/),n=(side?side[1]+' ':'')+o.replace(/_(left|right)(?=_|$)/,'').replaceAll('_',' ');return n[0].toUpperCase()+n.slice(1)};
@@ -194,12 +194,11 @@ document.querySelectorAll('input[name=source]').forEach(i=>i.onchange=()=>setSou
 ['ref','slice','alpha','thr','liveVal'].forEach(i=>$(i).oninput=()=>{if(i==='slice'){const r=run();if(r)S.slice[r.id]=+$('slice').value}render()});
 $('choice').onchange=()=>{S.choice[S.method]=$('choice').value;render()};
 document.querySelectorAll('canvas').forEach(c=>c.addEventListener('wheel',e=>{e.preventDefault();const s=$('slice');s.value=Math.max(0,Math.min(+s.max,+s.value+(e.deltaY>0?1:-1)));s.oninput()},{passive:false}));
-$('seeNumbers').onclick=()=>{tab(true);$('t-global').focus()};
 // narrow screens: images come right after the data card, in the DOM too, so focus order matches what is seen
 const narrow=matchMedia('(max-width:900px)'),lower=['h-par'].map(i=>$(i).parentElement);
 const place=()=>{const box=narrow.matches?$('side2'):$('main').previousElementSibling;box.append(...lower);$('side2').hidden=!narrow.matches};
 narrow.addEventListener('change',place);place();
-chooser({methods:X.methods.filter(m=>!m.reference).map(m=>[m.id,m.label]),current:S.method,show:m=>{S.method=m;tab(false);panel();render()}});
+S.method=chooser({current:S.method,show:m=>{S.method=m;tab(false);panel();render()}});
 panel();pick();if(location.hash==='#global')tab(true);
 (['127.0.0.1','localhost'].includes(location.hostname)?fetch('/api/status'):Promise.reject()).then(r=>r.ok?r.json():Promise.reject()).then(s=>{S.liveIds=s.live;$('status').textContent='Local server connected: live recompute and upload available';$('srcUpload').disabled=false;panel();
  const id=new URLSearchParams(location.search).get('upload');if(id){document.querySelector('input[name=source][value=upload]').checked=true;setSource('upload');poll(id).catch(e=>upMsg(e.message,'err'))}})

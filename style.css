@@ -14,11 +14,11 @@ header h1{margin:0;display:flex;align-items:center;gap:10px;font-size:1.3rem;fon
 .chooser label.f{margin:0}.chooser select,.chooser button{min-height:40px;font-size:.9rem}.chooser .note{margin:0;flex:0 0 100%;width:0;min-width:100%;text-align:center;font-size:.78rem}
 @media(max-width:600px){.chooser{width:calc(100% - 24px)}.chooser label.f{flex:1 1 100%}.chooser select,.chooser button{width:100%;min-height:44px}}
 @media(max-width:600px){header{padding:8px 12px}}
-.finding{width:calc(100% - 32px);max-width:1668px;margin:14px auto 0;padding:10px 16px;background:var(--soft);border:1px solid var(--accent-line);border-left:4px solid var(--primary);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+.finding{margin:0 0 14px;padding:10px 16px;background:var(--soft);border:1px solid var(--accent-line);border-left:4px solid var(--primary);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 .finding h2{margin:0;flex:0 0 100%}.finding>p{margin:0;flex:1 1 420px;max-width:100ch}.finding details{order:1;flex:0 0 100%}.finding details p{margin:4px 0 8px;max-width:90ch;color:var(--muted);font-size:.9rem}
 .finding summary{color:var(--primary-dark);font-size:.9rem}
 .layout{display:grid;grid-template-columns:290px 1fr;gap:16px;padding:16px;max-width:1700px;margin:0 auto}
-@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}.finding{width:calc(100% - 24px)}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}}
 #main,.side{min-width:0}
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
