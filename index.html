@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XAI toolbox for TotalSegmentator</title>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=72a22e0a"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small id="sub">TotalSegmentator, runs on this computer</small></h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
@@ -53,7 +53,7 @@
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
 <script src="data.js"></script>
-<script src="bar.js"></script>
+<script src="bar.js?v=43af1e14"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
 const organName=o=>{const side=o.match(/_(left|right)(?=_|$)/),n=(side?side[1]+' ':'')+o.replace(/_(left|right)(?=_|$)/,'').replaceAll('_',' ');return n[0].toUpperCase()+n.slice(1)};

@@ -1,4 +1,8 @@
 """Run: python -m pytest test_toolbox.py  (needs numpy, scipy, pytest; no model, no GPU)."""
+import hashlib
+import re
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -62,3 +66,15 @@ def test_consistency_of_identical_and_opposite_profiles():
 
 def test_negative_correlation_after_randomisation_counts_as_similarity():
     assert analysis._similarity(-0.7) == 0.7
+
+
+def test_pages_link_the_current_scripts_and_styles():
+    """Browsers keep old copies, so each link carries a hash of the file. On failure, put the new hash in the page."""
+    here = Path(__file__).parent
+    for page in ("index.html", "xray.html", "detect.html"):
+        links = re.findall(r'(?:src|href)="((?:style\.css|bar\.js|viewer\.js)[^"]*)"', (here / page).read_text("utf-8"))
+        assert links, page
+        for link in links:
+            name = link.split("?")[0]
+            digest = hashlib.sha256((here / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+            assert link == f"{name}?v={digest}", (page, link)

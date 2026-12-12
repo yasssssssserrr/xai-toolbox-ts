@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XAI toolbox: chest X-ray classification</title>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=72a22e0a"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small>Chest X-ray classification, stored results</small></h1>
 </header>
@@ -33,8 +33,8 @@
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a> DenseNet121 trained on PadChest (CC BY 4.0). <strong>Not for medical use.</strong></footer>
 <script src="xray_data.js"></script>
-<script src="bar.js"></script>
+<script src="bar.js?v=43af1e14"></script>
 <script>window.PAGE={dir:'xray',scripts:'fetch_xrays.py, then classify.py',score:'Model score for',
  scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'detected':'missed'}, threshold 0.50)`,
  note:(g,shown)=>`${g.targets} boxed targets from ${g.patients} patients; the model detects ${g.detected}. Weight randomisation is measured on the ${shown} images shown per finding; a LIME map that turns blank on the scrambled model counts as 0.`};</script>
-<script src="viewer.js"></script></body></html>
+<script src="viewer.js?v=74af786c"></script></body></html>
