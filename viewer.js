@@ -47,8 +47,7 @@ $('tables').innerHTML=`<label class="f" for="gfind">Finding</label><select id="g
 fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=tables;if(P.allDetected)$('gfound').parentElement.style.display='none';tables();
 function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?'detected':'missed'})`]));render()}
 fill($('find'),X.findings.map(f=>[f,f]));$('find').onchange=images;$('img').onchange=render;$('alpha').oninput=$('thr').oninput=render;
-$('methods').innerHTML=X.methods.filter(m=>m[0]!==ref).map(m=>`<label><input type="radio" name="method" value="${m[0]}"${m[0]===S.method?' checked':''}><span>${m[1]}</span></label>`).join('');
-$('methods').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.method=i.value;render()});
+chooser({methods:X.methods.filter(m=>m[0]!==ref),current:S.method,show:m=>{S.method=m;tab(false);render()}});
 function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}history.replaceState(null,'',location.pathname+(g?'#global':''))}
 $('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
 document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};

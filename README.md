@@ -8,6 +8,9 @@ A small web viewer for explanation maps of [TotalSegmentator](https://github.com
 (nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple distance-to-organ
 reference. **Research demo, not for clinical use.**
 
+This MVP ships three models, one each for segmentation, classification and detection, chosen in a bar at the top of the
+viewer. Supporting other models is a possible extension and is not implemented.
+
 ## Main finding
 
 **No compared method beat a plain distance-to-organ map on ROAD**, a test of whether the model relies on the

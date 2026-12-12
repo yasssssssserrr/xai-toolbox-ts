@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small>Chest X-ray classification, stored results</small></h1>
- <nav class="tasks" aria-label="Task"><a href="index.html">Segmentation</a><a href="xray.html" aria-current="page">Classification</a><a href="detect.html">Detection</a></nav></header>
+</header>
+<form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
  <p id="headline"><strong>Every method beats a map of where boxes usually sit on whether the model relies on the highlighted pixels. None beats it at landing inside the radiologist's box.</strong></p>
  <details><summary>Details and limits</summary><p>"Relies on" means deletion, insertion and ROAD, where Integrated Gradients is clearly ahead. Averaged over 984 boxed findings from 726 patients; single findings differ. A map can follow the model well and still not point where a radiologist would.</p></details>
@@ -14,8 +15,7 @@
  <section class="card"><h2><b>1</b>Data</h2>
   <label class="f" for="find">Finding</label><select id="find"></select>
   <label class="f" for="img">Image</label><select id="img"></select></section>
- <section class="card"><h2><b>2</b>Explanation method</h2>
-  <div class="methods" id="methods" role="radiogroup" aria-label="Explanation method"></div>
+ <section class="card"><h2><b>2</b>Display</h2>
   <label class="f" for="alpha"><span>Heat opacity: <output id="alphaOut">60</output>%</span></label><input type="range" id="alpha" min="0" max="100" value="60">
   <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">10</output>%</span></label><input type="range" id="thr" min="0" max="95" value="10">
   <p class="hint" id="mnote"></p></section>
@@ -33,6 +33,7 @@
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a> DenseNet121 trained on PadChest (CC BY 4.0). <strong>Not for medical use.</strong></footer>
 <script src="xray_data.js"></script>
+<script src="bar.js"></script>
 <script>window.PAGE={dir:'xray',scripts:'fetch_xrays.py, then classify.py',score:'Model score for',
  scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'detected':'missed'}, threshold 0.50)`,
  note:(g,shown)=>`${g.targets} boxed targets from ${g.patients} patients; the model detects ${g.detected}. Weight randomisation is measured on the ${shown} images shown per finding; a LIME map that turns blank on the scrambled model counts as 0.`};</script>

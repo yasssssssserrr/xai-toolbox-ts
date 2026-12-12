@@ -3,7 +3,8 @@
 <title>XAI toolbox for TotalSegmentator</title>
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1>XAI toolbox <small id="sub">TotalSegmentator, runs on this computer</small></h1><nav class="tasks" aria-label="Task"><a href="index.html" aria-current="page">Segmentation</a><a href="xray.html">Classification</a><a href="detect.html">Detection</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<header><h1>XAI toolbox <small id="sub">TotalSegmentator, runs on this computer</small></h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
  <p id="headline"><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, in any of the 6 audited cases (liver and pancreas).</p>
  <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest. Deletion and insertion are more mixed. One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</p></details>
@@ -23,10 +24,8 @@
   <label class="f" id="organLbl">Organ</label>
   <div class="seg" role="radiogroup" aria-labelledby="organLbl" id="organs"></div>
  </section>
- <section class="card" aria-labelledby="h-method"><h2 id="h-method"><b>2</b>Explanation method</h2>
-  <div class="methods" id="methods" role="radiogroup" aria-label="Explanation method"></div>
-  <label class="f" for="ref">Compare with</label><select id="ref"></select></section>
- <section class="card" aria-labelledby="h-par"><h2 id="h-par"><b>3</b>Parameters</h2>
+ <section class="card" aria-labelledby="h-par"><h2 id="h-par"><b>2</b>Parameters</h2>
+  <label class="f" for="ref">Compare with</label><select id="ref"></select>
   <label class="f" id="choiceWrap">Layer<select id="choice"></select></label>
   <label class="f" id="liveWrap"><span id="liveLbl"></span><select id="liveVal"></select></label>
   <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">0</output>%</span></label><input type="range" id="thr" min="0" max="95" value="0">
@@ -54,6 +53,7 @@
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
 <script src="data.js"></script>
+<script src="bar.js"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
 const organName=o=>{const side=o.match(/_(left|right)(?=_|$)/),n=(side?side[1]+' ':'')+o.replace(/_(left|right)(?=_|$)/,'').replaceAll('_',' ');return n[0].toUpperCase()+n.slice(1)};
@@ -81,9 +81,6 @@ function drawOrgans(){const l=organList();if(!l.includes(S.organ))S.organ=l.incl
  const box=$('organs'),many=l.length>6;box.className=many?'':'seg';
  if(many){box.innerHTML='<select aria-labelledby="organLbl" style="width:100%"></select>';const s=box.firstChild;fill(s,l.map(o=>[o,organName(o)]));s.value=S.organ;s.onchange=()=>{S.organ=s.value;pick()}}
  else seg(box,'organ',l.length?l.map(o=>[o,organName(o)]):[['','No organ yet',true]],S.organ,o=>{S.organ=o;pick()});}
-function drawMethods(){
- $('methods').innerHTML=X.methods.filter(m=>!m.reference).map(m=>`<label><input type="radio" name="method" value="${m.id}"${m.id===S.method?' checked':''}><span>${m.label}</span></label>`).join('');
- $('methods').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.method=i.value;panel();render()});}
 function panel(){
  const m=M[S.method],L=m.live,on=!!(L&&S.liveIds&&S.liveIds.includes(m.id));
  $('mnote').textContent=m.note||'';$('choiceWrap').hidden=!m.param;
@@ -198,10 +195,11 @@ $('choice').onchange=()=>{S.choice[S.method]=$('choice').value;render()};
 document.querySelectorAll('canvas').forEach(c=>c.addEventListener('wheel',e=>{e.preventDefault();const s=$('slice');s.value=Math.max(0,Math.min(+s.max,+s.value+(e.deltaY>0?1:-1)));s.oninput()},{passive:false}));
 $('seeNumbers').onclick=()=>{tab(true);$('t-global').focus()};
 // narrow screens: images come right after the data card, in the DOM too, so focus order matches what is seen
-const narrow=matchMedia('(max-width:900px)'),lower=['h-method','h-par'].map(i=>$(i).parentElement);
+const narrow=matchMedia('(max-width:900px)'),lower=['h-par'].map(i=>$(i).parentElement);
 const place=()=>{const box=narrow.matches?$('side2'):$('main').previousElementSibling;box.append(...lower);$('side2').hidden=!narrow.matches};
 narrow.addEventListener('change',place);place();
-drawMethods();panel();pick();if(location.hash==='#global')tab(true);
+chooser({methods:X.methods.filter(m=>!m.reference).map(m=>[m.id,m.label]),current:S.method,show:m=>{S.method=m;tab(false);panel();render()}});
+panel();pick();if(location.hash==='#global')tab(true);
 (['127.0.0.1','localhost'].includes(location.hostname)?fetch('/api/status'):Promise.reject()).then(r=>r.ok?r.json():Promise.reject()).then(s=>{S.liveIds=s.live;$('status').textContent='Local server connected: live recompute and upload available';$('srcUpload').disabled=false;panel();
  const id=new URLSearchParams(location.search).get('upload');if(id){document.querySelector('input[name=source][value=upload]').checked=true;setSource('upload');poll(id).catch(e=>upMsg(e.message,'err'))}})
  .catch(()=>{$('status').textContent='Demo: stored maps only';$('sub').textContent='TotalSegmentator, stored results';$('srcUpload').disabled=true;$('srcUpload').parentElement.hidden=true});

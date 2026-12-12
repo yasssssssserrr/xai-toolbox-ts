@@ -10,9 +10,10 @@ a{color:var(--primary-dark)}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--border)}
 header h1{margin:0;font-size:1.1rem;font-weight:700}header small{color:var(--muted);font-weight:400;margin-left:8px}
 #status{font-size:.8rem;color:var(--muted);padding:4px 12px;border-radius:999px;border:1px solid var(--border)}
-.tasks{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--border);border-radius:var(--r);background:var(--field)}
-.tasks a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:8px;color:var(--muted);text-decoration:none;transition:background-color .15s,color .15s}
-.tasks a:hover{color:var(--fg);background:var(--soft)}.tasks a[aria-current=page]{background:var(--primary);color:var(--on-primary);font-weight:600}
+.chooser{width:calc(100% - 32px);max-width:1668px;margin:14px auto 0;padding:10px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}
+.chooser label.f{margin:0;flex:1 1 200px;max-width:340px}.chooser select{width:100%}.chooser .note{margin:0;flex:0 0 100%}
+@media(max-width:900px){.chooser{width:calc(100% - 24px)}.chooser label.f{max-width:none}.chooser button{width:100%}}
+@media(max-width:600px){header{padding:8px 12px}}
 .finding{width:calc(100% - 32px);max-width:1668px;margin:14px auto 0;padding:10px 16px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 .finding h2{margin:0;flex:0 0 100%}.finding>p{margin:0;flex:1 1 420px;max-width:100ch}.finding details{order:1;flex:0 0 100%}.finding details p{margin:4px 0 8px;max-width:90ch;color:var(--muted);font-size:.9rem}
 .finding summary{color:var(--primary-dark);font-size:.9rem}
@@ -33,10 +34,6 @@ button:disabled{opacity:.5;cursor:not-allowed}button.link{border-color:transpare
 .seg span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--control);border-radius:8px;cursor:pointer}
 .seg input:checked+span{border-color:var(--primary);background:var(--primary);color:var(--on-primary);font-weight:600}.seg input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
 .seg input:disabled+span{opacity:.5;cursor:not-allowed}
-.methods{display:grid;grid-template-columns:1fr 1fr;gap:6px}.methods label{position:relative;display:block}.methods input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.methods span{display:flex;align-items:center;height:100%;min-height:44px;padding:6px 10px;border:1px solid var(--control);border-radius:8px;font-size:.88rem;line-height:1.25;transition:background-color .15s}
-.methods input:hover+span{background:var(--soft)}.methods input:checked+span{border-color:var(--primary);background:var(--soft);box-shadow:inset 0 0 0 1px var(--primary);font-weight:600}
-.methods input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
 .hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}.msg{font-size:.88rem;margin:8px 0 0;min-height:1.3em}.msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
 .drop{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px}
@@ -57,6 +54,5 @@ thead th{font-size:.78rem;color:var(--muted)}tbody tr:hover{background:var(--car
 caption{text-align:left;font-weight:600;padding:14px 0 4px}td small{color:var(--muted)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}h3{font-size:1rem;margin:22px 0 4px}
 summary::before{content:"";border:5px solid transparent;border-left-color:currentColor}details[open]>summary::before{transform:rotate(90deg)}
 svg text{fill:var(--muted)}
-@media(max-width:600px){header{padding:8px 12px}.tasks{width:100%;flex-wrap:nowrap}.tasks a{flex:1;justify-content:center;padding:4px;font-size:.9rem}}
 .note{color:var(--muted);font-size:.85rem;max-width:90ch}footer{padding:4px 20px 24px;max-width:1700px;margin:0 auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
