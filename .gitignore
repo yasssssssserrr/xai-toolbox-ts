@@ -12,3 +12,5 @@ __pycache__/
 vendor/
 xray/
 xray_data.js
+detect/
+detect_data.js
