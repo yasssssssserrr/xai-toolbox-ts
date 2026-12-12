@@ -18,7 +18,8 @@
 ## Statistics
 
 Values are read from the audit's files: ROAD gap (`road.json`), deletion and insertion (mean-fill, interior steps of
-the curve), and Spearman correlation with the original map after randomising all network weights. The baseline is
+the curve), and the absolute Spearman correlation with the original map after randomising all network weights (closer to 0 is
+better: a negative correlation keeps the map's structure too). The baseline is
 independent of the model's weights, so it has no randomisation value. Nothing here says that TotalSegmentator uses
 anatomical distance; the distance map is only a comparison method.
 

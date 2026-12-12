@@ -23,7 +23,7 @@ METHODS = [("seg_gradcam", "Grad-CAM (decoder stage 1)", "gradcam/decoder.stages
            ("occlusion", "Occlusion (context)", "occlusion"),
            ("random", "Random order (context)", "random")]
 METRICS = [("road_gap", "ROAD gap", "higher"), ("deletion", "Deletion", "lower"), ("insertion", "Insertion", "higher"),
-           ("randomised", "Correlation after weight randomisation", "lower")]
+           ("randomised", "|Spearman| after weight randomisation, closer to 0", "lower")]
 
 
 def t_ci(values) -> dict:
@@ -82,6 +82,10 @@ def _interior(curve) -> float:
     return float(np.mean(np.asarray(curve)[1:-1, 0]))  # the audit's deletion/insertion score
 
 
+def _similarity(rho: float) -> float:
+    return abs(rho)  # a strongly negative correlation keeps the map's structure just as a positive one does
+
+
 def case_metrics(run: Path, results: Path) -> dict:
     """{method id: {metric id: value}} of one audited run; a value a file lacks stays absent."""
     def load(name):
@@ -102,11 +106,11 @@ def case_metrics(run: Path, results: Path) -> dict:
         if source:
             v.update({m: source[m] for m in ("deletion", "insertion") if m in source})
             if source.get("cascade"):
-                v["randomised"] = source["cascade"][-1]["spearman"]
+                v["randomised"] = _similarity(source["cascade"][-1]["spearman"])
         elif mid in ("integrated_gradients", "occlusion") and mid in curves:
             v.update({m: _interior(curves[mid][m]) for m in ("deletion", "insertion")})
             if cascade and mid in cascade[-1]:
-                v["randomised"] = cascade[-1][mid]["spearman"]
+                v["randomised"] = _similarity(cascade[-1][mid]["spearman"])
         elif mid == "random":
             orders = [c for k, c in curves.items() if k.startswith("random_")]
             if orders:

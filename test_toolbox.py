@@ -58,3 +58,7 @@ def test_consistency_of_identical_and_opposite_profiles():
     assert analysis.consistency([[1, 2, 3], [2, 4, 6]])["mean"] == pytest.approx(1)
     assert analysis.consistency([[1, 2, 3], [3, 2, 1]])["mean"] == pytest.approx(-1)
     assert analysis.consistency([[1, 1, 1], [1, 2, 3]]) is None
+
+
+def test_negative_correlation_after_randomisation_counts_as_similarity():
+    assert analysis._similarity(-0.7) == 0.7

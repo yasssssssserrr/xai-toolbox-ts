@@ -202,8 +202,8 @@ const COLORS={seg_gradcam:'#7c3aed',layercam:'#0e7490',integrated_gradients:'#b4
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o.profiles[i]),W=640,H=280,L=40,B=34,n=G.edges_mm.length-1;
- const top=Math.max(...ids.flatMap(i=>Object.values(o.profiles[i].cases).flat().filter(v=>v!=null)));
- const x=i=>L+(i+.5)*(W-L-8)/n,y=v=>H-B-v/top*(H-B-10);
+ const top=1.2*Math.max(...ids.flatMap(i=>o.profiles[i].mean.filter(v=>v!=null)));
+ const x=i=>L+(i+.5)*(W-L-8)/n,y=v=>H-B-Math.min(v,top)/top*(H-B-10);
  const line=(p,i,extra)=>`<polyline fill="none" stroke="${COLORS[i]}" ${extra} points="${p.map((v,k)=>v==null?'':`${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
  const zero=L+(-G.edges_mm[0])/(G.edges_mm[n]-G.edges_mm[0])*(W-L-8);
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mean attribution by distance to the organ surface, one line per method" style="width:100%;max-width:860px;font-size:11px">
