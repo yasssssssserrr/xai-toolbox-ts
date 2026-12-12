@@ -46,9 +46,19 @@ tested on the NIH boxes, with D-RISE, occlusion, Integrated Gradients and Grad-C
 ([live](https://xai-toolbox.amplify.app/detect.html)). The head was published without code, so it is rebuilt here
 (see `detect.py` for the assumptions).
 
-**It finds 99 of 113 enlarged hearts, 23 of 135 effusions, 12 of 88 pneumothoraces and 13 of 413 other boxes**
-(same finding, overlap at least 0.4), so only the first three are explained. D-RISE follows the detector best; no
-method beats the location-only map at landing inside the radiologist's box. Not for medical use.
+Boxes found (same finding, overlap at least 0.4), next to a box always drawn in the usual place:
+
+| Finding | Detector | Usual box |
+|---|---|---|
+| Enlarged heart | 93 of 103 | 97 |
+| Effusion | 21 of 126 | 0 |
+| Pneumothorax | 12 of 82 | 6 |
+| The other four | 13 of 391 | 13 |
+
+**On hearts the detector is no better than guessing the location.** Only the first three findings are explained.
+D-RISE follows the detector best, though it and occlusion are built from the same block hiding that the deletion and
+insertion tests use. No method beats the location-only map at landing inside the radiologist's box. Not for medical
+use.
 
 ```powershell
 uv pip install --no-deps --target vendor transformers==5.26.0 tokenizers==0.23.1 regex

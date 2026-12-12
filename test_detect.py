@@ -20,3 +20,19 @@ def test_target_score_is_probability_times_overlap_of_the_best_query():
     boxes = torch.tensor([[[0.25, 0.25, 0.5, 0.5], [0.9, 0.9, 0.1, 0.1]]])  # cx, cy, w, h
     score = target_score(logits, boxes, 0, [0.0, 0.0, 0.5, 0.5])
     assert torch.allclose(score, torch.tensor([0.5]))
+
+
+def test_evaluate_needs_the_right_class_and_overlap_and_counts_the_usual_box():
+    box = (0, 0, 512, 512)
+    rows = [{"image": f"{p}_000.png", "patient": p, "finding": "Cardiomegaly", "box": box} for p in ("a", "b")]
+    preds = {"a_000.png": [(detect.MATCH["Cardiomegaly"], 0.9, (0.0, 0.0, 0.5, 0.5))],
+             "b_000.png": [(detect.MATCH["Effusion"], 0.9, (0.0, 0.0, 0.5, 0.5))]}
+    out = detect.evaluate(preds, rows, list(preds))
+    assert out["Cardiomegaly"] == {"boxes": 2, "found": 1, "found_any_class": 2, "usual": 2}
+
+
+def test_split_never_puts_one_patient_on_both_sides():
+    rows = [{"image": f"{p:03d}_{i}.png", "finding": "Cardiomegaly"} for p in range(200) for i in range(3)]
+    dev, test = detect.split(rows)
+    assert dev and test
+    assert not {d.split("_")[0] for d in dev} & {t.split("_")[0] for t in test}

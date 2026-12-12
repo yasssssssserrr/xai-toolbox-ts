@@ -155,6 +155,7 @@ def explain(net, x, target: int, backgrounds, seed: int = 0, only=None) -> dict[
     """Signed attribution per method for the raw logit `target`; Deep SHAP also returns its completeness error."""
     import torch
     from captum import attr
+    from captum._utils.models.linear_model import SkLearnLasso
 
     torch.manual_seed(seed)
     base, seg = blur(x), superpixels(x)
@@ -166,7 +167,8 @@ def explain(net, x, target: int, backgrounds, seed: int = 0, only=None) -> dict[
             x, baselines=base, target=target, n_steps=IG_STEPS, internal_batch_size=16),
         "occlusion": lambda: attr.Occlusion(net).attribute(
             x, (1, WINDOW, WINDOW), strides=(1, STRIDE, STRIDE), baselines=base, target=target, perturbations_per_eval=64),
-        "lime": lambda: attr.Lime(net).attribute(
+        # Captum's default Lasso penalty (1.0) zeroes every coefficient at logit scale
+        "lime": lambda: attr.Lime(net, interpretable_model=SkLearnLasso(alpha=0.01)).attribute(
             x, baselines=base, target=target, feature_mask=seg, n_samples=SAMPLES, perturbations_per_eval=64,
             return_input_shape=True),
         "kernel_shap": lambda: attr.KernelShap(net).attribute(
@@ -178,13 +180,6 @@ def explain(net, x, target: int, backgrounds, seed: int = 0, only=None) -> dict[
     for name, f in run.items():
         if only and name not in only:
             continue
-        if name == "lime":
-            from captum._utils.models.linear_model import SkLearnLasso
-
-            # Captum's default Lasso penalty (1.0) zeroes every coefficient at logit scale
-            run[name] = f = lambda: attr.Lime(net, interpretable_model=SkLearnLasso(alpha=0.01)).attribute(
-                x, baselines=base, target=target, feature_mask=seg, n_samples=SAMPLES, perturbations_per_eval=64,
-                return_input_shape=True)
         out[name] = f().detach()[0, 0].cpu().numpy()
     return out
 

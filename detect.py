@@ -110,6 +110,17 @@ def load_encoder():
     return model.eval(), prepare
 
 
+def split(rows: list[dict]) -> tuple[list, list]:
+    """(dev, test) images, no patient in both."""
+    images = sorted({r["image"] for r in rows})
+    order = np.random.default_rng(0).permutation(len(images))
+    # the feature variant was found on the first 12 cardiomegaly boxes, so those patients are never test patients
+    tuned = [r["image"] for r in rows if r["finding"] == "Cardiomegaly"][:12]
+    patients = {i.split("_")[0] for i in tuned + [images[i] for i in order[:DEV]]}
+    dev = [i for i in images if i.split("_")[0] in patients]
+    return dev, [i for i in images if i.split("_")[0] not in patients]
+
+
 def predict(logits, boxes) -> list[tuple]:
     """[(class id, score, (x0, y0, x1, y1))] above SCORE after per-class NMS."""
     import torch
@@ -146,11 +157,7 @@ def main() -> None:
 
     rows = fetch_xrays.read_boxes(classify.DATA / "BBox_List_2017.csv")
     images = sorted({r["image"] for r in rows})
-    order = np.random.default_rng(0).permutation(len(images))
-    # the feature variant was found on the first 12 cardiomegaly boxes, so those images are never test images
-    tuned = {r["image"] for r in [r for r in rows if r["finding"] == "Cardiomegaly"][:12]}
-    dev = sorted(tuned | {images[i] for i in order[:DEV]})
-    test = [i for i in images if i not in set(dev)]
+    dev, test = split(rows)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     encoder, prepare = load_encoder()
     encoder.to(device)

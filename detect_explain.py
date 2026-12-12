@@ -117,9 +117,12 @@ def main() -> None:
     for n, (finding, r, box, probability) in enumerate(targets[:args.limit]):
         stem = f"{finding}_{r['image'][:-4]}"
         cache, page = RUNS / f"{stem}.json", OUT / f"{stem}.js"
+        predicted = [round(v * SIZE, 1) for v in (box[0], box[1], box[2] - box[0], box[3] - box[1])]
         if cache.exists() and (page.exists() or (finding, r["image"]) not in shown):
-            records.append(json.loads(cache.read_text()))
-            continue
+            old = json.loads(cache.read_text())
+            if old["predicted"] == predicted:  # same detection, so the saved scores still apply
+                records.append(old)
+                continue
         x = prepare(classify.DATA / r["image"])[None].to(device)
         fill = torch.from_numpy(gaussian_filter(x.cpu().numpy(), (0, 0, 45, 45))).to(device)
         cls = detect.MATCH[finding]
@@ -159,7 +162,7 @@ def main() -> None:
                             "deletion": float(deletion.mean()), "insertion": float(insertion.mean())}
         rec = {"finding": finding, "image": r["image"], "patient": r["patient"], "score": probability, "detected": True,
                "box": [[round(v * SIZE / 1024, 1) for v in r["box"]]],
-               "predicted": [round(v * SIZE, 1) for v in (box[0], box[1], box[2] - box[0], box[3] - box[1])],
+               "predicted": predicted,
                "scores": scores}
         if (finding, r["image"]) in shown:
             grey = classify.load_image(classify.DATA / r["image"])[0][0, 0].numpy()
