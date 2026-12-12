@@ -18,6 +18,8 @@ liver (0.81 against 0.76), but it mostly restates the model's own output.
 
 ![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
 
+![All cases: mean attribution by distance to the organ surface, and consistency between cases](docs/global.png)
+
 ## Chest X-ray classification
 
 A second task: TorchXRayVision DenseNet121 (trained on PadChest) explained on the NIH images that have a finding box,
@@ -37,13 +39,15 @@ python classify.py       # about an hour on an RTX 5060 Ti; resumes if interrupt
 provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017), fetched from a Hugging Face mirror. Model
 weights CC BY 4.0.
 
-![All cases: mean attribution by distance to the organ surface, and consistency between cases](docs/global.png)
+![Classification page: one enlarged heart with the radiologist's box, its Grad-CAM map and the usual-box reference](docs/classification.png)
 
 ## Chest X-ray detection
 
 A third task: a published [YOLO26l detector trained on VinDr-CXR](https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l)
 ([its code](https://github.com/NextBai/chesteye), base checkpoint only), tested on the NIH boxes, with D-RISE,
 occlusion, Integrated Gradients and Grad-CAM ([live](https://xai-toolbox.amplify.app/detect.html)).
+
+![Detection page: radiologist's and detector's boxes on one enlarged heart, its D-RISE map and the usual-box reference](docs/detection.png)
 
 Boxes found (same finding, overlap at least 0.4) on 734 images. "One guess" takes the highest-scoring box of that
 finding; "any box" accepts any of its boxes above the score cut-off of 0.02, chosen on 100 other patients.
