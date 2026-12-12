@@ -1,0 +1,35 @@
+# Global analysis: method and limits
+
+`build.py` computes this from saved maps and result files (`analysis.py`). No model is run.
+
+## Aggregated maps and consistency
+
+- Each map is taken as in the viewer (negative values removed, or absolute value for gradient methods, clipped at the
+  99.5th percentile), then scaled so its mean over the patch is 1.
+- **Distance profile:** mean scaled attribution in 6 mm bins of signed distance to the *predicted* organ surface, from
+  30 mm inside to 60 mm outside. The aggregated map is the mean profile over cases.
+- **Why not a voxel-wise mean map:** the patches are centred on each patient's organ and not registered to each other,
+  so averaging voxels would mix unrelated anatomy. Registration is out of scope.
+- **Consistency:** Spearman correlation between the profiles of every pair of cases. It says the maps behave alike
+  across patients, not that the model relies on what they show. Pairs share cases, so they are not independent.
+- **Overlap** with the organ is the share of squared attribution inside it, shown above the profile on the page.
+- Layers are fixed in advance: Grad-CAM and LayerCAM at decoder stage 1.
+
+## Statistics
+
+Values are read from the audit's files: ROAD gap (`road.json`), deletion and insertion (mean-fill, interior steps of
+the curve), and Spearman correlation with the original map after randomising all network weights. The baseline is
+independent of the model's weights, so it has no randomisation value. Nothing here says that TotalSegmentator uses
+anatomical distance; the distance map is only a comparison method.
+
+Per method: n, mean, sample SD and a 95% t-interval. Comparisons with the distance baseline are paired by case.
+There are no p-values: six cases are too few and many comparisons are shown.
+
+## Limits
+
+- Six cases, all Siemens scanners, one fold of the 3 mm `--fast` model.
+- t-intervals assume roughly normal values, and can leave the range of a bounded metric.
+- Faithfulness and randomisation exist for liver and pancreas only; other organs have profiles and consistency.
+- Integrated Gradients used 8 steps in the randomisation test, and Expected Gradients used fewer samples than for
+  its maps.
+- Expected Gradients was not computed for the newer organs.

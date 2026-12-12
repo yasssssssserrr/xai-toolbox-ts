@@ -8,15 +8,15 @@ reference. **Research demo, not for clinical use.**
 
 ![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
 
-![All cases: share of attribution inside the organ, and deletion and insertion scores](docs/global.png)
+![All cases: mean attribution by distance to the organ surface, and consistency between cases](docs/global.png)
 
 ## What you can do
 
 - **Compare methods:** Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
   and occlusion, on 6 CT cases: liver, pancreas, spleen, both kidneys, gallbladder, stomach, aorta, inferior vena
   cava and urinary bladder (where the scan contains them).
-- **Judge them:** location (how much attribution falls inside the organ) and faithfulness (deletion and insertion
-  scores from a saved audit of liver and pancreas).
+- **Judge them:** location, consistency between cases, and, for liver and pancreas, faithfulness (ROAD, deletion,
+  insertion, weight randomisation) with 95% intervals against a distance baseline. See [docs/GLOBAL.md](docs/GLOBAL.md).
 - **Recompute live** and **upload your own CT** (`.nii`, `.nii.gz`) when you run it locally. An upload offers every one
   of the model's 117 structures that it finds in the scan.
 
@@ -45,6 +45,7 @@ or upload.
 | File | Role |
 |---|---|
 | `methods.json` | Method registry. Add an entry to add a method or layer option |
+| `analysis.py` | Global analysis: distance profiles, consistency, statistics ([method and limits](docs/GLOBAL.md)) |
 | `precompute.py` | Computes maps for more organs or cases into `runs/` |
 | `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
 | `index.html` | The viewer, no framework and no external requests |

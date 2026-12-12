@@ -16,6 +16,8 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
+import analysis
+
 HERE = Path(__file__).parent
 REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "xai-totalsegmentator"
 Z_STEP, MARGIN = 3, 8
@@ -83,14 +85,34 @@ def build_run(run: Path, methods: list[dict]) -> dict | None:
     }
 
 
-def faithfulness() -> dict:
-    """Deletion / insertion scores per organ from the audit's results/summary.json (not recomputed here)."""
-    f = REPO / "results" / "summary.json"
-    if not f.exists():
-        return {}
-    return {organ: {k: {m: [v["mean"], v["sd"], v.get("better_than_random")] for m, v in table.items()}
-                    for k, table in s["faithfulness"].items()}
-            for organ, s in json.loads(f.read_text()).items() if "faithfulness" in s}
+def global_analysis(found: dict[str, Path], methods: list[dict]) -> dict:
+    """Distance profiles for every organ with enough cases; statistics for the organs the audit scored."""
+    profiles, metrics = {}, {}
+    wanted = [m for m in methods if m["id"] in {i for i, _, _ in analysis.METHODS}]
+    for name, run in sorted(found.items()):
+        if not ((run / "maps.npz").exists() and (run / "results.json").exists()):
+            continue
+        r = json.loads((run / "results.json").read_text())
+        files = {f: np.load(run / f) for f in ("maps.npz", "extra_maps.npz") if (run / f).exists()}
+        mask = files["maps.npz"]["mask"].astype(bool)
+        for m in wanted:
+            if m["source"] == "builtin":
+                amap = norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
+            else:
+                key = m["param"]["options"][m["param"]["default"]]["key"] if "param" in m else m["key"]
+                if m["source"] not in files or key not in files[m["source"]].files:
+                    continue
+                amap = norm(files[m["source"]][key], signed=bool(m.get("signed")))
+            profiles.setdefault(r["organ"], {}).setdefault(m["id"], {})[r["case"]] = analysis.distance_profile(amap, mask)
+        if "curves" in r:
+            metrics.setdefault(r["organ"], {})[r["case"]] = analysis.case_metrics(run, REPO / "results")
+    organs = {}
+    for organ, per_method in profiles.items():
+        kept = {m: analysis.aggregate_profiles(p) for m, p in per_method.items() if len(p) >= analysis.MIN_CASES}
+        if kept:
+            organs[organ] = {"profiles": kept, "stats": analysis.statistics(metrics[organ]) if organ in metrics else None}
+    return {"edges_mm": analysis.EDGES_MM.tolist(), "methods": [[i, l] for i, l, _ in analysis.METHODS],
+            "metrics": analysis.METRICS, "organs": organs}
 
 
 def main() -> None:
@@ -107,7 +129,7 @@ def main() -> None:
         f = HERE / "cases" / f"{r['id']}.js"
         f.write_text(f"(window.XAI_CASES=window.XAI_CASES||{{}})[{json.dumps(r['id'])}]={json.dumps(volumes)};", encoding="utf-8")
         sizes.append(f.stat().st_size)
-    data = {"methods": methods, "faith": faithfulness(), "runs": runs}
+    data = {"methods": methods, "global": global_analysis(found, methods), "runs": runs}
     (HERE / "data.js").write_text("window.XAI=" + json.dumps(data) + ";", encoding="utf-8")
     print(f"{len(runs)} runs, {maps_each} maps each, largest case file {max(sizes) / 1e6:.1f} MB")
 

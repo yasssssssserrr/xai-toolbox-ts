@@ -45,7 +45,7 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 .facts div{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px}.facts dt{font-size:.78rem;color:var(--muted)}.facts dd{margin:2px 0 0;font-weight:600}
 .row{display:grid;grid-template-columns:minmax(180px,300px) 1fr 100px;align-items:center;gap:10px;margin:6px 0;font-size:.92rem}
 .track{position:relative;height:16px;background:#e5ecee;border-radius:4px}.rng{position:absolute;top:0;height:16px;background:#7cc7d6;border-radius:4px}.mean{position:absolute;top:-2px;height:20px;width:4px;background:var(--primary-dark);border-radius:2px}
-table{border-collapse:collapse;width:100%;max-width:860px;font-size:.9rem}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}.scroll{overflow-x:auto}h3{font-size:1rem;margin:22px 0 4px}
+table{border-collapse:collapse;width:100%;max-width:860px;font-size:.9rem}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}.scroll{overflow-x:auto}caption{text-align:left;font-weight:600;padding:14px 0 4px}td small{color:var(--muted)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}h3{font-size:1rem;margin:22px 0 4px}
 .note{color:var(--muted);font-size:.85rem;max-width:860px}footer{padding:4px 20px 24px;max-width:1500px;margin:0 auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -192,17 +192,43 @@ $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;
 $('upDelete').onclick=async()=>{if(!S.up)return;await fetch('/api/upload/delete?id='+S.up.id,{method:'POST',headers:{'X-XAI-Local':'1'}});
  S.up=null;$('file').value='';$('upDelete').hidden=true;upMsg('Upload deleted from this computer.');history.replaceState(null,'','?');pick();};
 // ---- global tab
-function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];faithTable(org);
+function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];globalDetail(org);
  seg($('gOrgans'),'gorgan',[...new Set(X.runs.map(r=>r.organ))].map(o=>[o,organName(o)]),org,o=>{S.gOrgan=o;globalTab()});
  for(const m of X.methods)for(const o of(m.param?m.param.options:[{key:null}]))rows.push([label(m,o.key),mapId(m,o.key)]);
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
-const FAITH=[['gradcam_decoder','Seg-Grad-CAM, decoder stage 1'],['gradcam_bottleneck','Seg-Grad-CAM, bottleneck'],['integrated_gradients','Integrated Gradients'],['occlusion','Occlusion'],['random','Random voxel order']];
-function faithTable(org){const F=X.faith&&X.faith[org];if(!F){$('faith').innerHTML=`<p class="note">Faithfulness was not audited for ${organName(org).toLowerCase()}.</p>`;return}
- const cell=v=>v?`${v[0].toFixed(2)} \u00b1 ${v[1].toFixed(2)}${v[2]?` (beats random in ${v[2]})`:''}`:'n/a';
- $('faith').innerHTML=`<h3>Faithfulness: does the model rely on the highlighted voxels?</h3><p class="note">Deletion removes the highest-ranked voxels first (lower is better). Insertion adds them first (higher is better). Mean \u00b1 SD over the cases, from the saved audit; only these methods were tested.</p>
- <div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Deletion (lower is better)</th><th scope="col">Insertion (higher is better)</th></tr></thead><tbody>${FAITH.map(([k,l])=>`<tr><th scope="row">${l}</th><td>${cell(F.deletion[k])}</td><td>${cell(F.insertion[k])}</td></tr>`).join('')}</tbody></table></div>`}
+const COLORS={seg_gradcam:'#7c3aed',layercam:'#0e7490',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#111827',occlusion:'#15803d'};
+const num=v=>v==null?'n/a':v.toFixed(2);
+const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
+function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o.profiles[i]),W=640,H=280,L=40,B=34,n=G.edges_mm.length-1;
+ const top=Math.max(...ids.flatMap(i=>Object.values(o.profiles[i].cases).flat().filter(v=>v!=null)));
+ const x=i=>L+(i+.5)*(W-L-8)/n,y=v=>H-B-v/top*(H-B-10);
+ const line=(p,i,extra)=>`<polyline fill="none" stroke="${COLORS[i]}" ${extra} points="${p.map((v,k)=>v==null?'':`${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+ const zero=L+(-G.edges_mm[0])/(G.edges_mm[n]-G.edges_mm[0])*(W-L-8);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mean attribution by distance to the organ surface, one line per method" style="width:100%;max-width:860px;font-size:11px">
+ <line x1="${L}" y1="${H-B}" x2="${W-8}" y2="${H-B}" stroke="#94a3b8"/><line x1="${zero}" y1="8" x2="${zero}" y2="${H-B}" stroke="#94a3b8" stroke-dasharray="4 3"/>
+ <text x="${zero+4}" y="16">organ surface</text><text x="4" y="12">${top.toFixed(1)}</text><text x="14" y="${H-B}">0</text>
+ ${G.edges_mm.filter((_,k)=>k%3===0).map(e=>`<text text-anchor="middle" x="${L+(e-G.edges_mm[0])/(G.edges_mm[n]-G.edges_mm[0])*(W-L-8)}" y="${H-18}">${e}</text>`).join('')}
+ <text text-anchor="middle" x="${(W+L)/2}" y="${H-3}">distance to organ surface in mm (negative = inside)</text>
+ ${ids.map(i=>Object.values(o.profiles[i].cases).map(p=>line(p,i,'opacity=".18"')).join('')+line(o.profiles[i].mean,i,`stroke-width="2.5"${i==='distance'?' stroke-dasharray="6 3"':''}`)).join('')}</svg>
+ <p class="note">${ids.map(i=>`<span style="white-space:nowrap;margin-right:14px"><b style="color:${COLORS[i]}">&#9644;</b> ${G.methods.find(m=>m[0]===i)[1]}</span>`).join('')}</p>`}
+function globalDetail(org){const G=X.global,o=G.organs[org];if(!o){$('faith').innerHTML=`<p class="note">Fewer than three cases have ${organName(org).toLowerCase()}, so there is no aggregate.</p>`;return}
+ const name=Object.fromEntries(G.methods),ids=G.methods.map(m=>m[0]);
+ const nCases=Math.max(...Object.values(o.profiles).map(p=>Object.keys(p.cases).length));
+ let h=`<h3>Aggregated attribution (n = ${nCases} cases)</h3><p class="note">Mean attribution by distance to the predicted organ surface; faint lines are single cases. 1 means the map's average. Cases are not registered to each other, so maps are compared by distance, not voxel by voxel.</p>${profileChart(o)}
+ <h3>Consistency between cases</h3><p class="note">Spearman correlation between the cases' distance profiles. Consistent does not mean faithful: the distance baseline is consistent by construction.</p>
+ <div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Cases</th><th scope="col">Mean (min to max over pairs)</th></tr></thead><tbody>${ids.filter(i=>o.profiles[i]).map(i=>{const p=o.profiles[i],c=p.consistency;return `<tr><th scope="row">${name[i]}</th><td>${Object.keys(p.cases).length}</td><td>${c?`${num(c.mean)} (${num(c.min)} to ${num(c.max)})`:'n/a'}</td></tr>`}).join('')}</tbody></table></div>
+ <h3>Faithfulness and sanity</h3>`;
+ if(!o.stats){$('faith').innerHTML=h+`<p class="note">Not audited for ${organName(org).toLowerCase()}. The audit covers liver and pancreas.</p>`;return}
+ const S=o.stats;
+ h+=`<p class="note">Mean and 95% t-interval over ${S.cases.length} cases. "vs baseline" is the mean per-case difference to the distance baseline, its interval, and the cases where the method was better. With so few cases this is descriptive, not a significance test.</p>`;
+ for(const [m,label,better] of G.metrics){const rows=S.metrics[m];
+  h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">n</th><th scope="col">Mean [95% CI]</th><th scope="col">SD</th><th scope="col">vs baseline [95% CI]</th><th scope="col">Better in</th></tr></thead><tbody>${ids.map(i=>{const r=rows[i];
+   if(!r)return `<tr><th scope="row">${name[i]}</th><td colspan="5">n/a${i==='distance'&&m==='randomised'?' (does not use the model weights)':i==='random'?'':' (not computed in the audit)'}</td></tr>`;
+   const v=r.vs_baseline;return `<tr><th scope="row">${name[i]}</th><td>${r.n}${r.missing.length?` <small>(missing ${r.missing.join(', ')})</small>`:''}</td><td>${ci(r)}</td><td>${num(r.sd)}</td><td>${v?ci(v):'-'}</td><td>${v?`${v.wins}/${v.n}`:'-'}</td></tr>`}).join('')}</tbody></table></div>
+  <details><summary>${label}: per case</summary><div class="scroll"><table><thead><tr><th scope="col">Method</th>${S.cases.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${ids.filter(i=>rows[i]).map(i=>`<tr><th scope="row">${name[i]}</th>${S.cases.map(c=>`<td>${num(rows[i].values[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
+ $('faith').innerHTML=h}
 function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}if(g)globalTab();history.replaceState(null,'',location.pathname+location.search+(g?'#global':''))}
 $('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
 document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};

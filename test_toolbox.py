@@ -2,6 +2,7 @@
 import numpy as np
 import pytest
 
+import analysis
 import build
 import server
 
@@ -30,3 +31,30 @@ def test_every_structure_of_the_model_is_a_valid_organ():
 def test_bad_case_requests_are_refused(query):
     with pytest.raises(server.BadRequest):
         server.load_case(query)
+
+
+def test_t_interval_of_six_values():
+    s = analysis.t_ci([1, 2, 3, 4, 5, 6])
+    assert s["n"] == 6 and s["mean"] == 3.5
+    assert s["sd"] == pytest.approx(1.8708, abs=1e-4)
+    assert s["hi"] - s["mean"] == pytest.approx(1.9633, abs=1e-4)
+    assert analysis.t_ci([2.0])["lo"] is None
+
+
+def test_paired_names_the_cases_it_cannot_use():
+    out = analysis.paired({"a": 1.0, "b": 3.0, "c": None}, {"a": 2.0, "b": 1.0, "c": 1.0}, ["a", "b", "c"], "lower")
+    assert (out["n"], out["mean"], out["wins"], out["missing"]) == (2, 0.5, 1, ["c"])
+
+
+def test_distance_profile_follows_where_the_attribution_is():
+    zz, yy, xx = np.mgrid[-20:21, -20:21, -20:21]
+    mask = zz**2 + yy**2 + xx**2 <= 64
+    inside = analysis.distance_profile(mask.astype(float), mask)
+    centres = (analysis.EDGES_MM[:-1] + analysis.EDGES_MM[1:]) / 2
+    assert all((v > 1) == (c < 0) for v, c in zip(inside, centres) if v is not None)
+
+
+def test_consistency_of_identical_and_opposite_profiles():
+    assert analysis.consistency([[1, 2, 3], [2, 4, 6]])["mean"] == pytest.approx(1)
+    assert analysis.consistency([[1, 2, 3], [3, 2, 1]])["mean"] == pytest.approx(-1)
+    assert analysis.consistency([[1, 1, 1], [1, 2, 3]]) is None
