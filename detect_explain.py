@@ -83,7 +83,7 @@ def explain(forward, x, fill, seed: int) -> dict[str, np.ndarray]:
         ig += point.grad / IG_STEPS
     ig = (ig * (x - fill)).sum(1, keepdim=True)
 
-    out = {"drise": drise - drise.median(), "occlusion": up(occlusion, SIZE), "integrated_gradients": up(ig, SIZE)}
+    out = {"drise": drise - drise.median(), "occlusion": up(occlusion, SIZE), "integrated_gradients": torch.nn.functional.adaptive_avg_pool2d(ig, SIZE)}
     return {k: v.detach().float()[0, 0].cpu().numpy() for k, v in out.items()}
 
 

@@ -46,16 +46,20 @@ tested on the NIH boxes, with D-RISE, occlusion, Integrated Gradients and Grad-C
 ([live](https://xai-toolbox.amplify.app/detect.html)). The head was published without code, so it is rebuilt here
 (see `detect.py` for the assumptions).
 
-Boxes found (same finding, overlap at least 0.4), next to a box always drawn in the usual place:
+Boxes found (same finding, overlap at least 0.4). "One guess" takes the highest-scoring box of that finding;
+"any box" accepts any of its boxes above a score of 0.1.
 
-| Finding | Detector | Usual box |
-|---|---|---|
-| Enlarged heart | 93 of 103 | 97 |
-| Effusion | 21 of 126 | 0 |
-| Pneumothorax | 12 of 82 | 6 |
-| The other four | 13 of 391 | 13 |
+| Finding | One guess | Any box | Usual box |
+|---|---|---|---|
+| Enlarged heart | 93 of 103 | 93 | 97 |
+| Effusion | 12 of 126 | 21 | 0 |
+| Pneumothorax | 5 of 82 | 12 | 6 |
+| The other four | 13 of 391 | 13 | 13 |
 
-**On hearts the detector is no better than guessing the location.** Only the first three findings are explained.
+The usual box is one guess drawn without looking at the image, so compare it with "one guess". **Only effusion is
+clearly better than that; on hearts and pneumothorax the detector does no better than guessing the location.** It
+draws about 16 boxes per image, and wrong boxes are not counted. The explained detections are correct boxes of the
+first three findings, even where the detector ranked a wrong box higher.
 D-RISE follows the detector best, though it and occlusion are built from the same block hiding that the deletion and
 insertion tests use. No method beats the location-only map at landing inside the radiologist's box. Not for medical
 use.

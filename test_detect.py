@@ -28,7 +28,13 @@ def test_evaluate_needs_the_right_class_and_overlap_and_counts_the_usual_box():
     preds = {"a_000.png": [(detect.MATCH["Cardiomegaly"], 0.9, (0.0, 0.0, 0.5, 0.5))],
              "b_000.png": [(detect.MATCH["Effusion"], 0.9, (0.0, 0.0, 0.5, 0.5))]}
     out = detect.evaluate(preds, rows, list(preds))
-    assert out["Cardiomegaly"] == {"boxes": 2, "found": 1, "found_any_class": 2, "usual": 2}
+    assert out["Cardiomegaly"] == {"boxes": 2, "found": 1, "found_any_box": 1, "found_any_class": 2, "usual": 2}
+
+    # a second, weaker guess that hits does not count as found
+    preds["a_000.png"] = [(detect.MATCH["Cardiomegaly"], 0.9, (0.6, 0.6, 0.9, 0.9)),
+                          (detect.MATCH["Cardiomegaly"], 0.2, (0.0, 0.0, 0.5, 0.5))]
+    s = detect.evaluate(preds, rows, list(preds))["Cardiomegaly"]
+    assert (s["found"], s["found_any_box"]) == (0, 1)
 
 
 def test_split_never_puts_one_patient_on_both_sides():

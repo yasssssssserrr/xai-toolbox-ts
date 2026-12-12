@@ -136,7 +136,9 @@ def predict(logits, boxes) -> list[tuple]:
 
 
 def evaluate(preds: dict, rows: list[dict], images: list[str]) -> dict:
-    """Per NIH finding: share of boxes found (same class, IoU >= HIT_IOU), by the detector and by the usual box."""
+    """Per NIH finding: boxes found (IoU >= HIT_IOU) by the detector's best box of that class and by the usual box.
+
+    One guess each, so the two compare. found_any_box counts every box of the class above SCORE."""
     out: dict = {}
     wanted = set(images)
     for r in rows:
@@ -144,9 +146,11 @@ def evaluate(preds: dict, rows: list[dict], images: list[str]) -> dict:
             continue
         truth, usual = corners(r["box"]), usual_box(rows, r["finding"], r["patient"])
         found = preds[r["image"]]
-        s = out.setdefault(r["finding"], {"boxes": 0, "found": 0, "found_any_class": 0, "usual": 0})
+        s = out.setdefault(r["finding"], {"boxes": 0, "found": 0, "found_any_box": 0, "found_any_class": 0, "usual": 0})
+        same = [(score, b) for c, score, b in found if c == MATCH[r["finding"]]]
         s["boxes"] += 1
-        s["found"] += any(c == MATCH[r["finding"]] and iou(b, truth) >= HIT_IOU for c, _, b in found)
+        s["found"] += bool(same) and iou(max(same)[1], truth) >= HIT_IOU
+        s["found_any_box"] += any(iou(b, truth) >= HIT_IOU for _, b in same)
         s["found_any_class"] += any(iou(b, truth) >= HIT_IOU for _, _, b in found)
         s["usual"] += usual is not None and iou(usual, truth) >= HIT_IOU
     return out
