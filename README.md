@@ -41,38 +41,51 @@ weights CC BY 4.0.
 
 ## Chest X-ray detection
 
-A third task: the [lapvqa-ad](https://huggingface.co/dmusingu/lapvqa-ad) detector head on frozen OWLv2 image features,
-tested on the NIH boxes, with D-RISE, occlusion, Integrated Gradients and Grad-CAM
-([live](https://xai-toolbox.amplify.app/detect.html)). The head was published without code, so it is rebuilt here
-(see `detect.py` for the assumptions).
+A third task: a published [YOLO26l detector trained on VinDr-CXR](https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l)
+([its code](https://github.com/NextBai/chesteye), base checkpoint only), tested on the NIH boxes, with D-RISE,
+occlusion, Integrated Gradients and Grad-CAM ([live](https://xai-toolbox.amplify.app/detect.html)).
 
-Boxes found (same finding, overlap at least 0.4). "One guess" takes the highest-scoring box of that finding;
-"any box" accepts any of its boxes above a score of 0.1.
+Boxes found (same finding, overlap at least 0.4) on 734 images. "One guess" takes the highest-scoring box of that
+finding; "any box" accepts any of its boxes above the score cut-off of 0.02, chosen on 100 other patients.
 
 | Finding | One guess | Any box | Usual box |
 |---|---|---|---|
-| Enlarged heart | 93 of 103 | 93 | 97 |
-| Effusion | 12 of 126 | 21 | 0 |
-| Pneumothorax | 5 of 82 | 12 | 6 |
-| The other four | 13 of 391 | 13 | 13 |
+| Effusion | 22 of 126 | 41 | 0 |
+| Mass | 21 of 68 | 28 | 0 |
+| Nodule | 19 of 71 | 32 | 0 |
+| Infiltration | 20 of 100 | 20 | 9 |
+| Pneumothorax | 15 of 82 | 18 | 6 |
+| Atelectasis | 6 of 156 | 7 | 6 |
+| Enlarged heart | 71 of 115 | 75 | 109 |
 
-The usual box is one guess drawn without looking at the image, so compare it with "one guess". **Only effusion is
-clearly better than that; on hearts and pneumothorax the detector does no better than guessing the location.** It
-draws about 16 boxes per image, and wrong boxes are not counted. The explained detections are correct boxes of the
-first three findings, even where the detector ranked a wrong box higher.
-D-RISE follows the detector best, though it and occlusion are built from the same block hiding that the deletion and
-insertion tests use. No method beats the location-only map at landing inside the radiologist's box. Not for medical
-use.
+The usual box is one guess drawn without looking at the image, so compare it with "one guess". **The detector beats it
+clearly on effusion, mass, nodule, infiltration and pneumothorax, but finds most of these only rarely, and it is far
+behind on hearts** (its heart boxes match the NIH width but are shorter).
+
+Wrong boxes, counted only on images where NIH boxed that finding (NIH does not box everything):
+
+| Detector class | Boxes drawn | Miss the NIH box |
+|---|---|---|
+| Effusion | 325 | 271 |
+| Nodule/Mass | 459 | 396 |
+| Pneumothorax | 80 | 56 |
+| Infiltration | 65 | 43 |
+| Enlarged heart | 121 | 35 |
+| Atelectasis | 39 | 30 |
+
+Occlusion, D-RISE and Integrated Gradients beat the location-only map on average; Grad-CAM does not. Deletion barely
+separates the first three, and D-RISE and occlusion are built from the same block hiding that the tests use.
+The model and the `ultralytics` library are AGPL-3.0. Not for medical use.
 
 ```powershell
-uv pip install --no-deps --target vendor transformers==5.26.0 tokenizers==0.23.1 regex
-python detect.py           # about 15 minutes on an RTX 5060 Ti
-python detect_explain.py   # about an hour
+uv pip install --no-deps --target vendor ultralytics==8.4.235 opencv-python-headless==5.1.0.95 ultralytics-thop psutil
+python detect.py           # a few minutes on an RTX 5060 Ti
+python detect_explain.py
 ```
 
-Before running, put the head (`lapvqa-owlv2.pt`, 21 MB) in `data/models/`, and `config.json`,
-`preprocessor_config.json` and `model.safetensors` (1.75 GB) of
-[owlv2-large-patch14-ensemble](https://huggingface.co/google/owlv2-large-patch14-ensemble) in `data/models/owlv2/`.
+Before running, put the checkpoint (`runs/detect/vinbig/yolo26l_imgsz1024-2/weights/best.pt` in the model repository,
+53 MB) at `data/models/yolo26l-vinbig/best.pt`. `detect.py` checks its SHA-256 and loads it with PyTorch's restricted
+loader.
 
 ## What you can do
 

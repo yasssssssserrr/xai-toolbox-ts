@@ -1,7 +1,7 @@
 """Explain the detector's correct detections with D-RISE, occlusion, Integrated Gradients and Grad-CAM.
 
 Explains a detection that matches the NIH box (same class, IoU >= detect.HIT_IOU). The explained score is the best
-query's class probability times its IoU with that detected box. Writes detect_data.js and detect/<finding>_<image>.js
+anchor's class probability times its IoU with that detected box. Writes detect_data.js and detect/<finding>_<image>.js
 (same layout as the classification files); per-image results are cached in runs/detect/ so a run continues.
 
 usage: <xai-totalsegmentator venv python> detect_explain.py [--limit N]
@@ -19,8 +19,8 @@ import fetch_xrays
 from classify import SIZE, inside_box, pointing_hit, positive, u8
 
 OUT, RUNS = detect.HERE / "detect", detect.OUT / "explain"
-# only the findings the detector finds often enough to explain; at most CAP images each
-FINDINGS, CAP, SHOWN = ("Cardiomegaly", "Effusion", "Pneumothorax"), 30, 10
+# only findings with at least MIN correct detections are explained; at most CAP images each
+MIN, CAP, SHOWN = 10, 30, 10
 MASKS, GRID, OCC, IG_STEPS, BATCH = 500, 8, 14, 16, 8
 FRACTIONS = np.linspace(0, 1, 11)
 
@@ -28,22 +28,23 @@ METHODS = [
     ("drise", "D-RISE", f"{MASKS} random masks, each weighted by how well the detection survives it."),
     ("occlusion", "Occlusion", f"Score drop when one cell of a {OCC}x{OCC} grid is blurred."),
     ("integrated_gradients", "Integrated Gradients", f"Gradients integrated in {IG_STEPS} steps from a blurred image."),
-    ("gradcam", "Grad-CAM", "Gradient-weighted patch features of the image encoder (72x72)."),
+    ("gradcam", "Grad-CAM", "Gradient-weighted features that enter the detection head, three scales added."),
 ]
 METRICS = [("inside", "Share of attribution inside the box", "higher"), ("pointing", "Pointing game hit rate", "higher"),
-           ("deletion", "Deletion (in blocks)", "lower"), ("insertion", "Insertion (in blocks)", "higher")]
+           ("deletion", "Deletion (in blocks, share of score)", "lower"),
+           ("insertion", "Insertion (in blocks, share of score)", "higher")]
 
 
-def target_score(logits, boxes, cls: int, box) -> torch.Tensor:
-    """(B,) best class-probability times IoU with `box` (x0, y0, x1, y1) over the queries."""
-    prob = logits.float().softmax(-1)[..., cls]
-    cx, cy, w, h = boxes.float().unbind(-1)
+def target_score(raw, cls: int, box) -> torch.Tensor:
+    """(B,) best class-probability times IoU with `box` (x0, y0, x1, y1) over the anchors."""
+    boxes, prob = detect.decode(raw)
     x0, y0, x1, y1 = box
-    ix = (torch.clamp(cx + w / 2, max=x1) - torch.clamp(cx - w / 2, min=x0)).clamp_min(0)
-    iy = (torch.clamp(cy + h / 2, max=y1) - torch.clamp(cy - h / 2, min=y0)).clamp_min(0)
+    ix = (boxes[..., 2].clamp(max=x1) - boxes[..., 0].clamp(min=x0)).clamp_min(0)
+    iy = (boxes[..., 3].clamp(max=y1) - boxes[..., 1].clamp(min=y0)).clamp_min(0)
     inter = ix * iy
-    iou = inter / (w * h + (x1 - x0) * (y1 - y0) - inter).clamp_min(1e-9)
-    return (prob * iou).amax(-1)
+    area = (boxes[..., 2] - boxes[..., 0]) * (boxes[..., 3] - boxes[..., 1])
+    iou = inter / (area + (x1 - x0) * (y1 - y0) - inter).clamp_min(1e-9)
+    return (prob[:, cls] * iou).amax(-1)
 
 
 def up(a: torch.Tensor, size: int) -> torch.Tensor:
@@ -93,23 +94,25 @@ def main() -> None:
     args = ap.parse_args()
     rows = fetch_xrays.read_boxes(classify.DATA / "BBox_List_2017.csv")
     preds = json.loads((detect.OUT / "predictions.json").read_text())
+    cutoff = json.loads((detect.OUT / "eval.json").read_text())["cutoff"]
 
     targets = []  # (finding, row, detected box, probability)
-    for finding in FINDINGS:
+    for finding in detect.MATCH:
         chosen: dict = {}
         for r in sorted((r for r in rows if r["finding"] == finding), key=lambda r: r["image"]):
             hits = [(s, b) for c, s, b in preds[r["image"]]
-                    if c == detect.MATCH[finding] and detect.iou(b, detect.corners(r["box"])) >= detect.HIT_IOU]
+                    if c == detect.MATCH[finding] and s >= cutoff and detect.iou(b, detect.corners(r["box"])) >= detect.HIT_IOU]
             if hits and r["image"] not in chosen:
                 chosen[r["image"]] = (finding, r, max(hits)[1], max(hits)[0])
-        targets += list(chosen.values())[:CAP]
-    shown = {(f, t[1]["image"]) for f in FINDINGS for t in [t for t in targets if t[0] == f][:SHOWN]}
+        if len(chosen) >= MIN:
+            targets += list(chosen.values())[:CAP]
+    explained = dict.fromkeys(t[0] for t in targets)
+    shown = {(f, t[1]["image"]) for f in explained for t in [t for t in targets if t[0] == f][:SHOWN]}
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    encoder, prepare = detect.load_encoder()
-    encoder.to(device).requires_grad_(False)
-    activation = json.loads((detect.OUT / "eval.json").read_text())["activation"]
-    head = detect.load_head(activation).to(device).requires_grad_(False)
+    model = detect.load_model().to(device).requires_grad_(False)
+    feats: list = []  # what enters the detection head, for Grad-CAM
+    model.model[-1].register_forward_pre_hook(lambda _, args: feats.__setitem__(slice(None), list(args[0])))
 
     RUNS.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(exist_ok=True)
@@ -123,32 +126,29 @@ def main() -> None:
             if old["predicted"] == predicted:  # same detection, so the saved scores still apply
                 records.append(old)
                 continue
-        x = prepare(classify.DATA / r["image"])[None].to(device)
+        x = detect.prepare(classify.DATA / r["image"])[None].to(device)
         fill = torch.from_numpy(gaussian_filter(x.cpu().numpy(), (0, 0, 45, 45))).to(device)
         cls = detect.MATCH[finding]
-        tokens_out: list = []
 
         def forward(batch):
             with torch.autocast(device, dtype=torch.bfloat16):
-                tokens = detect.features(encoder, batch)
-                tokens_out[:] = [tokens]
-                logits, boxes = head(tokens)
-            return target_score(logits, boxes, cls, box)
+                raw = model(batch)[0]
+            return target_score(raw, cls, box)
 
         maps = explain(forward, x, fill, seed=n)
         score = forward(x.clone().requires_grad_(True))
-        tokens = tokens_out[0]
-        grad = torch.autograd.grad(score.sum(), tokens)[0]
-        cam = (tokens * grad.mean(1, keepdim=True)).sum(-1).clamp_min(0).float()
-        side = int(cam.shape[-1] ** 0.5)
-        maps["gradcam"] = up(cam.view(1, 1, side, side), SIZE)[0, 0].detach().cpu().numpy()
+        grads = torch.autograd.grad(score.sum(), feats)
+        maps["gradcam"] = sum(up((f * g.mean((2, 3), keepdim=True)).sum(1, keepdim=True).clamp_min(0).float(), SIZE)
+                              for f, g in zip(feats, grads))[0, 0].detach().cpu().numpy()
         maps = {k: positive(v) for k, v in maps.items()}
         maps["prior"] = classify.prior_map(rows, finding, r["patient"])
 
         mask = classify.box_mask(r["box"], 1024, 1024)
         scores = {}
+        with torch.no_grad():
+            full = float(forward(x)[0])  # the curves are shares of this, so weak and strong detections average fairly
         for name, amap in maps.items():
-            # whole blocks with soft edges: single pixels swapped for blur break this detector by themselves
+            # whole blocks with soft edges: single pixels swapped for blur are noise, not removed evidence
             cells = torch.nn.functional.adaptive_avg_pool2d(torch.from_numpy(amap).float()[None, None], OCC).numpy().ravel()
             order = np.lexsort((np.random.default_rng(n).random(cells.size), -cells))
             rank = torch.from_numpy(np.argsort(order).reshape(OCC, OCC)).to(device)
@@ -159,7 +159,7 @@ def main() -> None:
                 deletion = torch.cat([forward(x * (1 - top[i:i + BATCH]) + fill * top[i:i + BATCH]) for i in steps])
                 insertion = torch.cat([forward(x * top[i:i + BATCH] + fill * (1 - top[i:i + BATCH])) for i in steps])
             scores[name] = {"inside": inside_box(amap, mask), "pointing": pointing_hit(amap, mask),
-                            "deletion": float(deletion.mean()), "insertion": float(insertion.mean())}
+                            "deletion": float(deletion.mean()) / full, "insertion": float(insertion.mean()) / full}
         rec = {"finding": finding, "image": r["image"], "patient": r["patient"], "score": probability, "detected": True,
                "box": [[round(v * SIZE / 1024, 1) for v in r["box"]]],
                "predicted": predicted,
