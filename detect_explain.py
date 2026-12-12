@@ -25,10 +25,10 @@ MASKS, GRID, OCC, IG_STEPS, BATCH = 500, 8, 14, 16, 8
 FRACTIONS = np.linspace(0, 1, 11)
 
 METHODS = [
-    ("drise", "D-RISE", f"{MASKS} random masks, each weighted by how well the detection survives it."),
-    ("occlusion", "Occlusion", f"Score drop when one cell of a {OCC}x{OCC} grid is blurred."),
-    ("integrated_gradients", "Integrated Gradients", f"Gradients integrated in {IG_STEPS} steps from a blurred image."),
-    ("gradcam", "Grad-CAM", "Gradient-weighted features that enter the detection head, three scales added."),
+    ("drise", "D-RISE", f"Hides random parts {MASKS} times and marks what was visible when the detection survived."),
+    ("occlusion", "Occlusion", f"Blurs one square of a {OCC}x{OCC} grid at a time and measures how much the score drops."),
+    ("integrated_gradients", "Integrated Gradients", f"Turns a blurred X-ray into the real one in {IG_STEPS} steps and adds up how each point changes the score."),
+    ("gradcam", "Grad-CAM", "Reads what goes into the last, box-drawing part of the network at three sizes and adds them up."),
 ]
 METRICS = [("inside", "Share of attribution inside the box", "higher"), ("pointing", "Pointing game hit rate", "higher"),
            ("deletion", "Deletion (in blocks, share of score)", "lower"),

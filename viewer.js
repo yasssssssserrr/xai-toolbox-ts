@@ -36,18 +36,25 @@ async function render(){
  ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
  if(r.labels)labelChart(r,f)}
 // every label of the classifier for the image on screen: its score, and Deep SHAP's total relevance for it
-function labelChart(r,f){const rows=[...r.labels].sort((a,b)=>b.score-a.score),top=Math.max(...rows.map(l=>Math.abs(l.relevance)),1e-9);
- $('labels').innerHTML=`<table><thead><tr><th scope="col">Label</th><th scope="col">Model score (0.50 = detected)</th><th scope="col">Deep SHAP relevance</th></tr></thead><tbody>${rows.map(l=>{const w=Math.abs(l.relevance)/top*50;
-  return `<tr${l.label===f?' class="picked"':''}><th scope="row">${l.label}</th><td><span class="bar"><i style="width:${l.score*100}%"></i></span>${l.score.toFixed(2)}</td><td><span class="bar signed"><i class="${l.relevance<0?'neg':''}" style="width:${w}%;left:${l.relevance<0?50-w:50}%"></i></span>${l.relevance>0?'+':''}${l.relevance.toFixed(2)}</td></tr>`}).join('')}</tbody></table>`}
+function labelChart(r,f){$('labels').innerHTML=labelTable(r.labels,f,'Model score')}
+function labelTable(labels,picked,score){const rows=[...labels].sort((a,b)=>b.score-a.score),top=Math.max(...rows.map(l=>Math.abs(l.relevance)),1e-9);
+ return `<table><thead><tr><th scope="col">Label</th><th scope="col">${score} (0.50 = detected)</th><th scope="col">Deep SHAP relevance</th></tr></thead><tbody>${rows.map(l=>{const w=Math.abs(l.relevance)/top*50;
+  return `<tr${l.label===picked?' class="picked"':''}><th scope="row">${l.label}</th><td><span class="bar"><i style="width:${l.score*100}%"></i></span>${l.score.toFixed(2)}</td><td><span class="bar signed"><i class="${l.relevance<0?'neg':''}" style="width:${w}%;left:${l.relevance<0?50-w:50}%"></i></span>${l.relevance>0?'+':''}${l.relevance.toFixed(2)}</td></tr>`}).join('')}</tbody></table>`}
+// the same chart averaged over the images the Local tab shows; an image boxed for two findings counts once
+function labelSummary(key,found){const seen=new Map();
+ for(const f of key==='all'?X.findings:[key])for(const r of X.images[f])if(r.labels&&(!found||r.detected))seen.set(r.image,r.labels);
+ const all=[...seen.values()];if(!all.length)return'';
+ const mean=(i,k)=>all.reduce((s,l)=>s+l[i][k],0)/all.length;
+ return `<h3>Average over every label</h3><p class="note">${all.length} images: only those shown on the Local tab, not all boxed findings. Relevance is measured against 16 other X-rays, so it shows a pattern, not a probability. <a href="docs.html#labels">More</a></p><div class="scroll">${labelTable(all[0].map((l,i)=>({label:l.label,score:mean(i,'score'),relevance:mean(i,'relevance')})),key,'Mean model score')}</div>`}
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function tables(){
  const key=$('gfind').value,g=X.stats[key],found=$('gfound').checked,S_=found?g.found:g.all;
- let h=`<p class="note">${P.note(g,X.images[X.findings[0]].length)} Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. Descriptive: no significance test or correction for multiple comparisons.</p><p class="note"><strong>How to read:</strong> one table per test, one row per method. The first number is the method's average, the brackets show how uncertain it is. "vs reference" is the method minus the map that never looks at the image; if its brackets include 0, there is no clear difference. <a href="docs.html#scores">What each test means</a></p>`;
+ let h=`<p class="note">${P.note(g,X.images[X.findings[0]].length)} Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. These numbers describe this data only: no significance test was run.</p><p class="note"><strong>How to read:</strong> one table per test, one row per method. The first number is the method's average, the brackets show how uncertain it is. "vs reference" is the method minus the map that never looks at the image; if its brackets include 0, there is no clear difference. <a href="docs.html#scores">What each test means</a></p>`;
  if(!S_){$('gbody').innerHTML=h+'<p>The model detects none of these.</p>';return}
  for(const [m,label,better] of X.metrics){const rows=S_[m];
   h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">Patients</th><th scope="col">Mean [95% CI]</th><th scope="col">vs reference [95% CI]</th></tr></thead><tbody>${X.methods.map(([i,l])=>{const r=rows[i];return r?`<tr><th scope="row">${l}</th><td>${r.n}</td><td>${ci(r)}</td><td>${r.vs?ci(r.vs):'-'}</td></tr>`:`<tr><th scope="row">${l}</th><td colspan="3">n/a</td></tr>`}).join('')}</tbody></table></div>`}
- $('gbody').innerHTML=h}
+ $('gbody').innerHTML=h+labelSummary(key,found)}
 $('tables').innerHTML=`<label class="f" for="gfind">Finding</label><select id="gfind"></select><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="gfound"> Only images where the model detects the finding</label><div id="gbody"></div>`;
 fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=tables;if(P.allDetected)$('gfound').parentElement.style.display='none';tables();
 function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?'detected':'missed'})`]));render()}

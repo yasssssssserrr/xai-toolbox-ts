@@ -75,7 +75,7 @@ def test_pages_link_the_current_scripts_and_styles():
     """Browsers keep old copies, so each link carries a hash of the file. On failure, put the new hash in the page."""
     here = Path(__file__).parent
     for page in ("index.html", "xray.html", "detect.html", "docs.html"):
-        links = re.findall(r'(?:src|href)="((?:style\.css|bar\.js|viewer\.js|xray_data\.js|detect_data\.js)[^"]*)"', (here / page).read_text("utf-8"))
+        links = re.findall(r'(?:src|href)="((?:style\.css|bar\.js|viewer\.js|data\.js|xray_data\.js|detect_data\.js)[^"]*)"', (here / page).read_text("utf-8"))
         assert links, page
         for link in links:
             name = link.split("?")[0]

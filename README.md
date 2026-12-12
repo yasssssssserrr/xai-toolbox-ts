@@ -1,21 +1,21 @@
 # <img src="logo.svg" alt="" width="32" height="32"> Veriscope
 
-See what a CT segmentation model looks at, and check whether the explanation can be trusted.
+Veriscope draws heat maps of what a medical imaging model looks at, and tests whether those maps can be trusted.
 
-**[Live demo](https://xai-toolbox.amplify.app)** (stored results; live recompute and upload need a local clone).
+[Live demo](https://xai-toolbox.amplify.app). It shows stored results. To recompute a map or upload a scan, clone the project.
 
-A small web viewer for explanation maps of [TotalSegmentator](https://github.com/wasserth/TotalSegmentator)
-(nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple distance-to-organ
-reference. **Research demo, not for clinical use.**
+The CT viewer explains [TotalSegmentator](https://github.com/wasserth/TotalSegmentator)
+(nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple map of the distance to
+the organ. This is a research demo, not for clinical use.
 
-This MVP ships three models, one each for segmentation, classification and detection, chosen in a bar at the top of the
-viewer. Supporting other models is a possible extension and is not implemented.
+There are three models, one each for segmentation, classification and detection. You choose one in the bar at the top of
+the viewer. The project does not support other models yet.
 
 [Documentation](https://xai-toolbox.amplify.app/docs.html): every control, dataset, method and score in plain words.
 
 ## Main finding
 
-**No compared method beat a plain distance-to-organ map on ROAD**, a test of whether the model relies on the
+No compared method beat a plain distance-to-organ map on ROAD, a test of whether the model relies on the
 highlighted voxels, in any of the 6 audited cases (liver and pancreas). The comparison fixes Grad-CAM and LayerCAM at
 decoder stage 1 and includes Integrated Gradients, Expected Gradients and occlusion; LayerCAM came closest. Deletion
 and insertion are more mixed. Grad-CAM at the last decoder stage, left out of the comparison, does score higher on
@@ -30,8 +30,8 @@ liver (0.81 against 0.76), but it mostly restates the model's own output.
 A second task: TorchXRayVision DenseNet121 (trained on PadChest) explained on the NIH images that have a finding box,
 with Grad-CAM, Integrated Gradients, occlusion, LIME, KernelSHAP and Deep SHAP ([live](https://xai-toolbox.amplify.app/xray.html)).
 
-**Every method beats a map of where boxes usually sit on deletion, insertion and ROAD**, with Integrated Gradients
-clearly ahead. **None beats it at landing inside the radiologist's box.** Averaged over 984 boxed findings from 726
+Every method beats a map of where boxes usually sit on deletion, insertion and ROAD, with Integrated Gradients
+clearly ahead. None beats it at landing inside the radiologist's box. Averaged over 984 boxed findings from 726
 patients; single findings differ. Not for medical use.
 
 ```powershell
@@ -67,9 +67,9 @@ finding; "any box" accepts any of its boxes above the score cut-off of 0.02, cho
 | Atelectasis | 6 of 156 | 7 | 6 |
 | Enlarged heart | 71 of 115 | 75 | 109 |
 
-The usual box is one guess drawn without looking at the image, so compare it with "one guess". **The detector beats it
+The usual box is one guess drawn without looking at the image, so compare it with "one guess". The detector beats it
 clearly on effusion, mass, nodule, infiltration and pneumothorax, but finds most of these only rarely, and it is far
-behind on hearts** (its heart boxes match the NIH width but are shorter).
+behind on hearts (its heart boxes match the NIH width but are shorter).
 
 Wrong boxes, counted only on images where NIH boxed that finding (NIH does not box everything):
 
@@ -98,12 +98,12 @@ loader.
 
 ## What you can do
 
-- **Compare methods:** Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
+- Compare methods: Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
   and occlusion, on 18 CT cases: liver, pancreas, spleen, both kidneys, gallbladder, stomach, aorta, inferior vena
   cava and urinary bladder (where the scan contains them).
-- **Judge them:** location, consistency between cases, and, for liver and pancreas, faithfulness (ROAD, deletion,
+- Judge them by location, consistency between cases, and, for liver and pancreas, faithfulness (ROAD, deletion,
   insertion, weight randomisation) with 95% intervals against a distance baseline. See [docs/GLOBAL.md](docs/GLOBAL.md).
-- **Recompute live** and **upload your own CT** (`.nii`, `.nii.gz`) when you run it locally. An upload offers every one
+- Recompute maps live and upload your own CT (`.nii`, `.nii.gz`) when you run it locally. An upload offers every one
   of the model's 117 structures that it finds in the scan.
 
 ## Run locally

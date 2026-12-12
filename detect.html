@@ -34,9 +34,9 @@
   <div id="tables"></div></section>
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l">YOLO26l trained on VinDr-CXR</a> (AGPL-3.0, <a href="https://github.com/NextBai/chesteye">code</a>). <strong>Not for medical use.</strong></footer>
-<script src="detect_data.js?v=39ba4309"></script>
+<script src="detect_data.js?v=909ec152"></script>
 <script src="bar.js?v=2dfb254b"></script>
 <script>window.PAGE={dir:'detect',scripts:'detect.py, then detect_explain.py',score:'Detector probability for',allDetected:true,
  scoreText:r=>r.score.toFixed(2),
  note:g=>`${g.targets} correct detections (same finding, score of at least 0.02, overlap with the box of at least 0.4) from ${g.patients} patients. The explained score is the class probability times the overlap with the detector's own box. Deletion and insertion hide or restore blocks of the image, because scattered single pixels add noise of their own. A share can exceed 1: a partly restored image sometimes scores higher than the full one, mostly for weak detections.`};</script>
-<script src="viewer.js?v=49f9af67"></script></body></html>
+<script src="viewer.js?v=410ce6cf"></script></body></html>

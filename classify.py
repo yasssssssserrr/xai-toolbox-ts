@@ -27,15 +27,15 @@ BLUR_PX, BACKGROUNDS, IG_STEPS, SEGMENTS, SAMPLES, WINDOW, STRIDE = 10, 16, 32, 
 FRACTIONS = np.linspace(0, 1, 11)
 
 METHODS = [
-    ("gradcam", "Grad-CAM", "Gradient-weighted activations of the last feature layer (7x7, upsampled)."),
-    ("integrated_gradients", "Integrated Gradients", f"Gradients integrated in {IG_STEPS} steps from a blurred image."),
-    ("occlusion", "Occlusion", f"Score drop when a {WINDOW} px square is blurred (stride {STRIDE})."),
-    ("lime", "LIME", f"Sparse linear fit on about {SEGMENTS} superpixels, {SAMPLES} samples."),
-    ("kernel_shap", "KernelSHAP", f"Shapley estimate on about {SEGMENTS} superpixels, {SAMPLES} samples."),
-    ("deep_shap", "Deep SHAP", f"DeepLift rules (max pooling written as ReLU steps) averaged over {BACKGROUNDS} other X-rays."),
+    ("gradcam", "Grad-CAM", "Reads the last layer of the network, so the map is coarse (7 x 7 squares, enlarged)."),
+    ("integrated_gradients", "Integrated Gradients", f"Turns a blurred X-ray into the real one in {IG_STEPS} steps and adds up how each point changes the score."),
+    ("occlusion", "Occlusion", f"Blurs one {WINDOW} px square at a time and measures how much the score drops."),
+    ("lime", "LIME", f"Cuts the X-ray into about {SEGMENTS} regions, hides random sets of them {SAMPLES} times and estimates which ones matter."),
+    ("kernel_shap", "KernelSHAP", f"Also hides regions, and shares the score out between them with Shapley values, a rule for fair credit."),
+    ("deep_shap", "Deep SHAP", f"Compares this X-ray with {BACKGROUNDS} others inside the network and gives each point its share of the difference."),
 ]
 REFERENCE = ("prior", "Where boxes usually are (reference)",
-             "Mean box of this finding over other patients. Never looks at the image.")
+             "Where boxes of this finding usually are in other patients. It never looks at the image.")
 METRICS = [("inside", "Share of attribution inside the box", "higher"), ("pointing", "Pointing game hit rate", "higher"),
            ("deletion", "Deletion", "lower"), ("insertion", "Insertion", "higher"), ("road", "ROAD gap", "higher"),
            ("randomised", "|Spearman| after weight randomisation, closer to 0", "lower")]

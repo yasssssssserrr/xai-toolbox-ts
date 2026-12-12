@@ -7,7 +7,7 @@
 <header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="index.html">Back to the viewer</a></nav></header>
 <main id="main" class="doc">
 <h2>What this is</h2>
-<p>A model looks at a medical image and gives an answer. An <strong>explanation method</strong> draws a heat map of the parts of the image behind that answer. Veriscope shows these maps and tests whether they can be trusted. It is a research demo and <strong>not for medical use</strong>.</p>
+<p>A model looks at a medical image and gives an answer. An explanation method draws a heat map of the parts of the image behind that answer. Veriscope shows these maps and tests whether they can be trusted. It is a research demo, not for medical use.</p>
 <nav aria-label="On this page"><a href="#use">Using the viewer</a><a href="#controls">Controls</a><a href="#data">Datasets</a><a href="#models">Models</a><a href="#methods">Methods</a><a href="#reference">Reference maps</a><a href="#scores">Scores and tests</a><a href="#labels">All labels chart</a><a href="#limits">Limits</a></nav>
 
 <h2 id="use">Using the viewer</h2>
@@ -61,14 +61,14 @@
 </dl>
 
 <h2 id="reference">Reference maps</h2>
-<p>A reference map is not an explanation. It never looks inside the model, so a method has to beat it to say anything useful.</p>
+<p>A reference map is drawn without looking inside the model. A method has to beat it to tell you anything about the model.</p>
 <dl>
 <dt>Distance to organ (CT)</dt><dd>Colours voxels by how close they are to the predicted organ.</dd>
 <dt>Where boxes usually are (X-ray)</dt><dd>Shows where boxes of this finding lie in other patients. It never looks at the image.</dd>
 </dl>
 
 <h2 id="scores">Scores and tests</h2>
-<p>Two different questions are asked. <strong>Location:</strong> is the map where the organ or finding is? <strong>Faithfulness:</strong> does the model really use what the map marks? A map can pass one and fail the other.</p>
+<p>The tests ask two questions. Location: is the map where the organ or finding is? Faithfulness: does the model really use what the map marks? A map can pass one and fail the other.</p>
 <dl>
 <dt>Attribution inside organ, inside the box</dt><dd>Location. How much of the map lies inside the organ or the radiologist's box. CT counts the squared values, so strong points weigh more.</dd>
 <dt>Pointing game</dt><dd>Location. Is the strongest point of the map inside the box? The hit rate is the share of images where it is.</dd>
@@ -87,7 +87,7 @@
 <p>Under each X-ray, one row per label of the classifier.</p>
 <dl>
 <dt>Model score</dt><dd>The model's output for the label, rescaled so that 0.50 is its own threshold for "detected". It is not the probability that the patient has the finding.</dd>
-<dt>Deep SHAP relevance</dt><dd>The sum of the Deep SHAP map for that label, on the model's internal (logit) scale. Plus means this X-ray pushes the label up compared with 16 other X-rays, minus means it pushes it down. Only rows of the same image should be compared.</dd>
+<dt>Deep SHAP relevance</dt><dd>The sum of the Deep SHAP map for that label, on the model's internal (logit) scale. Plus means this X-ray pushes the label up compared with 16 other X-rays, minus means it pushes it down. Only rows of the same image should be compared. The Global tab shows the average of both columns over the images on the Local tab.</dd>
 </dl>
 
 <h2 id="limits">Limits</h2>
