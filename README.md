@@ -1,4 +1,4 @@
-# XAI toolbox for TotalSegmentator
+# <img src="logo.svg" alt="" width="32" height="32"> Veriscope
 
 See what a CT segmentation model looks at, and check whether the explanation can be trusted.
 

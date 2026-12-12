@@ -7,7 +7,7 @@ function chooser({methods,current,show}){
  <label class="f">Model<select name="model"></select></label>
  <label class="f">Explanation method<select name="method"></select></label>
  <button class="primary">Show explanation</button>
- <p class="note" role="status">The button shows prepared results. Each problem type has one model in this version.</p>`;
+ <p class="note" role="status">Prepared results. One model per problem type.</p>`;
  const {task,model,method}=form.elements;
  // another problem type has its own methods, so they are chosen after its page opens
  const sync=()=>{const t=tasks.find(x=>x[0]===task.value),same=t===here;

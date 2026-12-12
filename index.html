@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XAI toolbox for TotalSegmentator</title>
-<link rel="stylesheet" href="style.css?v=72a22e0a"></head><body>
+<title>Veriscope: CT segmentation</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=6f92bc2f"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1>XAI toolbox <small id="sub">TotalSegmentator, runs on this computer</small></h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
  <p id="headline"><strong>No compared method beat a plain distance-to-organ map on ROAD</strong>, in any of the 6 audited cases (liver and pancreas).</p>
@@ -53,7 +54,7 @@
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
 <script src="data.js"></script>
-<script src="bar.js?v=43af1e14"></script>
+<script src="bar.js?v=e6e72807"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
 const organName=o=>{const side=o.match(/_(left|right)(?=_|$)/),n=(side?side[1]+' ':'')+o.replace(/_(left|right)(?=_|$)/,'').replaceAll('_',' ');return n[0].toUpperCase()+n.slice(1)};
@@ -152,7 +153,7 @@ function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===o
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
-const COLORS={seg_gradcam:'#a78bfa',layercam:'#38bdf8',integrated_gradients:'#fbbf24',expected_gradients:'#f472b6',distance:'#e6edf7',occlusion:'#4ade80'};
+const COLORS={seg_gradcam:'#7c3aed',layercam:'#0369a1',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#101828',occlusion:'#067647'};
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o.profiles[i]),W=640,H=280,L=40,B=34,n=G.edges_mm.length-1;
@@ -202,5 +203,5 @@ chooser({methods:X.methods.filter(m=>!m.reference).map(m=>[m.id,m.label]),curren
 panel();pick();if(location.hash==='#global')tab(true);
 (['127.0.0.1','localhost'].includes(location.hostname)?fetch('/api/status'):Promise.reject()).then(r=>r.ok?r.json():Promise.reject()).then(s=>{S.liveIds=s.live;$('status').textContent='Local server connected: live recompute and upload available';$('srcUpload').disabled=false;panel();
  const id=new URLSearchParams(location.search).get('upload');if(id){document.querySelector('input[name=source][value=upload]').checked=true;setSource('upload');poll(id).catch(e=>upMsg(e.message,'err'))}})
- .catch(()=>{$('status').textContent='Demo: stored maps only';$('sub').textContent='TotalSegmentator, stored results';$('srcUpload').disabled=true;$('srcUpload').parentElement.hidden=true});
+ .catch(()=>{$('status').textContent='Demo: stored maps only';$('srcUpload').disabled=true;$('srcUpload').parentElement.hidden=true});
 </script></body></html>
