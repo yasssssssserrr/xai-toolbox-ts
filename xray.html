@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1>XAI toolbox <small>Chest X-ray classification, stored results</small></h1>
- <nav class="tasks" aria-label="Task"><a href="index.html">Segmentation</a><a href="xray.html" aria-current="page">Classification</a></nav></header>
+ <nav class="tasks" aria-label="Task"><a href="index.html">Segmentation</a><a href="xray.html" aria-current="page">Classification</a><a href="detect.html">Detection</a></nav></header>
 <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2><p id="headline"><strong>Every method beats a map of where boxes usually sit on whether the model relies on the highlighted pixels</strong> (deletion, insertion and ROAD), with Integrated Gradients clearly ahead. <strong>None beats it at landing inside the radiologist's box.</strong> Averaged over 984 boxed findings from 726 patients; single findings differ. A map can follow the model well and still not point where a radiologist would.</p>
  <button id="seeNumbers">See the numbers</button></section>
 <div class="layout">
@@ -31,58 +31,7 @@
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a> DenseNet121 trained on PadChest (CC BY 4.0). <strong>Not for medical use.</strong></footer>
 <script src="xray_data.js"></script>
-<script>
-const X=window.XRAY,$=id=>document.getElementById(id);
-if(!X){$('headline').textContent='No results yet: run fetch_xrays.py, then classify.py.';throw new Error('xray_data.js is missing')}
-const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const stem=(f,i)=>`${f}_${i.replace('.png','')}`;
-const loading={},S={method:X.methods[0][0]};
-const names=Object.fromEntries(X.methods.map(m=>[m[0],m[1]])),ref='prior';
-const load=id=>loading[id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`xray/${id}.js`;
- s.onload=()=>{const v=window.XRAY_CASES[id];ok({ct:dec(v.ct),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))})};
- s.onerror=()=>{delete loading[id];s.remove();fail()};document.head.append(s)});
-const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};
-const rec=()=>X.images[$('find').value][+$('img').value];
-function draw(cv,d,boxes,map,aria){
- cv.width=cv.height=224;cv.setAttribute('aria-label',aria);
- const g=cv.getContext('2d'),im=g.createImageData(224,224),a=$('alpha').value/100,thr=+$('thr').value;
- for(let i=0;i<224*224;i++){const c=d.ct[i];let R=c,G=c,B=c;
-  if(map&&map[i]>0&&map[i]>=thr*2.55){const h=map[i]/255*a;R=R*(1-h)+255*h;G=G*(1-h)+120*h;B=B*(1-h);}
-  im.data.set([R,G,B,255],i*4);}
- g.putImageData(im,0,0);g.strokeStyle='#00ff00';g.lineWidth=1.5;
- for(const [x,y,w,h] of boxes)g.strokeRect(x,y,w,h);}
-async function render(){
- const r=rec(),f=$('find').value,id=stem(f,r.image),m=S.method,thr=$('thr').value;
- $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('mnote').textContent=X.methods.find(x=>x[0]===m)[2];
- let d;try{d=await load(id)}catch(_){$('facts').textContent='Could not load this image.';return}
- if(rec()!==r||S.method!==m)return;
- draw($('c0'),d,r.box,null,`${f} X-ray with box`);
- draw($('c1'),d,r.box,d.maps[m],`${names[m]} heat map for ${f}`);
- draw($('c2'),d,r.box,d.maps[ref],`${names[ref]} heat map for ${f}`);
- $('cap1').textContent=names[m];$('cap2').textContent=names[ref];
- const s=r.scores[m],b=r.scores[ref],pc=v=>(v*100).toFixed(0)+'%',two=v=>v.toFixed(2);
- $('facts').innerHTML=`<div><dt>Model score for ${f}</dt><dd>${two(r.score)} (${r.detected?'detected':'missed'}, threshold 0.50)</dd></div>
- <div><dt>Attribution inside the box</dt><dd>${pc(s.inside)} vs ${pc(b.inside)} for the reference</dd></div>
- <div><dt>ROAD gap, higher is better</dt><dd>${two(s.road)} vs ${two(b.road)} for the reference</dd></div>
- <div><dt>Deletion / insertion</dt><dd>${two(s.deletion)} / ${two(s.insertion)}</dd></div>`;}
-const num=v=>v==null?'n/a':v.toFixed(2);
-const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
-function tables(){
- const key=$('gfind').value,g=X.stats[key],found=$('gfound').checked,S_=found?g.found:g.all;
- let h=`<p class="note">${g.targets} boxed targets from ${g.patients} patients; the model detects ${g.detected}. Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. Weight randomisation is measured on the ${X.images[X.findings[0]].length} images shown per finding; a LIME map that turns blank on the scrambled model counts as 0. Descriptive: no significance test or correction for multiple comparisons.</p>`;
- if(!S_){$('gbody').innerHTML=h+'<p>The model detects none of these.</p>';return}
- for(const [m,label,better] of X.metrics){const rows=S_[m];
-  h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">Patients</th><th scope="col">Mean [95% CI]</th><th scope="col">vs reference [95% CI]</th></tr></thead><tbody>${X.methods.map(([i,l])=>{const r=rows[i];return r?`<tr><th scope="row">${l}</th><td>${r.n}</td><td>${ci(r)}</td><td>${r.vs?ci(r.vs):'-'}</td></tr>`:`<tr><th scope="row">${l}</th><td colspan="3">n/a</td></tr>`}).join('')}</tbody></table></div>`}
- $('gbody').innerHTML=h}
-$('tables').innerHTML=`<label class="f" for="gfind">Finding</label><select id="gfind"></select><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="gfound"> Only images where the model detects the finding</label><div id="gbody"></div>`;
-fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=tables;tables();
-function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?'detected':'missed'})`]));render()}
-fill($('find'),X.findings.map(f=>[f,f]));$('find').onchange=images;$('img').onchange=render;$('alpha').oninput=$('thr').oninput=render;
-$('methods').innerHTML=X.methods.filter(m=>m[0]!==ref).map(m=>`<label><input type="radio" name="method" value="${m[0]}"${m[0]===S.method?' checked':''}><span>${m[1]}</span></label>`).join('');
-$('methods').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.method=i.value;render()});
-function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}history.replaceState(null,'',location.pathname+(g?'#global':''))}
-$('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
-document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};
-$('seeNumbers').onclick=()=>{tab(true);$('t-global').focus()};
-images();if(location.hash==='#global')tab(true);
-</script></body></html>
+<script>window.PAGE={dir:'xray',scripts:'fetch_xrays.py, then classify.py',score:'Model score for',
+ scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'detected':'missed'}, threshold 0.50)`,
+ note:(g,shown)=>`${g.targets} boxed targets from ${g.patients} patients; the model detects ${g.detected}. Weight randomisation is measured on the ${shown} images shown per finding; a LIME map that turns blank on the scrambled model counts as 0.`};</script>
+<script src="viewer.js"></script></body></html>

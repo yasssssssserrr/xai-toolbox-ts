@@ -39,6 +39,27 @@ weights CC BY 4.0.
 
 ![All cases: mean attribution by distance to the organ surface, and consistency between cases](docs/global.png)
 
+## Chest X-ray detection
+
+A third task: the [lapvqa-ad](https://huggingface.co/dmusingu/lapvqa-ad) detector head on frozen OWLv2 image features,
+tested on the NIH boxes, with D-RISE, occlusion, Integrated Gradients and Grad-CAM
+([live](https://xai-toolbox.amplify.app/detect.html)). The head was published without code, so it is rebuilt here
+(see `detect.py` for the assumptions).
+
+**It finds 99 of 113 enlarged hearts, 23 of 135 effusions, 12 of 88 pneumothoraces and 13 of 413 other boxes**
+(same finding, overlap at least 0.4), so only the first three are explained. D-RISE follows the detector best; no
+method beats the location-only map at landing inside the radiologist's box. Not for medical use.
+
+```powershell
+uv pip install --no-deps --target vendor transformers==5.26.0 tokenizers==0.23.1 regex
+python detect.py           # about 15 minutes on an RTX 5060 Ti
+python detect_explain.py   # about an hour
+```
+
+Before running, put the head (`lapvqa-owlv2.pt`, 21 MB) in `data/models/`, and `config.json`,
+`preprocessor_config.json` and `model.safetensors` (1.75 GB) of
+[owlv2-large-patch14-ensemble](https://huggingface.co/google/owlv2-large-patch14-ensemble) in `data/models/owlv2/`.
+
 ## What you can do
 
 - **Compare methods:** Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients

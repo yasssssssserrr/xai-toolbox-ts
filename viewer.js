@@ -1,0 +1,54 @@
+// shared by the classification and detection pages; each sets window.PAGE
+const X=window.XRAY,P=window.PAGE,$=id=>document.getElementById(id);
+if(!X){$('headline').textContent='No results yet: run '+P.scripts+'.';throw new Error(P.dir+' data is missing')}
+const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const stem=(f,i)=>`${f}_${i.replace('.png','')}`;
+const loading={},S={method:X.methods[0][0]};
+const names=Object.fromEntries(X.methods.map(m=>[m[0],m[1]])),ref='prior';
+const load=id=>loading[id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`${P.dir}/${id}.js`;
+ s.onload=()=>{const v=window.XRAY_CASES[id];ok({ct:dec(v.ct),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))})};
+ s.onerror=()=>{delete loading[id];s.remove();fail()};document.head.append(s)});
+const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};
+const rec=()=>X.images[$('find').value][+$('img').value];
+function draw(cv,d,boxes,map,aria,predicted){
+ cv.width=cv.height=224;cv.setAttribute('aria-label',aria);
+ const g=cv.getContext('2d'),im=g.createImageData(224,224),a=$('alpha').value/100,thr=+$('thr').value;
+ for(let i=0;i<224*224;i++){const c=d.ct[i];let R=c,G=c,B=c;
+  if(map&&map[i]>0&&map[i]>=thr*2.55){const h=map[i]/255*a;R=R*(1-h)+255*h;G=G*(1-h)+120*h;B=B*(1-h);}
+  im.data.set([R,G,B,255],i*4);}
+ g.putImageData(im,0,0);g.strokeStyle='#00ff00';g.lineWidth=1.5;
+ for(const [x,y,w,h] of boxes)g.strokeRect(x,y,w,h);
+ if(predicted){g.strokeStyle='#00e5ff';g.setLineDash([5,3]);g.strokeRect(...predicted);g.setLineDash([])}}
+async function render(){
+ const r=rec(),f=$('find').value,id=stem(f,r.image),m=S.method,thr=$('thr').value;
+ $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('mnote').textContent=X.methods.find(x=>x[0]===m)[2];
+ let d;try{d=await load(id)}catch(_){$('facts').textContent='Could not load this image.';return}
+ if(rec()!==r||S.method!==m)return;
+ draw($('c0'),d,r.box,null,`${f} X-ray with box`,r.predicted);
+ draw($('c1'),d,r.box,d.maps[m],`${names[m]} heat map for ${f}`,r.predicted);
+ draw($('c2'),d,r.box,d.maps[ref],`${names[ref]} heat map for ${f}`,r.predicted);
+ $('cap1').textContent=names[m];$('cap2').textContent=names[ref];
+ const s=r.scores[m],b=r.scores[ref],pc=v=>(v*100).toFixed(0)+'%',two=v=>v.toFixed(2);
+ $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} vs ${pc(b.inside)} for the reference`],
+  ...X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} vs ${two(b[k])} for the reference`])
+ ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');}
+const num=v=>v==null?'n/a':v.toFixed(2);
+const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
+function tables(){
+ const key=$('gfind').value,g=X.stats[key],found=$('gfound').checked,S_=found?g.found:g.all;
+ let h=`<p class="note">${P.note(g,X.images[X.findings[0]].length)} Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. Descriptive: no significance test or correction for multiple comparisons.</p>`;
+ if(!S_){$('gbody').innerHTML=h+'<p>The model detects none of these.</p>';return}
+ for(const [m,label,better] of X.metrics){const rows=S_[m];
+  h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">Patients</th><th scope="col">Mean [95% CI]</th><th scope="col">vs reference [95% CI]</th></tr></thead><tbody>${X.methods.map(([i,l])=>{const r=rows[i];return r?`<tr><th scope="row">${l}</th><td>${r.n}</td><td>${ci(r)}</td><td>${r.vs?ci(r.vs):'-'}</td></tr>`:`<tr><th scope="row">${l}</th><td colspan="3">n/a</td></tr>`}).join('')}</tbody></table></div>`}
+ $('gbody').innerHTML=h}
+$('tables').innerHTML=`<label class="f" for="gfind">Finding</label><select id="gfind"></select><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="gfound"> Only images where the model detects the finding</label><div id="gbody"></div>`;
+fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=tables;if(P.allDetected)$('gfound').parentElement.style.display='none';tables();
+function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?'detected':'missed'})`]));render()}
+fill($('find'),X.findings.map(f=>[f,f]));$('find').onchange=images;$('img').onchange=render;$('alpha').oninput=$('thr').oninput=render;
+$('methods').innerHTML=X.methods.filter(m=>m[0]!==ref).map(m=>`<label><input type="radio" name="method" value="${m[0]}"${m[0]===S.method?' checked':''}><span>${m[1]}</span></label>`).join('');
+$('methods').querySelectorAll('input').forEach(i=>i.onchange=()=>{S.method=i.value;render()});
+function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}history.replaceState(null,'',location.pathname+(g?'#global':''))}
+$('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
+document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};
+$('seeNumbers').onclick=()=>{tab(true);$('t-global').focus()};
+images();if(location.hash==='#global')tab(true);

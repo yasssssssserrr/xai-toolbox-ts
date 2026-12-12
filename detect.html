@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAI toolbox: chest X-ray detection</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to the viewer</a>
+<header><h1>XAI toolbox <small>Chest X-ray detection, stored results</small></h1>
+ <nav class="tasks" aria-label="Task"><a href="index.html">Segmentation</a><a href="xray.html">Classification</a><a href="detect.html" aria-current="page">Detection</a></nav></header>
+<section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2><p id="headline"><strong>D-RISE follows the detector best</strong>: it beats a map of where boxes usually sit on both deletion and insertion. <strong>No method beats that map at landing inside the radiologist's box</strong>, averaged over all detections. Grad-CAM and Integrated Gradients break into speckles that are often strongest on the image border. Based on 70 correct detections from 66 patients.</p>
+ <p class="note">The detector finds 99 of 113 enlarged hearts, but only 23 of 135 effusions, 12 of 88 pneumothoraces and 13 of 413 other boxes, so only the first three are explained. It is our rebuild of a published detector head that came without code.</p>
+ <button id="seeNumbers">See the numbers</button></section>
+<div class="layout">
+<aside class="side" aria-label="Controls">
+ <section class="card"><h2><b>1</b>Data</h2>
+  <label class="f" for="find">Finding</label><select id="find"></select>
+  <label class="f" for="img">Image</label><select id="img"></select></section>
+ <section class="card"><h2><b>2</b>Explanation method</h2>
+  <div class="methods" id="methods" role="radiogroup" aria-label="Explanation method"></div>
+  <label class="f" for="alpha"><span>Heat opacity: <output id="alphaOut">60</output>%</span></label><input type="range" id="alpha" min="0" max="100" value="60">
+  <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">10</output>%</span></label><input type="range" id="thr" min="0" max="95" value="10">
+  <p class="hint" id="mnote"></p></section>
+</aside>
+<main id="main">
+ <div class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-local" aria-selected="true" aria-controls="local">Local: one image</button><button role="tab" id="t-global" aria-selected="false" aria-controls="global" tabindex="-1">Global: all explained detections</button></div>
+ <section id="local" role="tabpanel" aria-labelledby="t-local">
+  <div class="views">
+   <figure><canvas id="c0" role="img"></canvas><figcaption>Radiologist's box in green, detector's box dashed blue</figcaption></figure>
+   <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
+   <figure><canvas id="c2" role="img"></canvas><figcaption id="cap2"></figcaption></figure></div>
+  <div class="legend" aria-hidden="true" style="margin-top:14px"><span>low</span><i></i><span>high evidence for the detection</span></div>
+  <dl class="facts" id="facts"></dl></section>
+ <section id="global" role="tabpanel" aria-labelledby="t-global" hidden><div id="tables"></div></section>
+</main></div>
+<footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://huggingface.co/dmusingu/lapvqa-ad">lapvqa-ad</a> detector head on <a href="https://huggingface.co/google/owlv2-large-patch14-ensemble">OWLv2</a> image features. <strong>Not for medical use.</strong></footer>
+<script src="detect_data.js"></script>
+<script>window.PAGE={dir:'detect',scripts:'detect.py, then detect_explain.py',score:'Detector probability for',allDetected:true,
+ scoreText:r=>r.score.toFixed(2),
+ note:g=>`${g.targets} correct detections (same finding, overlap with the box of at least 0.4) from ${g.patients} patients. The explained score is the class probability times the overlap with the detector's own box. Deletion and insertion hide or restore blocks of the image, because scattered single pixels break this detector by themselves.`};</script>
+<script src="viewer.js"></script></body></html>

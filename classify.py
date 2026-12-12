@@ -246,13 +246,14 @@ def u8(a) -> str:
     return base64.b64encode(np.ascontiguousarray(a, np.uint8).tobytes()).decode()
 
 
-def summary(records: list[dict]) -> dict:
+def summary(records: list[dict], methods=None, metrics=None) -> dict:
     """{metric: {method: interval over patients, plus the difference to the reference map}}."""
     out = {}
-    for metric, _, _ in METRICS:
+    methods, metrics = methods or METHODS + [REFERENCE], metrics or METRICS
+    for metric, _, _ in metrics:
         rows = {}
         base = {(r["image"], r["finding"]): r["scores"]["prior"].get(metric) for r in records}
-        for mid, _, _ in METHODS + [REFERENCE]:
+        for mid, _, _ in methods:
             have = [(r["patient"], r["scores"][mid][metric], base[(r["image"], r["finding"])])
                     for r in records if r["scores"].get(mid, {}).get(metric) is not None]
             if not have:

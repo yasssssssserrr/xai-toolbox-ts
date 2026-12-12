@@ -46,5 +46,5 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 table{border-collapse:collapse;width:100%;max-width:860px;font-size:.9rem}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}.scroll{overflow-x:auto}caption{text-align:left;font-weight:600;padding:14px 0 4px}td small{color:var(--muted)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}h3{font-size:1rem;margin:22px 0 4px}
 .note{color:var(--muted);font-size:.85rem;max-width:860px}footer{padding:4px 20px 24px;max-width:1500px;margin:0 auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.tasks{display:flex;gap:4px}.tasks a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid rgba(255,255,255,.5);border-radius:8px;color:var(--on-primary);text-decoration:none}
+.tasks{display:flex;flex-wrap:wrap;gap:4px}.tasks a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid rgba(255,255,255,.5);border-radius:8px;color:var(--on-primary);text-decoration:none}
 .tasks a[aria-current=page]{background:#fff;color:var(--primary-dark);font-weight:600}
