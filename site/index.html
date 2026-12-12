@@ -58,11 +58,27 @@
   <h2>Findings in these 6 cases</h2>
   <ul>
     <li><strong>No tested method explains clearly more than where the organ is:</strong> ranking voxels only by their distance to the predicted organ ties or beats every map on pancreas deletion and in ROAD-style removal, and is within 0.05 of the best on the liver. Only mean-fill insertion favours some maps (Integrated Gradients, LayerCAM), and ROAD does not confirm it.</li>
+    <li><strong>Location or explanation?</strong> A test added after the other results compares each ranking with orderings that keep its distance-to-organ profile but are random within distance shells (table below). Occlusion, Expected Gradients (pancreas), Integrated Gradients (pancreas) and Seg-Grad-CAM at the last stage (liver) add information beyond location that disappears when the weights are randomised. LayerCAM adds some on the liver, but half or more of it remains in a randomised network. All of it is small next to what location alone gives.</li>
     <li><strong>At the last decoder stage every CAM variant restates the model's logit map</strong>, because the output layer is a 1×1×1 convolution. The maps below use decoder stage 1, the layer of the first draft, which is no better than random; see the README for all layers and methods.</li>
     <li><strong>Integrated Gradients mostly fails the randomisation test:</strong> its maps still correlate about 0.65 with the trained-model maps after all weights are randomised, about as much as the image term alone. Expected Gradients with real-CT baselines changes more (0.36) but is noisy.</li>
     <li><strong>A zero baseline does not work for this network:</strong> instance normalisation makes the output almost independent of input scale, so the baseline is a blurred image instead.</li>
     <li><strong>The model needs context:</strong> with only the organ visible it segments nothing; the pancreas needs about 60 mm of surrounding anatomy, and removing the portal and splenic vein, stomach or duodenum changes its segmentation more than a hole of the same size elsewhere.</li>
   </ul>
+
+  <h2>Location or explanation?</h2>
+  <p class="muted">ROAD gap (LeRF − MoRF) of each ranking minus the mean gap of 5 orderings with the same distance-to-organ profile and random order inside each distance shell, mean over 6 cases per organ, with the number of cases above all 5 of those orderings. The last column set uses the map of the fully randomised network, scored by the trained network. Reading rule fixed before the run: learned weights = above in at least 5 of 6 cases with trained weights and at most 2 of 6 with randomised; image or architecture = above in both; mostly location = fewer than 5 of 6 with trained weights. Controls (random order, distance ranking): 0.00. "Above" is not "good": Integrated and Expected Gradients stay far below the distance ranking in absolute ROAD gap. Counts are coarse; read the differences first.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ranking</th><th class="num">Liver: trained</th><th class="num">Liver: randomised</th><th>Liver reading</th><th class="num">Pancreas: trained</th><th class="num">Pancreas: randomised</th><th>Pancreas reading</th></tr></thead>
+    <tbody>
+      <tr><td>Seg-Grad-CAM, stage 3</td><td class="num">+0.13 (6/6)</td><td class="num">−0.00 (1/6)</td><td>learned weights</td><td class="num">+0.07 (4/6)</td><td class="num">−0.00 (3/6)</td><td>mostly location</td></tr>
+      <tr><td>LayerCAM, stage 0</td><td class="num">+0.28 (6/6)</td><td class="num">+0.15 (6/6)</td><td>image or architecture</td><td class="num">+0.02 (4/6)</td><td class="num">+0.01 (5/6)</td><td>mostly location</td></tr>
+      <tr><td>LayerCAM, stage 1</td><td class="num">+0.14 (6/6)</td><td class="num">+0.10 (6/6)</td><td>image or architecture</td><td class="num">−0.00 (2/6)</td><td class="num">+0.01 (5/6)</td><td>mostly location</td></tr>
+      <tr><td>LayerCAM, stage 2</td><td class="num">+0.08 (6/6)</td><td class="num">+0.05 (6/6)</td><td>image or architecture</td><td class="num">+0.00 (4/6)</td><td class="num">−0.04 (2/6)</td><td>mostly location</td></tr>
+      <tr><td>Integrated Gradients</td><td class="num">+0.00 (3/6)</td><td class="num">−0.02 (0/6)</td><td>mostly location</td><td class="num">+0.10 (6/6)</td><td class="num">−0.07 (0/6)</td><td>learned weights</td></tr>
+      <tr><td>Expected Gradients</td><td class="num">+0.01 (6/6)</td><td class="num">−0.01 (1/6)</td><td>learned weights (effect 0.01)</td><td class="num">+0.28 (6/6)</td><td class="num">−0.02 (1/6)</td><td>learned weights</td></tr>
+      <tr><td>Occlusion</td><td class="num">+0.41 (6/6)</td><td class="num">−0.43 (0/6)</td><td>learned weights</td><td class="num">+0.23 (5/6)</td><td class="num">−0.16 (0/6)</td><td>learned weights</td></tr>
+    </tbody>
+  </table></div>
 
   <h2>Results over all cases</h2>
   <div id="summary"></div>
