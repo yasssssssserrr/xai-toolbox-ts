@@ -8,6 +8,14 @@ A small web viewer for explanation maps of [TotalSegmentator](https://github.com
 (nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple distance-to-organ
 reference. **Research demo, not for clinical use.**
 
+## Main finding
+
+**No compared method beat a plain distance-to-organ map on ROAD**, a test of whether the model relies on the
+highlighted voxels, in any of the 6 audited cases (liver and pancreas). The comparison fixes Grad-CAM and LayerCAM at
+decoder stage 1 and includes Integrated Gradients, Expected Gradients and occlusion; LayerCAM came closest. Deletion
+and insertion are more mixed. Grad-CAM at the last decoder stage, left out of the comparison, does score higher on
+liver (0.81 against 0.76), but it mostly restates the model's own output.
+
 ![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
 
 ![All cases: mean attribution by distance to the organ surface, and consistency between cases](docs/global.png)
