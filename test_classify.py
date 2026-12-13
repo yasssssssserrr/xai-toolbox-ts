@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 import torch
 from captum.attr import DeepLift, LayerGradCam
 
@@ -58,6 +59,7 @@ def test_relu_max_pool_matches_max_pool_and_keeps_deeplift_complete():
     assert torch.isclose(attributions.sum(), (net(x) - net(base))[0, 0], atol=1e-5)
 
 
+@pytest.mark.skipif(not (Path(__file__).parent / "xray_data.js").exists(), reason="needs results from classify.py")
 def test_every_shown_image_has_a_named_score_and_relevance_for_each_label():
     text = (Path(__file__).parent / "xray_data.js").read_text("utf-8")
     data = json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))

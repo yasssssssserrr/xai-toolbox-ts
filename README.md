@@ -174,3 +174,12 @@ CT images: TotalSegmentator dataset v2.0.1, Wasserthal et al., *Radiology: Artif
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cases s0013, s0029, s0038, s0040, s0119, s0235, s0236, s0244, s0291, s0308, s0311, s0423, s0440, s0441, s0450,
 s0470, s0499 and s0505,
 cropped, subsampled and overlaid with model outputs.
+
+## Licence
+
+The code in this repository is [MIT](LICENSE). That does not cover what it uses:
+
+- TotalSegmentator: Apache-2.0.
+- `detect.py` and `detect_explain.py` use the `ultralytics` library and a YOLO26l checkpoint, both AGPL-3.0. Using or
+  sharing them together with that code follows the AGPL.
+- Images and other model weights keep their own terms, given in the sections above.

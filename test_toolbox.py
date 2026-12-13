@@ -80,6 +80,8 @@ def test_pages_link_the_current_scripts_and_styles():
         assert links, page
         for link in links:
             name = link.split("?")[0]
+            if name.endswith("data.js") and not (here / name).exists():
+                continue  # generated locally, not committed
             digest = hashlib.sha256((here / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
             assert link == f"{name}?v={digest}", (page, link)
 

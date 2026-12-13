@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # CPU torch; no weights, scans or GPU needed
+      - run: uv sync --directory study
+      - name: Study tests
+        working-directory: study
+        run: |
+          uv run pytest -q
+          uv run python scripts/check_site.py
+      - name: Viewer tests
+        run: study/.venv/bin/python -m pytest -q test_toolbox.py test_classify.py test_detect.py
