@@ -1,0 +1,4274 @@
+{
+ "s0013_liver": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.1575001731700856,
+     "road_lerf": 0.9853530168533325,
+     "deletion": 0.37840895492762155,
+     "insertion": 0.43095461527820045
+    },
+    "null_mean": {
+     "road_morf": 0.3468227769434452,
+     "road_lerf": 0.9874356222152709,
+     "deletion": 0.39943779720924794,
+     "insertion": 0.4324574682452325
+    },
+    "diff": {
+     "road_morf": -0.1893226037733596,
+     "road_lerf": -0.0020826053619383833,
+     "deletion": -0.02102884228162638,
+     "insertion": -0.0015028529670320645
+    },
+    "gap_diff": 0.18723999841142122,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.20195277881575815,
+     "road_lerf": 0.9859809517860413,
+     "deletion": 0.48095276387281655,
+     "insertion": 0.4284031060035782
+    },
+    "null_mean": {
+     "road_morf": 0.5499417831748724,
+     "road_lerf": 0.9871418452262878,
+     "deletion": 0.5592123245520307,
+     "insertion": 0.4266420831133725
+    },
+    "diff": {
+     "road_morf": -0.3479890043591143,
+     "road_lerf": -0.001160893440246502,
+     "deletion": -0.07825956067921419,
+     "insertion": 0.0017610228902057434
+    },
+    "gap_diff": 0.3468281109188678,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.2206038513529533,
+     "road_lerf": 0.9864275813102722,
+     "deletion": 0.41400376166599373,
+     "insertion": 0.433519879977223
+    },
+    "null_mean": {
+     "road_morf": 0.39350386418402195,
+     "road_lerf": 0.9871581983566283,
+     "deletion": 0.5327478519256272,
+     "insertion": 0.4311594936623388
+    },
+    "diff": {
+     "road_morf": -0.17290001283106865,
+     "road_lerf": -0.0007306170463561301,
+     "deletion": -0.1187440902596335,
+     "insertion": 0.002360386314884222
+    },
+    "gap_diff": 0.17216939578471252,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.26091743773176856,
+     "road_lerf": 0.9862885355949402,
+     "deletion": 0.37260442102948826,
+     "insertion": 0.43415868282340525
+    },
+    "null_mean": {
+     "road_morf": 0.3713421815633774,
+     "road_lerf": 0.9873741936683655,
+     "deletion": 0.5011506060694552,
+     "insertion": 0.42465811173277135
+    },
+    "diff": {
+     "road_morf": -0.11042474383160883,
+     "road_lerf": -0.0010856580734253107,
+     "deletion": -0.1285461850399669,
+     "insertion": 0.009500571090633902
+    },
+    "gap_diff": 0.10933908575818352,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3361013248562813,
+     "road_lerf": 0.98751882314682,
+     "deletion": 0.36612913679952425,
+     "insertion": 0.4325549139075748
+    },
+    "null_mean": {
+     "road_morf": 0.4071054309606552,
+     "road_lerf": 0.9876916718482971,
+     "deletion": 0.4882440876629618,
+     "insertion": 0.4120079769035108
+    },
+    "diff": {
+     "road_morf": -0.07100410610437391,
+     "road_lerf": -0.00017284870147704634,
+     "deletion": -0.12211495086343754,
+     "insertion": 0.02054693700406396
+    },
+    "gap_diff": 0.07083125740289686,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9687832951545715,
+     "road_lerf": 0.9706842780113221,
+     "deletion": 0.9549428953064812,
+     "insertion": 0.5659824479104894
+    },
+    "null_mean": {
+     "road_morf": 0.969784426689148,
+     "road_lerf": 0.9718552327156068,
+     "deletion": 0.9583090768920052,
+     "insertion": 0.5895776310034109
+    },
+    "diff": {
+     "road_morf": -0.0010011315345764826,
+     "road_lerf": -0.0011709547042847435,
+     "deletion": -0.0033661815855239308,
+     "insertion": -0.023595183092921523
+    },
+    "gap_diff": -0.00016982316970826083,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9586914658546448,
+     "road_lerf": 0.9701904773712158,
+     "deletion": 0.9239441023932563,
+     "insertion": 0.44983769456762585
+    },
+    "null_mean": {
+     "road_morf": 0.963990912437439,
+     "road_lerf": 0.9699055814743043,
+     "deletion": 0.9598929603894553,
+     "insertion": 0.4130213870448
+    },
+    "diff": {
+     "road_morf": -0.005299446582794132,
+     "road_lerf": 0.00028489589691149675,
+     "deletion": -0.03594885799619896,
+     "insertion": 0.03681630752282583
+    },
+    "gap_diff": 0.0055843424797056285,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.30875018835067747,
+     "road_lerf": 0.9824145793914795,
+     "deletion": 0.43411190474095446,
+     "insertion": 0.4275982488664636
+    },
+    "null_mean": {
+     "road_morf": 0.6880911993980409,
+     "road_lerf": 0.9870091342926026,
+     "deletion": 0.5955792605463002,
+     "insertion": 0.42487771994290047
+    },
+    "diff": {
+     "road_morf": -0.3793410110473634,
+     "road_lerf": -0.004594554901123149,
+     "deletion": -0.1614673558053457,
+     "insertion": 0.0027205289235631147
+    },
+    "gap_diff": 0.37474645614624025,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9799032926559448,
+     "road_lerf": 0.9798241853713989
+    },
+    "null_mean": {
+     "road_morf": 0.9803370261192322,
+     "road_lerf": 0.9801894092559815
+    },
+    "diff": {
+     "road_morf": -0.00043373346328745566,
+     "road_lerf": -0.00036522388458259947
+    },
+    "gap_diff": 6.850957870485619e-05,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.19338137052508383,
+     "road_lerf": 0.9869338989257812
+    },
+    "null_mean": {
+     "road_morf": 0.33202149291276395,
+     "road_lerf": 0.9870296907424926
+    },
+    "diff": {
+     "road_morf": -0.13864012238768011,
+     "road_lerf": -9.579181671137693e-05
+    },
+    "gap_diff": 0.13854433057096874,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.20608411282300948,
+     "road_lerf": 0.9876421928405762
+    },
+    "null_mean": {
+     "road_morf": 0.28670503430068495,
+     "road_lerf": 0.987268259525299
+    },
+    "diff": {
+     "road_morf": -0.08062092147767547,
+     "road_lerf": 0.0003739333152772417
+    },
+    "gap_diff": 0.08099485479295271,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3945696294307709,
+     "road_lerf": 0.9872188210487366
+    },
+    "null_mean": {
+     "road_morf": 0.4178070902824402,
+     "road_lerf": 0.9875457286834717
+    },
+    "diff": {
+     "road_morf": -0.023237460851669278,
+     "road_lerf": -0.0003269076347350852
+    },
+    "gap_diff": 0.022910553216934193,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.9207275390625,
+     "road_lerf": 0.9418006658554077
+    },
+    "null_mean": {
+     "road_morf": 0.9630470418930054,
+     "road_lerf": 0.9787936162948607
+    },
+    "diff": {
+     "road_morf": -0.04231950283050534,
+     "road_lerf": -0.036992950439453054
+    },
+    "gap_diff": 0.005326552391052286,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9684905529022216,
+     "road_lerf": 0.9250412821769715
+    },
+    "null_mean": {
+     "road_morf": 0.9749338173866272,
+     "road_lerf": 0.9510693717002869
+    },
+    "diff": {
+     "road_morf": -0.006443264484405575,
+     "road_lerf": -0.02602808952331548
+    },
+    "gap_diff": -0.019584825038909903,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9653953075408935,
+     "road_lerf": 0.9434339284896851
+    },
+    "null_mean": {
+     "road_morf": 0.9657204604148865,
+     "road_lerf": 0.9624626445770265
+    },
+    "diff": {
+     "road_morf": -0.0003251528739929288,
+     "road_lerf": -0.019028716087341357
+    },
+    "gap_diff": -0.01870356321334843,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9843579769134522,
+     "road_lerf": 0.3333414874970913
+    },
+    "null_mean": {
+     "road_morf": 0.9869367575645447,
+     "road_lerf": 0.7284918630123137
+    },
+    "diff": {
+     "road_morf": -0.002578780651092516,
+     "road_lerf": -0.3951503755152224
+    },
+    "gap_diff": -0.3925715948641299,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.22893179208086556,
+     "road_lerf": 0.9855870127677917,
+     "deletion": 0.4306424539288623,
+     "insertion": 0.432613492012487
+    },
+    "null_mean": {
+     "road_morf": 0.22963512472861614,
+     "road_lerf": 0.9860701203346253,
+     "deletion": 0.44048076827765126,
+     "insertion": 0.4319685790276303
+    },
+    "diff": {
+     "road_morf": -0.0007033326477505764,
+     "road_lerf": -0.0004831075668335627,
+     "deletion": -0.009838314348788957,
+     "insertion": 0.0006449129848566937
+    },
+    "gap_diff": 0.00022022508091701365,
+    "beats_all_nulls_gap": false
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9802370309829712,
+     "road_lerf": 0.9799898624420166,
+     "deletion": 0.9779056244426303,
+     "insertion": 0.43564876349439463
+    },
+    "null_mean": {
+     "road_morf": 0.9801947855949402,
+     "road_lerf": 0.9801547384262085,
+     "deletion": 0.9787335872650147,
+     "insertion": 0.43182030023295653
+    },
+    "diff": {
+     "road_morf": 4.224538803099254e-05,
+     "road_lerf": -0.0001648759841919034,
+     "deletion": -0.0008279628223843982,
+     "insertion": 0.0038284632614380976
+    },
+    "gap_diff": -0.00020712137222289595,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0013_pancreas": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.10579733419300621,
+     "road_lerf": 0.9606479644775391,
+     "deletion": 0.1138911535920624,
+     "insertion": 0.4666715595457289
+    },
+    "null_mean": {
+     "road_morf": 0.2549427847843617,
+     "road_lerf": 0.9653198170661925,
+     "deletion": 0.0986554754162012,
+     "insertion": 0.4180639515665142
+    },
+    "diff": {
+     "road_morf": -0.1491454505913555,
+     "road_lerf": -0.004671852588653436,
+     "deletion": 0.01523567817586119,
+     "insertion": 0.048607607979214706
+    },
+    "gap_diff": 0.14447359800270207,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.03352724060678159,
+     "road_lerf": 0.96443190574646,
+     "deletion": 0.15681024421415818,
+     "insertion": 0.49600737624698216
+    },
+    "null_mean": {
+     "road_morf": 0.06929527457422405,
+     "road_lerf": 0.9653863549232483,
+     "deletion": 0.18417168309670418,
+     "insertion": 0.3877469622546042
+    },
+    "diff": {
+     "road_morf": -0.03576803396744246,
+     "road_lerf": -0.0009544491767883301,
+     "deletion": -0.027361438882545996,
+     "insertion": 0.10826041399237796
+    },
+    "gap_diff": 0.03481358479065413,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.14799779559762113,
+     "road_lerf": 0.9669476270675659,
+     "deletion": 0.13239864738555843,
+     "insertion": 0.4875361853175693
+    },
+    "null_mean": {
+     "road_morf": 0.1575187098527658,
+     "road_lerf": 0.9657354855537414,
+     "deletion": 0.09834609303485994,
+     "insertion": 0.3524649637440841
+    },
+    "diff": {
+     "road_morf": -0.009520914255144675,
+     "road_lerf": 0.0012121415138244274,
+     "deletion": 0.03405255435069848,
+     "insertion": 0.13507122157348522
+    },
+    "gap_diff": 0.010733055768969102,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.22200345695021878,
+     "road_lerf": 0.9651300549507141,
+     "deletion": 0.13348873114834814,
+     "insertion": 0.4890659058957524
+    },
+    "null_mean": {
+     "road_morf": 0.3121646157860232,
+     "road_lerf": 0.9653403377532961,
+     "deletion": 0.09542783162922643,
+     "insertion": 0.3344833750691679
+    },
+    "diff": {
+     "road_morf": -0.09016115883580444,
+     "road_lerf": -0.00021028280258195142,
+     "deletion": 0.03806089951912171,
+     "insertion": 0.15458253082658446
+    },
+    "gap_diff": 0.0899508760332225,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.5555065512657166,
+     "road_lerf": 0.9678046107292175,
+     "deletion": 0.10876889164208275,
+     "insertion": 0.4094333060913616
+    },
+    "null_mean": {
+     "road_morf": 0.5054850459098816,
+     "road_lerf": 0.9659347105026244,
+     "deletion": 0.09488181017093338,
+     "insertion": 0.3046215121530824
+    },
+    "diff": {
+     "road_morf": 0.05002150535583494,
+     "road_lerf": 0.0018699002265931686,
+     "deletion": 0.013887081471149379,
+     "insertion": 0.10481179393827916
+    },
+    "gap_diff": -0.04815160512924177,
+    "beats_all_nulls_gap": false
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9247962594032287,
+     "road_lerf": 0.9465448141098023,
+     "deletion": 0.9053125315242343,
+     "insertion": 0.609646134906345
+    },
+    "null_mean": {
+     "road_morf": 0.9339955163002015,
+     "road_lerf": 0.9425017642974854,
+     "deletion": 0.8964615199300978,
+     "insertion": 0.403515183911474
+    },
+    "diff": {
+     "road_morf": -0.009199256896972763,
+     "road_lerf": 0.004043049812316846,
+     "deletion": 0.008851011594136482,
+     "insertion": 0.206130950994871
+    },
+    "gap_diff": 0.013242306709289609,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.8930767893791198,
+     "road_lerf": 0.9528704047203064,
+     "deletion": 0.7216446995735168,
+     "insertion": 0.44702682719743947
+    },
+    "null_mean": {
+     "road_morf": 0.933953528404236,
+     "road_lerf": 0.9410066509246826,
+     "deletion": 0.8528958307372199,
+     "insertion": 0.36019004729082543
+    },
+    "diff": {
+     "road_morf": -0.04087673902511613,
+     "road_lerf": 0.011863753795623766,
+     "deletion": -0.13125113116370302,
+     "insertion": 0.08683677990661404
+    },
+    "gap_diff": 0.05274049282073989,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.21574304401874542,
+     "road_lerf": 0.9543339252471924,
+     "deletion": 0.2931162157327789,
+     "insertion": 0.3652052150832283
+    },
+    "null_mean": {
+     "road_morf": 0.6324440610408784,
+     "road_lerf": 0.9656325364112852,
+     "deletion": 0.37608928404957215,
+     "insertion": 0.38279318372706983
+    },
+    "diff": {
+     "road_morf": -0.4167010170221329,
+     "road_lerf": -0.011298611164092809,
+     "deletion": -0.08297306831679324,
+     "insertion": -0.017587968643841545
+    },
+    "gap_diff": 0.4054024058580401,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9573046326637268,
+     "road_lerf": 0.9502317667007446
+    },
+    "null_mean": {
+     "road_morf": 0.9635418272018432,
+     "road_lerf": 0.9416270017623901
+    },
+    "diff": {
+     "road_morf": -0.006237194538116442,
+     "road_lerf": 0.008604764938354492
+    },
+    "gap_diff": 0.014841959476470934,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.033037710857939113,
+     "road_lerf": 0.9680532097816468
+    },
+    "null_mean": {
+     "road_morf": 0.024773517544883522,
+     "road_lerf": 0.966712303161621
+    },
+    "diff": {
+     "road_morf": 0.008264193313055591,
+     "road_lerf": 0.001340906620025728
+    },
+    "gap_diff": -0.006923286693029863,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.02479397761833866,
+     "road_lerf": 0.9670849800109863
+    },
+    "null_mean": {
+     "road_morf": 0.04965626444667578,
+     "road_lerf": 0.9660481333732605
+    },
+    "diff": {
+     "road_morf": -0.02486228682833712,
+     "road_lerf": 0.0010368466377258523
+    },
+    "gap_diff": 0.02589913346606297,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.6766586899757385,
+     "road_lerf": 0.9620766282081604
+    },
+    "null_mean": {
+     "road_morf": 0.5170764791965484,
+     "road_lerf": 0.9639852070808411
+    },
+    "diff": {
+     "road_morf": 0.1595822107791901,
+     "road_lerf": -0.0019085788726806996
+    },
+    "gap_diff": -0.1614907896518708,
+    "beats_all_nulls_gap": false
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.7439062118530273,
+     "road_lerf": 0.9602183103561401
+    },
+    "null_mean": {
+     "road_morf": 0.8699189567565918,
+     "road_lerf": 0.9644245719909668
+    },
+    "diff": {
+     "road_morf": -0.1260127449035645,
+     "road_lerf": -0.004206261634826625
+    },
+    "gap_diff": 0.12180648326873789,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9308407068252563,
+     "road_lerf": 0.9043346047401428
+    },
+    "null_mean": {
+     "road_morf": 0.9432884216308594,
+     "road_lerf": 0.9229768252372741
+    },
+    "diff": {
+     "road_morf": -0.012447714805603027,
+     "road_lerf": -0.018642220497131268
+    },
+    "gap_diff": -0.00619450569152824,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9149680018424988,
+     "road_lerf": 0.9446623206138611
+    },
+    "null_mean": {
+     "road_morf": 0.9315230202674865,
+     "road_lerf": 0.9397333312034608
+    },
+    "diff": {
+     "road_morf": -0.016555018424987633,
+     "road_lerf": 0.00492898941040032
+    },
+    "gap_diff": 0.021484007835387953,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9439672589302063,
+     "road_lerf": 0.25754332542419434
+    },
+    "null_mean": {
+     "road_morf": 0.9648496723175048,
+     "road_lerf": 0.4554349100589752
+    },
+    "diff": {
+     "road_morf": -0.02088241338729857,
+     "road_lerf": -0.19789158463478085
+    },
+    "gap_diff": -0.17700917124748228,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.022347527363775772,
+     "road_lerf": 0.9681061148643494,
+     "deletion": 0.10682143030608908,
+     "insertion": 0.4567622443040212
+    },
+    "null_mean": {
+     "road_morf": 0.021065135675631768,
+     "road_lerf": 0.9669077086448669,
+     "deletion": 0.10442945922789644,
+     "insertion": 0.447415116098192
+    },
+    "diff": {
+     "road_morf": 0.0012823916881440044,
+     "road_lerf": 0.0011984062194825285,
+     "deletion": 0.0023919710781926395,
+     "insertion": 0.00934712820582917
+    },
+    "gap_diff": -8.398546866147591e-05,
+    "beats_all_nulls_gap": false
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9541478395462036,
+     "road_lerf": 0.9582080602645874,
+     "deletion": 0.9509987698660957,
+     "insertion": 0.3527671299050694
+    },
+    "null_mean": {
+     "road_morf": 0.9550974559783935,
+     "road_lerf": 0.9566181325912476,
+     "deletion": 0.9539724244011772,
+     "insertion": 0.3512084786422151
+    },
+    "diff": {
+     "road_morf": -0.0009496164321898259,
+     "road_lerf": 0.0015899276733397638,
+     "deletion": -0.0029736545350815824,
+     "insertion": 0.0015586512628543159
+    },
+    "gap_diff": 0.0025395441055295898,
+    "beats_all_nulls_gap": true
+   }
+  }
+ },
+ "s0029_liver": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.16127980563760105,
+     "road_lerf": 0.9779947757720947,
+     "deletion": 0.4450680484611414,
+     "insertion": 0.4035040206387365
+    },
+    "null_mean": {
+     "road_morf": 0.21968277238134762,
+     "road_lerf": 0.9785154581069946,
+     "deletion": 0.3863772310730484,
+     "insertion": 0.40089243704542926
+    },
+    "diff": {
+     "road_morf": -0.058402966743746565,
+     "road_lerf": -0.0005206823348998801,
+     "deletion": 0.05869081738809301,
+     "insertion": 0.002611583593307265
+    },
+    "gap_diff": 0.057882284408846685,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.24069505720246412,
+     "road_lerf": 0.9782719492912293,
+     "deletion": 0.6509014045198759,
+     "insertion": 0.3833963473641058
+    },
+    "null_mean": {
+     "road_morf": 0.4528920018178543,
+     "road_lerf": 0.9781866168975831,
+     "deletion": 0.4334267354880771,
+     "insertion": 0.3077271091421651
+    },
+    "diff": {
+     "road_morf": -0.21219694461539015,
+     "road_lerf": 8.533239364616474e-05,
+     "deletion": 0.2174746690317988,
+     "insertion": 0.07566923822194072
+    },
+    "gap_diff": 0.21228227700903632,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.1885108198671844,
+     "road_lerf": 0.9779649496078491,
+     "deletion": 0.582949760887358,
+     "insertion": 0.40079518824596955
+    },
+    "null_mean": {
+     "road_morf": 0.23741009330609814,
+     "road_lerf": 0.9784061455726624,
+     "deletion": 0.3332087413718303,
+     "insertion": 0.3030118174030214
+    },
+    "diff": {
+     "road_morf": -0.04889927343891373,
+     "road_lerf": -0.00044119596481329015,
+     "deletion": 0.24974101951552763,
+     "insertion": 0.09778337084294814
+    },
+    "gap_diff": 0.04845807747410044,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.18920834465825465,
+     "road_lerf": 0.9783948659896851,
+     "deletion": 0.5218609571456909,
+     "insertion": 0.41185751888872496
+    },
+    "null_mean": {
+     "road_morf": 0.21945970136206597,
+     "road_lerf": 0.9785906338691712,
+     "deletion": 0.298975627289878,
+     "insertion": 0.28365005401941046
+    },
+    "diff": {
+     "road_morf": -0.030251356703811322,
+     "road_lerf": -0.00019576787948616392,
+     "deletion": 0.22288532985581294,
+     "insertion": 0.1282074648693145
+    },
+    "gap_diff": 0.030055588824325158,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.20824156999588012,
+     "road_lerf": 0.9816012263298035,
+     "deletion": 0.46744342810577816,
+     "insertion": 0.37017935848744943
+    },
+    "null_mean": {
+     "road_morf": 0.22461162939667703,
+     "road_lerf": 0.9815145993232728,
+     "deletion": 0.32608033609059117,
+     "insertion": 0.22328668736689608
+    },
+    "diff": {
+     "road_morf": -0.016370059400796916,
+     "road_lerf": 8.662700653072619e-05,
+     "deletion": 0.141363092015187,
+     "insertion": 0.14689267112055335
+    },
+    "gap_diff": 0.016456686407327642,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9486133813858032,
+     "road_lerf": 0.956306254863739,
+     "deletion": 0.8921042415830824,
+     "insertion": 0.41900554113913213
+    },
+    "null_mean": {
+     "road_morf": 0.9447767710685729,
+     "road_lerf": 0.9537424659729004,
+     "deletion": 0.9010669787724812,
+     "insertion": 0.5028119539179363
+    },
+    "diff": {
+     "road_morf": 0.00383661031723026,
+     "road_lerf": 0.0025637888908386364,
+     "deletion": -0.008962737189398773,
+     "insertion": -0.08380641277880418
+    },
+    "gap_diff": -0.0012728214263916238,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9062085390090943,
+     "road_lerf": 0.9635243535041809,
+     "deletion": 0.3606865567465623,
+     "insertion": 0.45764680980142697
+    },
+    "null_mean": {
+     "road_morf": 0.923782982826233,
+     "road_lerf": 0.9597405409812927,
+     "deletion": 0.6698225875695546,
+     "insertion": 0.39686284501417013
+    },
+    "diff": {
+     "road_morf": -0.017574443817138685,
+     "road_lerf": 0.0037838125228881747,
+     "deletion": -0.3091360308229923,
+     "insertion": 0.06078396478725684
+    },
+    "gap_diff": 0.02135825634002686,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.27110627288930117,
+     "road_lerf": 0.9779063940048218,
+     "deletion": 0.4780643865880039,
+     "insertion": 0.3856901754138315
+    },
+    "null_mean": {
+     "road_morf": 0.6582130956649781,
+     "road_lerf": 0.9794953131675719,
+     "deletion": 0.3879529338330031,
+     "insertion": 0.37554904356174673
+    },
+    "diff": {
+     "road_morf": -0.38710682277567693,
+     "road_lerf": -0.0015889191627500576,
+     "deletion": 0.09011145275500076,
+     "insertion": 0.010141131852084762
+    },
+    "gap_diff": 0.38551790361292687,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9649540901184082,
+     "road_lerf": 0.9657039046287537
+    },
+    "null_mean": {
+     "road_morf": 0.9658495950698851,
+     "road_lerf": 0.966461148262024
+    },
+    "diff": {
+     "road_morf": -0.0008955049514769442,
+     "road_lerf": -0.0007572436332703436
+    },
+    "gap_diff": 0.0001382613182066006,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.15577489241961856,
+     "road_lerf": 0.9761037468910218
+    },
+    "null_mean": {
+     "road_morf": 0.33455308637822156,
+     "road_lerf": 0.9774306297302247
+    },
+    "diff": {
+     "road_morf": -0.178778193958603,
+     "road_lerf": -0.001326882839202903
+    },
+    "gap_diff": 0.1774513111194001,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.1536244838964212,
+     "road_lerf": 0.9760159015655517
+    },
+    "null_mean": {
+     "road_morf": 0.21864181712619027,
+     "road_lerf": 0.9779942393302917
+    },
+    "diff": {
+     "road_morf": -0.06501733322976908,
+     "road_lerf": -0.0019783377647399902
+    },
+    "gap_diff": 0.06303899546502909,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.19424895755946636,
+     "road_lerf": 0.9750962376594543
+    },
+    "null_mean": {
+     "road_morf": 0.21879250404424969,
+     "road_lerf": 0.9792347431182862
+    },
+    "diff": {
+     "road_morf": -0.024543546484783324,
+     "road_lerf": -0.004138505458831876
+    },
+    "gap_diff": 0.020405041025951448,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.7988056302070617,
+     "road_lerf": 0.9664128541946411
+    },
+    "null_mean": {
+     "road_morf": 0.8698720765113832,
+     "road_lerf": 0.9730833911895751
+    },
+    "diff": {
+     "road_morf": -0.07106644630432146,
+     "road_lerf": -0.006670536994934029
+    },
+    "gap_diff": 0.06439590930938743,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9421537160873413,
+     "road_lerf": 0.9020154476165771
+    },
+    "null_mean": {
+     "road_morf": 0.9467533254623411,
+     "road_lerf": 0.9293376374244688
+    },
+    "diff": {
+     "road_morf": -0.0045996093749998135,
+     "road_lerf": -0.027322189807891695
+    },
+    "gap_diff": -0.02272258043289188,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9426733970642089,
+     "road_lerf": 0.9053277492523193
+    },
+    "null_mean": {
+     "road_morf": 0.9507469940185548,
+     "road_lerf": 0.9383764314651488
+    },
+    "diff": {
+     "road_morf": -0.00807359695434584,
+     "road_lerf": -0.03304868221282953
+    },
+    "gap_diff": -0.024975085258483687,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9737340331077575,
+     "road_lerf": 0.32495587519370017
+    },
+    "null_mean": {
+     "road_morf": 0.9782666897773742,
+     "road_lerf": 0.7703126907348633
+    },
+    "diff": {
+     "road_morf": -0.004532656669616664,
+     "road_lerf": -0.44535681554116313
+    },
+    "gap_diff": -0.44082415887154647,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.18096727441178215,
+     "road_lerf": 0.9774582982063293,
+     "deletion": 0.5132709044135307,
+     "insertion": 0.37298475734432746
+    },
+    "null_mean": {
+     "road_morf": 0.18380051462919686,
+     "road_lerf": 0.9772971320152284,
+     "deletion": 0.5193328930686136,
+     "insertion": 0.37405110149880566
+    },
+    "diff": {
+     "road_morf": -0.002833240217414712,
+     "road_lerf": 0.00016116619110095876,
+     "deletion": -0.006061988655082895,
+     "insertion": -0.0010663441544782049
+    },
+    "gap_diff": 0.0029944064085156707,
+    "beats_all_nulls_gap": true
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9651071071624756,
+     "road_lerf": 0.9639874815940856,
+     "deletion": 0.9550081822607253,
+     "insertion": 0.2563545648450678
+    },
+    "null_mean": {
+     "road_morf": 0.9647220611572266,
+     "road_lerf": 0.9667762541770936,
+     "deletion": 0.9523235148853726,
+     "insertion": 0.2723590618900483
+    },
+    "diff": {
+     "road_morf": 0.00038504600524902344,
+     "road_lerf": -0.0027887725830079146,
+     "deletion": 0.0026846673753526673,
+     "insertion": -0.016004497044980526
+    },
+    "gap_diff": -0.003173818588256938,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0029_pancreas": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.10016127580194098,
+     "road_lerf": 0.9147876024246215,
+     "deletion": 0.00216436517838181,
+     "insertion": 0.3769717696640227
+    },
+    "null_mean": {
+     "road_morf": 0.2066827842631756,
+     "road_lerf": 0.926915192604065,
+     "deletion": 0.0014583735419935592,
+     "insertion": 0.3444959797345089
+    },
+    "diff": {
+     "road_morf": -0.10652150846123462,
+     "road_lerf": -0.012127590179443426,
+     "deletion": 0.0007059916363882507,
+     "insertion": 0.032475789929513776
+    },
+    "gap_diff": 0.0943939182817912,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.012363704880567029,
+     "road_lerf": 0.9319930672645569,
+     "deletion": 0.07957915517613164,
+     "insertion": 0.4058491322729323
+    },
+    "null_mean": {
+     "road_morf": 0.028859342863886344,
+     "road_lerf": 0.927886700630188,
+     "deletion": 0.05108761980670593,
+     "insertion": 0.30738028569353953
+    },
+    "diff": {
+     "road_morf": -0.016495637983319315,
+     "road_lerf": 0.004106366634368919,
+     "deletion": 0.028491535369425704,
+     "insertion": 0.09846884657939275
+    },
+    "gap_diff": 0.020602004617688234,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.10745260311843378,
+     "road_lerf": 0.9287449955940247,
+     "deletion": 0.01779683185825181,
+     "insertion": 0.41362642579608494
+    },
+    "null_mean": {
+     "road_morf": 0.10317856576202722,
+     "road_lerf": 0.9278685784339904,
+     "deletion": 0.00338823124115734,
+     "insertion": 0.2885955336786085
+    },
+    "diff": {
+     "road_morf": 0.004274037356406565,
+     "road_lerf": 0.0008764171600342818,
+     "deletion": 0.01440860061709447,
+     "insertion": 0.12503089211747642
+    },
+    "gap_diff": -0.0033976201963722835,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.15996189758235096,
+     "road_lerf": 0.9265825629234314,
+     "deletion": 0.0069593756271564035,
+     "insertion": 0.39980287187629276
+    },
+    "null_mean": {
+     "road_morf": 0.22363079977982125,
+     "road_lerf": 0.9279440069198609,
+     "deletion": 0.0016393393131030882,
+     "insertion": 0.28965829672472987
+    },
+    "diff": {
+     "road_morf": -0.06366890219747029,
+     "road_lerf": -0.0013614439964294567,
+     "deletion": 0.005320036314053315,
+     "insertion": 0.1101445751515629
+    },
+    "gap_diff": 0.06230745820104083,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3741047203540802,
+     "road_lerf": 0.9331462264060975,
+     "deletion": 0.007067676368815501,
+     "insertion": 0.3838923864767925
+    },
+    "null_mean": {
+     "road_morf": 0.4507144868373871,
+     "road_lerf": 0.9313975811004639,
+     "deletion": 0.0025986114267227993,
+     "insertion": 0.2369890568073712
+    },
+    "diff": {
+     "road_morf": -0.07660976648330686,
+     "road_lerf": 0.0017486453056335671,
+     "deletion": 0.004469064942092702,
+     "insertion": 0.14690332966942132
+    },
+    "gap_diff": 0.07835841178894043,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.8148038983345032,
+     "road_lerf": 0.9085152506828308,
+     "deletion": 0.6731485393312242,
+     "insertion": 0.4858229200431704
+    },
+    "null_mean": {
+     "road_morf": 0.8742481851577759,
+     "road_lerf": 0.8694165945053101,
+     "deletion": 0.7404490113258362,
+     "insertion": 0.34840421877683203
+    },
+    "diff": {
+     "road_morf": -0.05944428682327274,
+     "road_lerf": 0.03909865617752073,
+     "deletion": -0.06730047199461198,
+     "insertion": 0.13741870126633837
+    },
+    "gap_diff": 0.09854294300079347,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.511625200510025,
+     "road_lerf": 0.9524296522140503,
+     "deletion": 0.10826937651351425,
+     "insertion": 0.42201524310641836
+    },
+    "null_mean": {
+     "road_morf": 0.7971299171447754,
+     "road_lerf": 0.9021251511573791,
+     "deletion": 0.2698268568971091,
+     "insertion": 0.31151318706889575
+    },
+    "diff": {
+     "road_morf": -0.2855047166347504,
+     "road_lerf": 0.05030450105667117,
+     "deletion": -0.16155748038359485,
+     "insertion": 0.11050205603752261
+    },
+    "gap_diff": 0.3358092176914216,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.08755867183208466,
+     "road_lerf": 0.9170974254608154,
+     "deletion": 0.220617209864233,
+     "insertion": 0.2776398509742791
+    },
+    "null_mean": {
+     "road_morf": 0.42404931068420415,
+     "road_lerf": 0.9297220683097839,
+     "deletion": 0.19185888979381088,
+     "insertion": 0.31153455095158683
+    },
+    "diff": {
+     "road_morf": -0.3364906388521195,
+     "road_lerf": -0.01262464284896847,
+     "deletion": 0.028758320070422116,
+     "insertion": -0.03389469997730771
+    },
+    "gap_diff": 0.323865996003151,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.928487753868103,
+     "road_lerf": 0.7707323670387268
+    },
+    "null_mean": {
+     "road_morf": 0.9298575758934021,
+     "road_lerf": 0.8269203817844393
+    },
+    "diff": {
+     "road_morf": -0.0013698220252991167,
+     "road_lerf": -0.056188014745712445
+    },
+    "gap_diff": -0.05481819272041333,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.0033042301688388414,
+     "road_lerf": 0.9301949858665466
+    },
+    "null_mean": {
+     "road_morf": 0.03869174234693236,
+     "road_lerf": 0.9288428616523744
+    },
+    "diff": {
+     "road_morf": -0.035387512178093515,
+     "road_lerf": 0.00135212421417219
+    },
+    "gap_diff": 0.036739636392265705,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.01036125083965445,
+     "road_lerf": 0.928754472732544
+    },
+    "null_mean": {
+     "road_morf": 0.011674958236244492,
+     "road_lerf": 0.9282415390014649
+    },
+    "diff": {
+     "road_morf": -0.001313707396590041,
+     "road_lerf": 0.0005129337310790794
+    },
+    "gap_diff": 0.0018266411276691204,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3863490402698517,
+     "road_lerf": 0.9270043969154358
+    },
+    "null_mean": {
+     "road_morf": 0.37998937010765077,
+     "road_lerf": 0.9286006259918211
+    },
+    "diff": {
+     "road_morf": 0.006359670162200903,
+     "road_lerf": -0.001596229076385347
+    },
+    "gap_diff": -0.00795589923858625,
+    "beats_all_nulls_gap": false
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.39324259757995605,
+     "road_lerf": 0.9317728638648987
+    },
+    "null_mean": {
+     "road_morf": 0.49245704770088194,
+     "road_lerf": 0.9324445819854736
+    },
+    "diff": {
+     "road_morf": -0.09921445012092589,
+     "road_lerf": -0.0006717181205749823
+    },
+    "gap_diff": 0.09854273200035091,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9192322015762329,
+     "road_lerf": 0.7422735214233398
+    },
+    "null_mean": {
+     "road_morf": 0.8905635404586792,
+     "road_lerf": 0.8313847041130066
+    },
+    "diff": {
+     "road_morf": 0.028668661117553618,
+     "road_lerf": -0.08911118268966678
+    },
+    "gap_diff": -0.1177798438072204,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.8216290235519409,
+     "road_lerf": 0.863000464439392
+    },
+    "null_mean": {
+     "road_morf": 0.8554425430297851,
+     "road_lerf": 0.8690481567382811
+    },
+    "diff": {
+     "road_morf": -0.03381351947784417,
+     "road_lerf": -0.006047692298889018
+    },
+    "gap_diff": 0.02776582717895515,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.8525821328163147,
+     "road_lerf": 0.30931768417358396
+    },
+    "null_mean": {
+     "road_morf": 0.921840443611145,
+     "road_lerf": 0.62464204788208
+    },
+    "diff": {
+     "road_morf": -0.06925831079483036,
+     "road_lerf": -0.31532436370849604
+    },
+    "gap_diff": -0.24606605291366568,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.01259764621712273,
+     "road_lerf": 0.927990734577179,
+     "deletion": 0.0021974819385590805,
+     "insertion": 0.38634445601039463
+    },
+    "null_mean": {
+     "road_morf": 0.010512859879241459,
+     "road_lerf": 0.9269238018989563,
+     "deletion": 0.0013252697863904983,
+     "insertion": 0.391113997830285
+    },
+    "diff": {
+     "road_morf": 0.0020847863378812715,
+     "road_lerf": 0.0010669326782226651,
+     "deletion": 0.0008722121521685822,
+     "insertion": -0.004769541819890366
+    },
+    "gap_diff": -0.0010178536596586064,
+    "beats_all_nulls_gap": false
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9162176728248597,
+     "road_lerf": 0.913131856918335,
+     "deletion": 0.8913897805743747,
+     "insertion": 0.15569312111300437
+    },
+    "null_mean": {
+     "road_morf": 0.9111859798431396,
+     "road_lerf": 0.9153706598281861,
+     "deletion": 0.9011353850364683,
+     "insertion": 0.16863865856993662
+    },
+    "diff": {
+     "road_morf": 0.005031692981720015,
+     "road_lerf": -0.002238802909851123,
+     "deletion": -0.009745604462093604,
+     "insertion": -0.012945537456932249
+    },
+    "gap_diff": -0.007270495891571138,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0038_liver": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.14541618721103453,
+     "road_lerf": 0.9828523755073547,
+     "deletion": 0.45976502052973145,
+     "insertion": 0.420219461123191
+    },
+    "null_mean": {
+     "road_morf": 0.30179658827371897,
+     "road_lerf": 0.9852211236953735,
+     "deletion": 0.43385753892362117,
+     "insertion": 0.4117333928928287
+    },
+    "diff": {
+     "road_morf": -0.15638040106268444,
+     "road_lerf": -0.002368748188018799,
+     "deletion": 0.025907481606110283,
+     "insertion": 0.008486068230362298
+    },
+    "gap_diff": 0.15401165287466564,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.28052549627659196,
+     "road_lerf": 0.9841202378273011,
+     "deletion": 0.5848794919018844,
+     "insertion": 0.41143144501602746
+    },
+    "null_mean": {
+     "road_morf": 0.6310053891316055,
+     "road_lerf": 0.9846747636795044,
+     "deletion": 0.5700747357060513,
+     "insertion": 0.32055103522212197
+    },
+    "diff": {
+     "road_morf": -0.3504798928550136,
+     "road_lerf": -0.0005545258522032803,
+     "deletion": 0.014804756195833102,
+     "insertion": 0.09088040979390549
+    },
+    "gap_diff": 0.3499253670028103,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.24529835387913096,
+     "road_lerf": 0.984228539466858,
+     "deletion": 0.5297816545801955,
+     "insertion": 0.42524947060742724
+    },
+    "null_mean": {
+     "road_morf": 0.4368511111591943,
+     "road_lerf": 0.9845630431175231,
+     "deletion": 0.5352669030014011,
+     "insertion": 0.3623471531613903
+    },
+    "diff": {
+     "road_morf": -0.19155275728006332,
+     "road_lerf": -0.0003345036506651189,
+     "deletion": -0.0054852484212055685,
+     "insertion": 0.06290231744603691
+    },
+    "gap_diff": 0.1912182536293982,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.22387380663477013,
+     "road_lerf": 0.9834400415420532,
+     "deletion": 0.49524226950274575,
+     "insertion": 0.4247224397147764
+    },
+    "null_mean": {
+     "road_morf": 0.336241981619969,
+     "road_lerf": 0.9851914429664612,
+     "deletion": 0.48160789137085275,
+     "insertion": 0.36037569443521833
+    },
+    "diff": {
+     "road_morf": -0.11236817498519885,
+     "road_lerf": -0.0017514014244079945,
+     "deletion": 0.013634378131892999,
+     "insertion": 0.06434674527955808
+    },
+    "gap_diff": 0.11061677356079086,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3208024203777313,
+     "road_lerf": 0.9855269193649292,
+     "deletion": 0.49948149422804516,
+     "insertion": 0.40370196104755984
+    },
+    "null_mean": {
+     "road_morf": 0.3619524621963501,
+     "road_lerf": 0.9857808613777159,
+     "deletion": 0.4565768292380704,
+     "insertion": 0.3807584378455977
+    },
+    "diff": {
+     "road_morf": -0.041150041818618754,
+     "road_lerf": -0.0002539420127867231,
+     "deletion": 0.04290466498997475,
+     "insertion": 0.022943523201962135
+    },
+    "gap_diff": 0.04089609980583203,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9565888285636902,
+     "road_lerf": 0.9615366578102111,
+     "deletion": 0.902307305071089,
+     "insertion": 0.4608622635203312
+    },
+    "null_mean": {
+     "road_morf": 0.958971564769745,
+     "road_lerf": 0.9623482084274292,
+     "deletion": 0.9207217004564073,
+     "insertion": 0.48616085728650515
+    },
+    "diff": {
+     "road_morf": -0.0023827362060547808,
+     "road_lerf": -0.0008115506172180487,
+     "deletion": -0.018414395385318305,
+     "insertion": -0.025298593766173938
+    },
+    "gap_diff": 0.001571185588836732,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9364554643630981,
+     "road_lerf": 0.9708909034729004,
+     "deletion": 0.8267029788759019,
+     "insertion": 0.43021625280671366
+    },
+    "null_mean": {
+     "road_morf": 0.9518178129196168,
+     "road_lerf": 0.9687252187728882,
+     "deletion": 0.901814983950721,
+     "insertion": 0.37130532625456797
+    },
+    "diff": {
+     "road_morf": -0.015362348556518635,
+     "road_lerf": 0.002165684700012216,
+     "deletion": -0.07511200507481908,
+     "insertion": 0.05891092655214569
+    },
+    "gap_diff": 0.01752803325653085,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.28072533685481177,
+     "road_lerf": 0.9810163855552674,
+     "deletion": 0.48926052037212586,
+     "insertion": 0.40538297545734125
+    },
+    "null_mean": {
+     "road_morf": 0.6859917032718658,
+     "road_lerf": 0.9847378897666932,
+     "deletion": 0.6706293326285151,
+     "insertion": 0.4202941132844183
+    },
+    "diff": {
+     "road_morf": -0.405266366417054,
+     "road_lerf": -0.003721504211425808,
+     "deletion": -0.18136881225638923,
+     "insertion": -0.014911137827077037
+    },
+    "gap_diff": 0.4015448622056282,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9744617223739624,
+     "road_lerf": 0.9754528284072876
+    },
+    "null_mean": {
+     "road_morf": 0.975714430809021,
+     "road_lerf": 0.9750308775901795
+    },
+    "diff": {
+     "road_morf": -0.001252708435058536,
+     "road_lerf": 0.0004219508171081632
+    },
+    "gap_diff": 0.0016746592521666992,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.20633885462088478,
+     "road_lerf": 0.9837643146514893
+    },
+    "null_mean": {
+     "road_morf": 0.3603912932058403,
+     "road_lerf": 0.9847115325927736
+    },
+    "diff": {
+     "road_morf": -0.15405243858495551,
+     "road_lerf": -0.000947217941284273
+    },
+    "gap_diff": 0.15310522064367124,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.19561463039607715,
+     "road_lerf": 0.9838378429412842
+    },
+    "null_mean": {
+     "road_morf": 0.2713568163276068,
+     "road_lerf": 0.9851979541778564
+    },
+    "diff": {
+     "road_morf": -0.07574218593152962,
+     "road_lerf": -0.0013601112365722035
+    },
+    "gap_diff": 0.07438207469495742,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.27966722697019575,
+     "road_lerf": 0.9840459108352662
+    },
+    "null_mean": {
+     "road_morf": 0.3356341709941625,
+     "road_lerf": 0.9854304480552672
+    },
+    "diff": {
+     "road_morf": -0.055966944023966736,
+     "road_lerf": -0.001384537220001092
+    },
+    "gap_diff": 0.054582406803965644,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.8506794095039367,
+     "road_lerf": 0.9772968769073487
+    },
+    "null_mean": {
+     "road_morf": 0.893037691116333,
+     "road_lerf": 0.9833042025566101
+    },
+    "diff": {
+     "road_morf": -0.0423582816123963,
+     "road_lerf": -0.00600732564926143
+    },
+    "gap_diff": 0.03635095596313487,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9402552366256713,
+     "road_lerf": 0.9147656440734864
+    },
+    "null_mean": {
+     "road_morf": 0.960067744255066,
+     "road_lerf": 0.9488298296928406
+    },
+    "diff": {
+     "road_morf": -0.019812507629394682,
+     "road_lerf": -0.034064185619354204
+    },
+    "gap_diff": -0.014251677989959521,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.954739224910736,
+     "road_lerf": 0.9336918473243714
+    },
+    "null_mean": {
+     "road_morf": 0.961616678237915,
+     "road_lerf": 0.9541746354103088
+    },
+    "diff": {
+     "road_morf": -0.006877453327178928,
+     "road_lerf": -0.020482788085937398
+    },
+    "gap_diff": -0.01360533475875847,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9769319891929626,
+     "road_lerf": 0.32349815944180593
+    },
+    "null_mean": {
+     "road_morf": 0.9839750289916992,
+     "road_lerf": 0.792856285572052
+    },
+    "diff": {
+     "road_morf": -0.00704303979873655,
+     "road_lerf": -0.4693581261302461
+    },
+    "gap_diff": -0.46231508633150953,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.23149572947299796,
+     "road_lerf": 0.9839627623558045,
+     "deletion": 0.5053245110139721,
+     "insertion": 0.4237458374769196
+    },
+    "null_mean": {
+     "road_morf": 0.23105970652370567,
+     "road_lerf": 0.9836932587623595,
+     "deletion": 0.5115610097631167,
+     "insertion": 0.4229333890816074
+    },
+    "diff": {
+     "road_morf": 0.0004360229492922918,
+     "road_lerf": 0.0002695035934450196,
+     "deletion": -0.006236498749144559,
+     "insertion": 0.000812448395312193
+    },
+    "gap_diff": -0.00016651935584727218,
+    "beats_all_nulls_gap": false
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9755667686462403,
+     "road_lerf": 0.9740636944770813,
+     "deletion": 0.9661262962553236,
+     "insertion": 0.2574398124242433
+    },
+    "null_mean": {
+     "road_morf": 0.9749375891685486,
+     "road_lerf": 0.9751372170448303,
+     "deletion": 0.9654403818978204,
+     "insertion": 0.26377812049934296
+    },
+    "diff": {
+     "road_morf": 0.0006291794776916992,
+     "road_lerf": -0.0010735225677489524,
+     "deletion": 0.0006859143575032034,
+     "insertion": -0.006338308075099663
+    },
+    "gap_diff": -0.0017027020454406516,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0038_pancreas": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.08765699819359245,
+     "road_lerf": 0.9129348635673523,
+     "deletion": 0.004237375895270016,
+     "insertion": 0.3531341536177529
+    },
+    "null_mean": {
+     "road_morf": 0.09881738707423209,
+     "road_lerf": 0.9280888414382934,
+     "deletion": 0.0005734034284061124,
+     "insertion": 0.2834036753570447
+    },
+    "diff": {
+     "road_morf": -0.011160388880639638,
+     "road_lerf": -0.015153977870941082,
+     "deletion": 0.0036639724668639036,
+     "insertion": 0.06973047826070822
+    },
+    "gap_diff": -0.003993588990301444,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.004555998038943741,
+     "road_lerf": 0.9274614095687866,
+     "deletion": 0.10022133502390004,
+     "insertion": 0.3903961912068017
+    },
+    "null_mean": {
+     "road_morf": 0.008749585297318271,
+     "road_lerf": 0.9322872519493103,
+     "deletion": 0.047950345555298875,
+     "insertion": 0.2978849467304018
+    },
+    "diff": {
+     "road_morf": -0.0041935872583745305,
+     "road_lerf": -0.004825842380523637,
+     "deletion": 0.05227098946860117,
+     "insertion": 0.09251124447639991
+    },
+    "gap_diff": -0.0006322551221491068,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.0846476790425687,
+     "road_lerf": 0.9269970417022705,
+     "deletion": 0.026025979072158176,
+     "insertion": 0.4116570618797051
+    },
+    "null_mean": {
+     "road_morf": 0.04459987724610055,
+     "road_lerf": 0.9327893948554993,
+     "deletion": 0.001095738836173438,
+     "insertion": 0.2373574020132528
+    },
+    "diff": {
+     "road_morf": 0.04004780179646815,
+     "road_lerf": -0.005792353153228791,
+     "deletion": 0.024930240235984738,
+     "insertion": 0.17429965986645227
+    },
+    "gap_diff": -0.04584015494969694,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.18420515149555694,
+     "road_lerf": 0.930228590965271,
+     "deletion": 0.003213558906542819,
+     "insertion": 0.41810560521359247
+    },
+    "null_mean": {
+     "road_morf": 0.06665134059085895,
+     "road_lerf": 0.9314477324485779,
+     "deletion": 0.0005308333422118017,
+     "insertion": 0.23977038909275156
+    },
+    "diff": {
+     "road_morf": 0.11755381090469799,
+     "road_lerf": -0.0012191414833069292,
+     "deletion": 0.002682725564331017,
+     "insertion": 0.1783352161208409
+    },
+    "gap_diff": -0.11877295238800492,
+    "beats_all_nulls_gap": false
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.08715093284845352,
+     "road_lerf": 0.9321502566337585,
+     "deletion": 0.002494487471055752,
+     "insertion": 0.39335016409557366
+    },
+    "null_mean": {
+     "road_morf": 0.1194522535800934,
+     "road_lerf": 0.9174710345268249,
+     "deletion": 0.0006646006503059551,
+     "insertion": 0.0867695345039021
+    },
+    "diff": {
+     "road_morf": -0.03230132073163988,
+     "road_lerf": 0.01467922210693362,
+     "deletion": 0.0018298868207497967,
+     "insertion": 0.30658062959167154
+    },
+    "gap_diff": 0.0469805428385735,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.6747020602226257,
+     "road_lerf": 0.896500313282013,
+     "deletion": 0.5095085468557146,
+     "insertion": 0.5244179944404297
+    },
+    "null_mean": {
+     "road_morf": 0.8271208810806273,
+     "road_lerf": 0.8305002284049987,
+     "deletion": 0.6695908361011083,
+     "insertion": 0.2297733801667882
+    },
+    "diff": {
+     "road_morf": -0.15241882085800162,
+     "road_lerf": 0.06600008487701425,
+     "deletion": -0.1600822892453937,
+     "insertion": 0.2946446142736415
+    },
+    "gap_diff": 0.21841890573501588,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.4233104169368744,
+     "road_lerf": 0.9547504305839538,
+     "deletion": 0.10771533582980435,
+     "insertion": 0.42038955456684096
+    },
+    "null_mean": {
+     "road_morf": 0.7412237191200256,
+     "road_lerf": 0.8706191968917846,
+     "deletion": 0.22277546289066477,
+     "insertion": 0.21874666176178068
+    },
+    "diff": {
+     "road_morf": -0.3179133021831512,
+     "road_lerf": 0.08413123369216924,
+     "deletion": -0.11506012706086043,
+     "insertion": 0.2016428928050603
+    },
+    "gap_diff": 0.40204453587532046,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.010275462665595115,
+     "road_lerf": 0.9350118994712829,
+     "deletion": 0.15237934925405877,
+     "insertion": 0.3078034437365002
+    },
+    "null_mean": {
+     "road_morf": 0.18023896008729934,
+     "road_lerf": 0.9135299277305602,
+     "deletion": 0.12142549297502633,
+     "insertion": 0.2548493025690314
+    },
+    "diff": {
+     "road_morf": -0.16996349742170422,
+     "road_lerf": 0.02148197174072275,
+     "deletion": 0.030953856279032438,
+     "insertion": 0.05295414116746883
+    },
+    "gap_diff": 0.19144546916242697,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9146881818771362,
+     "road_lerf": 0.763244578242302
+    },
+    "null_mean": {
+     "road_morf": 0.9293511223793031,
+     "road_lerf": 0.7375599777698516
+    },
+    "diff": {
+     "road_morf": -0.014662940502166877,
+     "road_lerf": 0.02568460047245036
+    },
+    "gap_diff": 0.040347540974617235,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.0011077376033063462,
+     "road_lerf": 0.9300355076789856
+    },
+    "null_mean": {
+     "road_morf": 0.006718407687719308,
+     "road_lerf": 0.9335461688041686
+    },
+    "diff": {
+     "road_morf": -0.005610670084412962,
+     "road_lerf": -0.0035106611251830566
+    },
+    "gap_diff": 0.002100008959229905,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.0020742290374415164,
+     "road_lerf": 0.9287235379219055
+    },
+    "null_mean": {
+     "road_morf": 0.004500169319461729,
+     "road_lerf": 0.9294231414794922
+    },
+    "diff": {
+     "road_morf": -0.0024259402820202124,
+     "road_lerf": -0.0006996035575866921
+    },
+    "gap_diff": 0.0017263367244335203,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.2647856831550598,
+     "road_lerf": 0.9262344598770141
+    },
+    "null_mean": {
+     "road_morf": 0.08264565691351891,
+     "road_lerf": 0.917702932357788
+    },
+    "diff": {
+     "road_morf": 0.18214002624154088,
+     "road_lerf": 0.008531527519226145
+    },
+    "gap_diff": -0.17360849872231474,
+    "beats_all_nulls_gap": false
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.1605459861457348,
+     "road_lerf": 0.917700719833374
+    },
+    "null_mean": {
+     "road_morf": 0.11528541028499603,
+     "road_lerf": 0.9136036276817322
+    },
+    "diff": {
+     "road_morf": 0.045260575860738755,
+     "road_lerf": 0.004097092151641779
+    },
+    "gap_diff": -0.041163483709096976,
+    "beats_all_nulls_gap": false
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.7978943586349487,
+     "road_lerf": 0.71511470079422
+    },
+    "null_mean": {
+     "road_morf": 0.8064601373672484,
+     "road_lerf": 0.8314637875556947
+    },
+    "diff": {
+     "road_morf": -0.00856577873229969,
+     "road_lerf": -0.11634908676147471
+    },
+    "gap_diff": -0.10778330802917502,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.8418990015983582,
+     "road_lerf": 0.739398205280304
+    },
+    "null_mean": {
+     "road_morf": 0.8259920263290406,
+     "road_lerf": 0.7947759056091308
+    },
+    "diff": {
+     "road_morf": 0.015906975269317614,
+     "road_lerf": -0.05537770032882683
+    },
+    "gap_diff": -0.07128467559814444,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.8107259392738342,
+     "road_lerf": 0.07827183008193969
+    },
+    "null_mean": {
+     "road_morf": 0.9007192707061767,
+     "road_lerf": 0.41470168113708505
+    },
+    "diff": {
+     "road_morf": -0.08999333143234256,
+     "road_lerf": -0.33642985105514533
+    },
+    "gap_diff": -0.24643651962280277,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.002529993480215472,
+     "road_lerf": 0.9308940410614014,
+     "deletion": 0.001490516836803318,
+     "insertion": 0.3857063270277447
+    },
+    "null_mean": {
+     "road_morf": 0.0025785674379666867,
+     "road_lerf": 0.9314308023452759,
+     "deletion": 0.0006008632492730652,
+     "insertion": 0.38634026216136086
+    },
+    "diff": {
+     "road_morf": -4.8573957751214814e-05,
+     "road_lerf": -0.0005367612838744762,
+     "deletion": 0.0008896535875302528,
+     "insertion": -0.0006339351336161481
+    },
+    "gap_diff": -0.0004881873261232614,
+    "beats_all_nulls_gap": false
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.8660467863082886,
+     "road_lerf": 0.8905397772789001,
+     "deletion": 0.8471377624405755,
+     "insertion": 0.12438207518674702
+    },
+    "null_mean": {
+     "road_morf": 0.8921177625656128,
+     "road_lerf": 0.8870125770568847,
+     "deletion": 0.8625599331325955,
+     "insertion": 0.1333451056451448
+    },
+    "diff": {
+     "road_morf": -0.02607097625732424,
+     "road_lerf": 0.0035272002220153587,
+     "deletion": -0.01542217069202001,
+     "insertion": -0.008963030458397775
+    },
+    "gap_diff": 0.0295981764793396,
+    "beats_all_nulls_gap": true
+   }
+  }
+ },
+ "s0040_liver": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.1615629080779631,
+     "road_lerf": 0.9852011322975158,
+     "deletion": 0.43223897351829993,
+     "insertion": 0.4233811100380889
+    },
+    "null_mean": {
+     "road_morf": 0.254556592758745,
+     "road_lerf": 0.9854215669631957,
+     "deletion": 0.403382922295067,
+     "insertion": 0.4170473655084582
+    },
+    "diff": {
+     "road_morf": -0.09299368468078187,
+     "road_lerf": -0.00022043466567989167,
+     "deletion": 0.028856051223232926,
+     "insertion": 0.006333744529630703
+    },
+    "gap_diff": 0.09277325001510198,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.2695856352151452,
+     "road_lerf": 0.9856387853622437,
+     "deletion": 0.5994269271476681,
+     "insertion": 0.41512051499243147
+    },
+    "null_mean": {
+     "road_morf": 0.5116112488880754,
+     "road_lerf": 0.9853025794029235,
+     "deletion": 0.5537267368700769,
+     "insertion": 0.3159061553883332
+    },
+    "diff": {
+     "road_morf": -0.24202561367293018,
+     "road_lerf": 0.0003362059593201572,
+     "deletion": 0.0457001902775912,
+     "insertion": 0.09921435960409825
+    },
+    "gap_diff": 0.24236181963225034,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.2296390240326533,
+     "road_lerf": 0.9853209733963013,
+     "deletion": 0.5221618470192576,
+     "insertion": 0.4316983289979525
+    },
+    "null_mean": {
+     "road_morf": 0.31938827952370047,
+     "road_lerf": 0.9853883075714112,
+     "deletion": 0.5198474112070268,
+     "insertion": 0.32529974940650963
+    },
+    "diff": {
+     "road_morf": -0.08974925549104718,
+     "road_lerf": -6.733417510984552e-05,
+     "deletion": 0.002314435812230786,
+     "insertion": 0.10639857959144289
+    },
+    "gap_diff": 0.08968192131593733,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.21729835181486123,
+     "road_lerf": 0.9854971408843994,
+     "deletion": 0.5071986350748274,
+     "insertion": 0.4311717881102174
+    },
+    "null_mean": {
+     "road_morf": 0.27838777892291544,
+     "road_lerf": 0.9854919385910034,
+     "deletion": 0.5086804835953647,
+     "insertion": 0.3276966182722335
+    },
+    "diff": {
+     "road_morf": -0.061089427108054206,
+     "road_lerf": 5.202293396067148e-06,
+     "deletion": -0.0014818485205372323,
+     "insertion": 0.10347516983798388
+    },
+    "gap_diff": 0.06109462940145027,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.287067848443985,
+     "road_lerf": 0.9860890626907348,
+     "deletion": 0.431504014465544,
+     "insertion": 0.429248286738738
+    },
+    "null_mean": {
+     "road_morf": 0.2900417846441269,
+     "road_lerf": 0.9863352131843568,
+     "deletion": 0.4839402612298727,
+     "insertion": 0.3530367579726038
+    },
+    "diff": {
+     "road_morf": -0.0029739362001419134,
+     "road_lerf": -0.00024615049362197716,
+     "deletion": -0.05243624676432873,
+     "insertion": 0.07621152876613418
+    },
+    "gap_diff": 0.0027277857065199362,
+    "beats_all_nulls_gap": false
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9617834210395813,
+     "road_lerf": 0.9702086091041565,
+     "deletion": 0.9139950407875909,
+     "insertion": 0.474260208675779
+    },
+    "null_mean": {
+     "road_morf": 0.9639533734321594,
+     "road_lerf": 0.969798653125763,
+     "deletion": 0.9407933672269186,
+     "insertion": 0.5478369172547531
+    },
+    "diff": {
+     "road_morf": -0.0021699523925781117,
+     "road_lerf": 0.00040995597839355025,
+     "deletion": -0.02679832643932778,
+     "insertion": -0.07357670857897414
+    },
+    "gap_diff": 0.002579908370971662,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9367396235466003,
+     "road_lerf": 0.9809945225715637,
+     "deletion": 0.43752414070897633,
+     "insertion": 0.50149074342059
+    },
+    "null_mean": {
+     "road_morf": 0.9517342257499696,
+     "road_lerf": 0.9774129056930543,
+     "deletion": 0.9275785737567478,
+     "insertion": 0.4246777929012745
+    },
+    "diff": {
+     "road_morf": -0.014994602203369234,
+     "road_lerf": 0.0035816168785094415,
+     "deletion": -0.49005443304777146,
+     "insertion": 0.07681295051931547
+    },
+    "gap_diff": 0.018576219081878675,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.2712104292586446,
+     "road_lerf": 0.9828100681304932,
+     "deletion": 0.4867406770483487,
+     "insertion": 0.4150723440367726
+    },
+    "null_mean": {
+     "road_morf": 0.68245867729187,
+     "road_lerf": 0.9852411556243897,
+     "deletion": 0.6180801063776016,
+     "insertion": 0.41713549552850304
+    },
+    "diff": {
+     "road_morf": -0.41124824803322546,
+     "road_lerf": -0.0024310874938965332,
+     "deletion": -0.13133942932925285,
+     "insertion": -0.0020631514917304195
+    },
+    "gap_diff": 0.4088171605393289,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9775137424468994,
+     "road_lerf": 0.9765425443649292
+    },
+    "null_mean": {
+     "road_morf": 0.9768289732933045,
+     "road_lerf": 0.9767500638961792
+    },
+    "diff": {
+     "road_morf": 0.000684769153594833,
+     "road_lerf": -0.00020751953125008882
+    },
+    "gap_diff": -0.0008922886848449219,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.1825782143547699,
+     "road_lerf": 0.9852461457252503
+    },
+    "null_mean": {
+     "road_morf": 0.3369525693892496,
+     "road_lerf": 0.9849485993385315
+    },
+    "diff": {
+     "road_morf": -0.15437435503447972,
+     "road_lerf": 0.00029754638671875
+    },
+    "gap_diff": 0.15467190142119847,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.16732610347847976,
+     "road_lerf": 0.9849167823791504
+    },
+    "null_mean": {
+     "road_morf": 0.2479981578909792,
+     "road_lerf": 0.9852499938011171
+    },
+    "diff": {
+     "road_morf": -0.08067205441249944,
+     "road_lerf": -0.00033321142196673925
+    },
+    "gap_diff": 0.0803388429905327,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.2200655496739273,
+     "road_lerf": 0.9849262475967407
+    },
+    "null_mean": {
+     "road_morf": 0.2777494580298662,
+     "road_lerf": 0.9853911304473877
+    },
+    "diff": {
+     "road_morf": -0.05768390835593892,
+     "road_lerf": -0.00046488285064694157
+    },
+    "gap_diff": 0.05721902550529198,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.8430388689041137,
+     "road_lerf": 0.976021671295166
+    },
+    "null_mean": {
+     "road_morf": 0.9147333121299743,
+     "road_lerf": 0.9832232999801637
+    },
+    "diff": {
+     "road_morf": -0.0716944432258606,
+     "road_lerf": -0.00720162868499763
+    },
+    "gap_diff": 0.06449281454086297,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9613865613937378,
+     "road_lerf": 0.9250244140625
+    },
+    "null_mean": {
+     "road_morf": 0.9668008828163147,
+     "road_lerf": 0.9558684086799621
+    },
+    "diff": {
+     "road_morf": -0.005414321422576918,
+     "road_lerf": -0.030843994617462123
+    },
+    "gap_diff": -0.025429673194885205,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9541425943374634,
+     "road_lerf": 0.9535211324691772
+    },
+    "null_mean": {
+     "road_morf": 0.9655171656608582,
+     "road_lerf": 0.9650791096687316
+    },
+    "diff": {
+     "road_morf": -0.011374571323394811,
+     "road_lerf": -0.011557977199554315
+    },
+    "gap_diff": -0.00018340587615950366,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9808800458908081,
+     "road_lerf": 0.30768807623535394
+    },
+    "null_mean": {
+     "road_morf": 0.9839976358413697,
+     "road_lerf": 0.864732904434204
+    },
+    "diff": {
+     "road_morf": -0.00311758995056155,
+     "road_lerf": -0.55704482819885
+    },
+    "gap_diff": -0.5539272382482885,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.2154427691704778,
+     "road_lerf": 0.9856413841247559,
+     "deletion": 0.46503831655067684,
+     "insertion": 0.42678618431162385
+    },
+    "null_mean": {
+     "road_morf": 0.21888257703954986,
+     "road_lerf": 0.985148091316223,
+     "deletion": 0.4777656923703125,
+     "insertion": 0.42681367662272385
+    },
+    "diff": {
+     "road_morf": -0.0034398078690720535,
+     "road_lerf": 0.0004932928085328303,
+     "deletion": -0.012727375819635678,
+     "insertion": -2.7492311099996947e-05
+    },
+    "gap_diff": 0.003933100677604884,
+    "beats_all_nulls_gap": true
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9754415631294251,
+     "road_lerf": 0.9772717952728271,
+     "deletion": 0.9728415608406067,
+     "insertion": 0.2827380917882386
+    },
+    "null_mean": {
+     "road_morf": 0.9761619806289673,
+     "road_lerf": 0.976789333820343,
+     "deletion": 0.9730145851771036,
+     "insertion": 0.2746713358343794
+    },
+    "diff": {
+     "road_morf": -0.0007204174995422141,
+     "road_lerf": 0.00048246145248409533,
+     "deletion": -0.00017302433649690752,
+     "insertion": 0.008066755953859195
+    },
+    "gap_diff": 0.0012028789520263095,
+    "beats_all_nulls_gap": true
+   }
+  }
+ },
+ "s0040_pancreas": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.10884546563104755,
+     "road_lerf": 0.9423750281333924,
+     "deletion": 0.005715707632307875,
+     "insertion": 0.40807859765203347
+    },
+    "null_mean": {
+     "road_morf": 0.23946650024503469,
+     "road_lerf": 0.9483706951141357,
+     "deletion": 0.0022029907722250996,
+     "insertion": 0.3629218856493632
+    },
+    "diff": {
+     "road_morf": -0.13062103461398714,
+     "road_lerf": -0.005995666980743386,
+     "deletion": 0.0035127168600827753,
+     "insertion": 0.045156712002670296
+    },
+    "gap_diff": 0.12462536763324375,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.03583492892842184,
+     "road_lerf": 0.9489132046699524,
+     "deletion": 0.11987580338630248,
+     "insertion": 0.41302761601077187
+    },
+    "null_mean": {
+     "road_morf": 0.09554354414730527,
+     "road_lerf": 0.9481366300582886,
+     "deletion": 0.058844435437728736,
+     "insertion": 0.26210173216737304
+    },
+    "diff": {
+     "road_morf": -0.05970861521888343,
+     "road_lerf": 0.000776574611663805,
+     "deletion": 0.06103136794857374,
+     "insertion": 0.15092588384339883
+    },
+    "gap_diff": 0.06048518983054724,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.1240433486175476,
+     "road_lerf": 0.9464290857315063,
+     "deletion": 0.022283401854437994,
+     "insertion": 0.43931006060706246
+    },
+    "null_mean": {
+     "road_morf": 0.21715891501499668,
+     "road_lerf": 0.9483410906791686,
+     "deletion": 0.0026474465808612063,
+     "insertion": 0.2530015728033725
+    },
+    "diff": {
+     "road_morf": -0.09311556639744908,
+     "road_lerf": -0.0019120049476623047,
+     "deletion": 0.019635955273576786,
+     "insertion": 0.18630848780368997
+    },
+    "gap_diff": 0.09120356144978678,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.23388778776537283,
+     "road_lerf": 0.9486006498336792,
+     "deletion": 0.010849711893505705,
+     "insertion": 0.42899392710791695
+    },
+    "null_mean": {
+     "road_morf": 0.3134654510243014,
+     "road_lerf": 0.9486631226539612,
+     "deletion": 0.0023187108520315762,
+     "insertion": 0.24934591201729037
+    },
+    "diff": {
+     "road_morf": -0.07957766325892857,
+     "road_lerf": -6.24728202820446e-05,
+     "deletion": 0.00853100104147413,
+     "insertion": 0.17964801509062658
+    },
+    "gap_diff": 0.07951519043864652,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.43862520456314086,
+     "road_lerf": 0.947930908203125,
+     "deletion": 0.01573163325841229,
+     "insertion": 0.29237837592760724
+    },
+    "null_mean": {
+     "road_morf": 0.5404718196392059,
+     "road_lerf": 0.9456476521492003,
+     "deletion": 0.0024055083956587473,
+     "insertion": 0.09194808805589497
+    },
+    "diff": {
+     "road_morf": -0.10184661507606502,
+     "road_lerf": 0.002283256053924654,
+     "deletion": 0.013326124862753542,
+     "insertion": 0.20043028787171227
+    },
+    "gap_diff": 0.10412987112998967,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.7505162000656128,
+     "road_lerf": 0.9008140802383423,
+     "deletion": 0.7688739432228936,
+     "insertion": 0.35316869926949346
+    },
+    "null_mean": {
+     "road_morf": 0.8457582139968871,
+     "road_lerf": 0.8488112020492553,
+     "deletion": 0.8499191403388977,
+     "insertion": 0.19409006630538903
+    },
+    "diff": {
+     "road_morf": -0.0952420139312743,
+     "road_lerf": 0.052002878189087,
+     "deletion": -0.08104519711600411,
+     "insertion": 0.15907863296410443
+    },
+    "gap_diff": 0.1472448921203613,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.431527179479599,
+     "road_lerf": 0.9507163047790528,
+     "deletion": 0.06261864427425382,
+     "insertion": 0.4040374524063534
+    },
+    "null_mean": {
+     "road_morf": 0.6800581264495851,
+     "road_lerf": 0.8880662274360656,
+     "deletion": 0.1467244996999701,
+     "insertion": 0.2015939278321134
+    },
+    "diff": {
+     "road_morf": -0.24853094696998607,
+     "road_lerf": 0.06265007734298722,
+     "deletion": -0.08410585542571627,
+     "insertion": 0.20244352457424
+    },
+    "gap_diff": 0.3111810243129733,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.057172918890137224,
+     "road_lerf": 0.939121687412262,
+     "deletion": 0.20871905296393026,
+     "insertion": 0.34073366390334237
+    },
+    "null_mean": {
+     "road_morf": 0.3341101431846619,
+     "road_lerf": 0.9430387568473815,
+     "deletion": 0.20013570550649637,
+     "insertion": 0.3066272450817956
+    },
+    "diff": {
+     "road_morf": -0.2769372242945247,
+     "road_lerf": -0.003917069435119491,
+     "deletion": 0.008583347457433887,
+     "insertion": 0.03410641882154675
+    },
+    "gap_diff": 0.27302015485940523,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9480526328086853,
+     "road_lerf": 0.728212232887745
+    },
+    "null_mean": {
+     "road_morf": 0.9495432114601134,
+     "road_lerf": 0.7402012005448342
+    },
+    "diff": {
+     "road_morf": -0.0014905786514280983,
+     "road_lerf": -0.011988967657089233
+    },
+    "gap_diff": -0.010498389005661135,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.04289877976741045,
+     "road_lerf": 0.9523244857788086
+    },
+    "null_mean": {
+     "road_morf": 0.05146798659479529,
+     "road_lerf": 0.9481773734092712
+    },
+    "diff": {
+     "road_morf": -0.008569206827384837,
+     "road_lerf": 0.0041471123695373535
+    },
+    "gap_diff": 0.01271631919692219,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.04125940706946431,
+     "road_lerf": 0.952478563785553
+    },
+    "null_mean": {
+     "road_morf": 0.04276855007776004,
+     "road_lerf": 0.9479240179061892
+    },
+    "diff": {
+     "road_morf": -0.0015091430082957297,
+     "road_lerf": 0.004554545879363769
+    },
+    "gap_diff": 0.006063688887659499,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.547495299577713,
+     "road_lerf": 0.9432905554771424
+    },
+    "null_mean": {
+     "road_morf": 0.6229524946212768,
+     "road_lerf": 0.9426863622665405
+    },
+    "diff": {
+     "road_morf": -0.07545719504356374,
+     "road_lerf": 0.0006041932106018999
+    },
+    "gap_diff": 0.07606138825416564,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.5414909482002258,
+     "road_lerf": 0.9399112105369568
+    },
+    "null_mean": {
+     "road_morf": 0.6110500836372376,
+     "road_lerf": 0.9375638818740845
+    },
+    "diff": {
+     "road_morf": -0.06955913543701175,
+     "road_lerf": 0.00234732866287235
+    },
+    "gap_diff": 0.0719064640998841,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.8091870069503784,
+     "road_lerf": 0.8131972908973694
+    },
+    "null_mean": {
+     "road_morf": 0.7962305259704591,
+     "road_lerf": 0.8531078076362609
+    },
+    "diff": {
+     "road_morf": 0.012956480979919305,
+     "road_lerf": -0.039910516738891566
+    },
+    "gap_diff": -0.05286699771881087,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.811643636226654,
+     "road_lerf": 0.786726975440979
+    },
+    "null_mean": {
+     "road_morf": 0.8036438632011415,
+     "road_lerf": 0.8037273836135863
+    },
+    "diff": {
+     "road_morf": 0.00799977302551258,
+     "road_lerf": -0.017000408172607284
+    },
+    "gap_diff": -0.025000181198119864,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.8062314629554749,
+     "road_lerf": 0.4344839036464691
+    },
+    "null_mean": {
+     "road_morf": 0.9074889922142029,
+     "road_lerf": 0.5679409122467041
+    },
+    "diff": {
+     "road_morf": -0.101257529258728,
+     "road_lerf": -0.13345700860023496
+    },
+    "gap_diff": -0.032199479341506965,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.037011146029915246,
+     "road_lerf": 0.9494820475578308,
+     "deletion": 0.004135131091307631,
+     "insertion": 0.3939405745930142
+    },
+    "null_mean": {
+     "road_morf": 0.03873590840132961,
+     "road_lerf": 0.9498629856109618,
+     "deletion": 0.00405602352143577,
+     "insertion": 0.3957663271162245
+    },
+    "diff": {
+     "road_morf": -0.0017247623714143623,
+     "road_lerf": -0.00038093805313099693,
+     "deletion": 7.910756987186077e-05,
+     "insertion": -0.0018257525232103222
+    },
+    "gap_diff": 0.0013438243182833653,
+    "beats_all_nulls_gap": false
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.911733865737915,
+     "road_lerf": 0.9094387650489807,
+     "deletion": 0.8842644029193454,
+     "insertion": 0.10157751179768071
+    },
+    "null_mean": {
+     "road_morf": 0.9090806102752685,
+     "road_lerf": 0.9106526231765747,
+     "deletion": 0.897049519750807,
+     "insertion": 0.09272556415869418
+    },
+    "diff": {
+     "road_morf": 0.0026532554626464977,
+     "road_lerf": -0.001213858127594003,
+     "deletion": -0.012785116831461663,
+     "insertion": 0.00885194763898653
+    },
+    "gap_diff": -0.0038671135902405007,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0119_liver": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.18669055250370242,
+     "road_lerf": 0.9844716668128968,
+     "deletion": 0.4781412462377198,
+     "insertion": 0.3861475321987561
+    },
+    "null_mean": {
+     "road_morf": 0.29424468077719207,
+     "road_lerf": 0.9852852153778076,
+     "deletion": 0.49068962368700236,
+     "insertion": 0.3757812023197341
+    },
+    "diff": {
+     "road_morf": -0.10755412827348965,
+     "road_lerf": -0.0008135485649107821,
+     "deletion": -0.012548377449282555,
+     "insertion": 0.010366329879021974
+    },
+    "gap_diff": 0.10674057970857886,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.4139369796966531,
+     "road_lerf": 0.9851343512535096,
+     "deletion": 0.6189574919860914,
+     "insertion": 0.4014711578692556
+    },
+    "null_mean": {
+     "road_morf": 0.6764536185562611,
+     "road_lerf": 0.9852805376052857,
+     "deletion": 0.676530989104261,
+     "insertion": 0.32050313084742166
+    },
+    "diff": {
+     "road_morf": -0.26251663885960796,
+     "road_lerf": -0.00014618635177610084,
+     "deletion": -0.057573497118169614,
+     "insertion": 0.08096802702183392
+    },
+    "gap_diff": 0.26237045250783186,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.2821303770066822,
+     "road_lerf": 0.9848222970962525,
+     "deletion": 0.5387804758890221,
+     "insertion": 0.3605241146359718
+    },
+    "null_mean": {
+     "road_morf": 0.4605625170469284,
+     "road_lerf": 0.985330216884613,
+     "deletion": 0.6150047087007099,
+     "insertion": 0.32210563991594227
+    },
+    "diff": {
+     "road_morf": -0.1784321400402462,
+     "road_lerf": -0.0005079197883605113,
+     "deletion": -0.07622423281168778,
+     "insertion": 0.038418474720029516
+    },
+    "gap_diff": 0.1779242202518857,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.2643701680832372,
+     "road_lerf": 0.985136604309082,
+     "deletion": 0.5175040798882643,
+     "insertion": 0.3728682928741249
+    },
+    "null_mean": {
+     "road_morf": 0.32350242912769317,
+     "road_lerf": 0.9853008580207824,
+     "deletion": 0.5960986696597603,
+     "insertion": 0.3241801239550843
+    },
+    "diff": {
+     "road_morf": -0.05913226104445596,
+     "road_lerf": -0.0001642537117003684,
+     "deletion": -0.07859458977149603,
+     "insertion": 0.0486881689190406
+    },
+    "gap_diff": 0.05896800733275559,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3183498397469521,
+     "road_lerf": 0.9856407284736634,
+     "deletion": 0.49383648443553185,
+     "insertion": 0.34944442080721466
+    },
+    "null_mean": {
+     "road_morf": 0.3335452622175217,
+     "road_lerf": 0.986112244129181,
+     "deletion": 0.5704953364200062,
+     "insertion": 0.3817529678345577
+    },
+    "diff": {
+     "road_morf": -0.015195422470569597,
+     "road_lerf": -0.0004715156555176181,
+     "deletion": -0.07665885198447431,
+     "insertion": -0.03230854702734304
+    },
+    "gap_diff": 0.01472390681505198,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9655464053153991,
+     "road_lerf": 0.9724943399429321,
+     "deletion": 0.9540810187657675,
+     "insertion": 0.5512010694338064
+    },
+    "null_mean": {
+     "road_morf": 0.9664871549606323,
+     "road_lerf": 0.9704829287528991,
+     "deletion": 0.9602633860376144,
+     "insertion": 0.5802172073703703
+    },
+    "diff": {
+     "road_morf": -0.0009407496452331632,
+     "road_lerf": 0.002011411190033008,
+     "deletion": -0.006182367271846956,
+     "insertion": -0.02901613793656388
+    },
+    "gap_diff": 0.002952160835266171,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9509584665298462,
+     "road_lerf": 0.9752597332000732,
+     "deletion": 0.8189224799474081,
+     "insertion": 0.4882228201747034
+    },
+    "null_mean": {
+     "road_morf": 0.9576760601997376,
+     "road_lerf": 0.9733754086494445,
+     "deletion": 0.9484015319082474,
+     "insertion": 0.41939267347265624
+    },
+    "diff": {
+     "road_morf": -0.006717593669891442,
+     "road_lerf": 0.001884324550628702,
+     "deletion": -0.1294790519608393,
+     "insertion": 0.06883014670204718
+    },
+    "gap_diff": 0.008601918220520144,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.3847164124250412,
+     "road_lerf": 0.9791399598121643,
+     "deletion": 0.5152028155409627,
+     "insertion": 0.3956141911517801
+    },
+    "null_mean": {
+     "road_morf": 0.7943624138832093,
+     "road_lerf": 0.9839790296554567,
+     "deletion": 0.7463549610641268,
+     "insertion": 0.40490439922713917
+    },
+    "diff": {
+     "road_morf": -0.4096460014581681,
+     "road_lerf": -0.0048390698432924095,
+     "deletion": -0.2311521455231641,
+     "insertion": -0.009290208075359074
+    },
+    "gap_diff": 0.4048069316148757,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9774941086769104,
+     "road_lerf": 0.9759307622909545
+    },
+    "null_mean": {
+     "road_morf": 0.9769749069213868,
+     "road_lerf": 0.9771071648597717
+    },
+    "diff": {
+     "road_morf": 0.0005192017555236683,
+     "road_lerf": -0.0011764025688171253
+    },
+    "gap_diff": -0.0016956043243407937,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.27597479671242103,
+     "road_lerf": 0.9843904256820679
+    },
+    "null_mean": {
+     "road_morf": 0.431995779637764,
+     "road_lerf": 0.9853343105316164
+    },
+    "diff": {
+     "road_morf": -0.15602098292534294,
+     "road_lerf": -0.0009438848495484375
+    },
+    "gap_diff": 0.1550770980757945,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.25025723049986937,
+     "road_lerf": 0.9845196843147278
+    },
+    "null_mean": {
+     "road_morf": 0.42025387905538086,
+     "road_lerf": 0.9853569674491883
+    },
+    "diff": {
+     "road_morf": -0.1699966485555115,
+     "road_lerf": -0.0008372831344605203
+    },
+    "gap_diff": 0.16915936542105098,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3055702239274979,
+     "road_lerf": 0.9841868281364441
+    },
+    "null_mean": {
+     "road_morf": 0.36382384866476053,
+     "road_lerf": 0.9854337453842164
+    },
+    "diff": {
+     "road_morf": -0.058253624737262644,
+     "road_lerf": -0.0012469172477722612
+    },
+    "gap_diff": 0.05700670748949038,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.9186229109764099,
+     "road_lerf": 0.9708354949951172
+    },
+    "null_mean": {
+     "road_morf": 0.9470404005050659,
+     "road_lerf": 0.9796241188049317
+    },
+    "diff": {
+     "road_morf": -0.02841748952865597,
+     "road_lerf": -0.008788623809814489
+    },
+    "gap_diff": 0.01962886571884148,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9714689970016479,
+     "road_lerf": 0.9360945463180542
+    },
+    "null_mean": {
+     "road_morf": 0.9728540587425233,
+     "road_lerf": 0.9558754444122315
+    },
+    "diff": {
+     "road_morf": -0.0013850617408753818,
+     "road_lerf": -0.01978089809417727
+    },
+    "gap_diff": -0.018395836353301886,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9553096652030945,
+     "road_lerf": 0.9618433475494385
+    },
+    "null_mean": {
+     "road_morf": 0.9646830987930297,
+     "road_lerf": 0.9678486561775207
+    },
+    "diff": {
+     "road_morf": -0.009373433589935254,
+     "road_lerf": -0.00600530862808224
+    },
+    "gap_diff": 0.003368124961853014,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9797945499420166,
+     "road_lerf": 0.4446109630167484
+    },
+    "null_mean": {
+     "road_morf": 0.9843668508529664,
+     "road_lerf": 0.8634788227081298
+    },
+    "diff": {
+     "road_morf": -0.004572300910949734,
+     "road_lerf": -0.4188678596913814
+    },
+    "gap_diff": -0.41429555878043167,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.2520731185563064,
+     "road_lerf": 0.9860121369361877,
+     "deletion": 0.5288374150802357,
+     "insertion": 0.39070153236403593
+    },
+    "null_mean": {
+     "road_morf": 0.2528531717416049,
+     "road_lerf": 0.985877547264099,
+     "deletion": 0.5371857945192249,
+     "insertion": 0.4016758746572213
+    },
+    "diff": {
+     "road_morf": -0.0007800531852985015,
+     "road_lerf": 0.00013458967208868078,
+     "deletion": -0.00834837943898914,
+     "insertion": -0.01097434229318539
+    },
+    "gap_diff": 0.0009146428573871823,
+    "beats_all_nulls_gap": true
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.976952874660492,
+     "road_lerf": 0.9772629618644715,
+     "deletion": 0.9761332472165426,
+     "insertion": 0.32369264517562624
+    },
+    "null_mean": {
+     "road_morf": 0.9768289637565614,
+     "road_lerf": 0.9769076728820801,
+     "deletion": 0.9770347926351759,
+     "insertion": 0.34373721273008206
+    },
+    "diff": {
+     "road_morf": 0.0001239109039306019,
+     "road_lerf": 0.0003552889823913441,
+     "deletion": -0.0009015454186332983,
+     "insertion": -0.020044567554455828
+    },
+    "gap_diff": 0.0002313780784607422,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0119_pancreas": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.07570510515420835,
+     "road_lerf": 0.9479971528053284,
+     "deletion": 0.020504099922649486,
+     "insertion": 0.3848618533876207
+    },
+    "null_mean": {
+     "road_morf": 0.20578348381997785,
+     "road_lerf": 0.9507974672317505,
+     "deletion": 0.013702212402795306,
+     "insertion": 0.3611608168620285
+    },
+    "diff": {
+     "road_morf": -0.1300783786657695,
+     "road_lerf": -0.002800314426422146,
+     "deletion": 0.00680188751985418,
+     "insertion": 0.02370103652559219
+    },
+    "gap_diff": 0.12727806423934734,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.002988568939947612,
+     "road_lerf": 0.9481100678443909,
+     "deletion": 0.10799681857125538,
+     "insertion": 0.4037165708012051
+    },
+    "null_mean": {
+     "road_morf": 0.02760960694440067,
+     "road_lerf": 0.9498434591293335,
+     "deletion": 0.11291022864644576,
+     "insertion": 0.2967713601059384
+    },
+    "diff": {
+     "road_morf": -0.024621038004453057,
+     "road_lerf": -0.0017333912849426536,
+     "deletion": -0.004913410075190375,
+     "insertion": 0.10694521069526669
+    },
+    "gap_diff": 0.022887646719510404,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.0621720944096848,
+     "road_lerf": 0.9486247658729553,
+     "deletion": 0.05852213789960053,
+     "insertion": 0.441668129629559
+    },
+    "null_mean": {
+     "road_morf": 0.14307581167706301,
+     "road_lerf": 0.9497336483001708,
+     "deletion": 0.019908865683047745,
+     "insertion": 0.30291656785541116
+    },
+    "diff": {
+     "road_morf": -0.08090371726737822,
+     "road_lerf": -0.0011088824272155184,
+     "deletion": 0.03861327221655278,
+     "insertion": 0.13875156177414782
+    },
+    "gap_diff": 0.0797948348401627,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.07088291973020754,
+     "road_lerf": 0.9504798531532288,
+     "deletion": 0.026053988618537163,
+     "insertion": 0.39887988147287007
+    },
+    "null_mean": {
+     "road_morf": 0.22388548448681833,
+     "road_lerf": 0.9499401736259461,
+     "deletion": 0.015818409722044947,
+     "insertion": 0.298144605425418
+    },
+    "diff": {
+     "road_morf": -0.15300256475661078,
+     "road_lerf": 0.0005396795272827326,
+     "deletion": 0.010235578896492216,
+     "insertion": 0.10073527604745208
+    },
+    "gap_diff": 0.15354224428389351,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.4550319343805313,
+     "road_lerf": 0.9527586340904236,
+     "deletion": 0.03162003814640002,
+     "insertion": 0.4153594904475742
+    },
+    "null_mean": {
+     "road_morf": 0.41386461853981016,
+     "road_lerf": 0.9523426461219788,
+     "deletion": 0.011914685146452561,
+     "insertion": 0.26488201254957333
+    },
+    "diff": {
+     "road_morf": 0.04116731584072114,
+     "road_lerf": 0.00041598796844477537,
+     "deletion": 0.01970535299994746,
+     "insertion": 0.15047747789800087
+    },
+    "gap_diff": -0.040751327872276366,
+    "beats_all_nulls_gap": false
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.859940481185913,
+     "road_lerf": 0.9231329441070557,
+     "deletion": 0.8375089168548584,
+     "insertion": 0.5872835682498143
+    },
+    "null_mean": {
+     "road_morf": 0.8944583201408387,
+     "road_lerf": 0.8995417284965516,
+     "deletion": 0.8605486154556274,
+     "insertion": 0.3597205562077698
+    },
+    "diff": {
+     "road_morf": -0.03451783895492566,
+     "road_lerf": 0.023591215610504146,
+     "deletion": -0.023039698600769043,
+     "insertion": 0.2275630120420445
+    },
+    "gap_diff": 0.05810905456542981,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.6130427598953248,
+     "road_lerf": 0.9584347486495972,
+     "deletion": 0.2820783158143361,
+     "insertion": 0.4820818040106032
+    },
+    "null_mean": {
+     "road_morf": 0.8577782535552979,
+     "road_lerf": 0.918250572681427,
+     "deletion": 0.6287845677799648,
+     "insertion": 0.3053987165294495
+    },
+    "diff": {
+     "road_morf": -0.24473549365997316,
+     "road_lerf": 0.040184175968170255,
+     "deletion": -0.3467062519656287,
+     "insertion": 0.1766830874811537
+    },
+    "gap_diff": 0.2849196696281434,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.23830181658267974,
+     "road_lerf": 0.9490930199623108,
+     "deletion": 0.2644686576425879,
+     "insertion": 0.2707956518150039
+    },
+    "null_mean": {
+     "road_morf": 0.42952311396598813,
+     "road_lerf": 0.9548158311843873,
+     "deletion": 0.29212676201628496,
+     "insertion": 0.30074910985098946
+    },
+    "diff": {
+     "road_morf": -0.1912212973833084,
+     "road_lerf": -0.005722811222076518,
+     "deletion": -0.027658104373697034,
+     "insertion": -0.029953458035985536
+    },
+    "gap_diff": 0.18549848616123188,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9474423646926879,
+     "road_lerf": 0.8720818161964417
+    },
+    "null_mean": {
+     "road_morf": 0.9498049664497377,
+     "road_lerf": 0.8636631941795351
+    },
+    "diff": {
+     "road_morf": -0.0023626017570497204,
+     "road_lerf": 0.008418622016906574
+    },
+    "gap_diff": 0.010781223773956294,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.003758140183203136,
+     "road_lerf": 0.9480013728141785
+    },
+    "null_mean": {
+     "road_morf": 0.01971184082790888,
+     "road_lerf": 0.9491170692443849
+    },
+    "diff": {
+     "road_morf": -0.015953700644705745,
+     "road_lerf": -0.0011156964302063699
+    },
+    "gap_diff": 0.014838004214499375,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.005108860211930732,
+     "road_lerf": 0.9480125069618225
+    },
+    "null_mean": {
+     "road_morf": 0.017097403664665764,
+     "road_lerf": 0.9498826360702515
+    },
+    "diff": {
+     "road_morf": -0.01198854345273503,
+     "road_lerf": -0.0018701291084289862
+    },
+    "gap_diff": 0.010118414344306045,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.452225935459137,
+     "road_lerf": 0.9486363053321838
+    },
+    "null_mean": {
+     "road_morf": 0.5134236752986908,
+     "road_lerf": 0.9493278527259827
+    },
+    "diff": {
+     "road_morf": -0.061197739839553844,
+     "road_lerf": -0.0006915473937989525
+    },
+    "gap_diff": 0.06050619244575489,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.48504642844200135,
+     "road_lerf": 0.95118408203125
+    },
+    "null_mean": {
+     "road_morf": 0.4717181324958801,
+     "road_lerf": 0.9514689087867737
+    },
+    "diff": {
+     "road_morf": 0.013328295946121227,
+     "road_lerf": -0.00028482675552365944
+    },
+    "gap_diff": -0.013613122701644886,
+    "beats_all_nulls_gap": false
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9189254999160766,
+     "road_lerf": 0.8064743995666503
+    },
+    "null_mean": {
+     "road_morf": 0.9116758418083191,
+     "road_lerf": 0.8709151387214661
+    },
+    "diff": {
+     "road_morf": 0.007249658107757573,
+     "road_lerf": -0.06444073915481574
+    },
+    "gap_diff": -0.07169039726257331,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.8821578979492187,
+     "road_lerf": 0.8768943190574646
+    },
+    "null_mean": {
+     "road_morf": 0.8896273851394654,
+     "road_lerf": 0.8871706509590149
+    },
+    "diff": {
+     "road_morf": -0.007469487190246649,
+     "road_lerf": -0.010276331901550306
+    },
+    "gap_diff": -0.0028068447113036576,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9215622305870056,
+     "road_lerf": 0.3480521500110626
+    },
+    "null_mean": {
+     "road_morf": 0.9519540333747862,
+     "road_lerf": 0.5328696763515473
+    },
+    "diff": {
+     "road_morf": -0.030391802787780642,
+     "road_lerf": -0.18481752634048465
+    },
+    "gap_diff": -0.154425723552704,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.007801097116724913,
+     "road_lerf": 0.9484753847122193,
+     "deletion": 0.013591692280624613,
+     "insertion": 0.2953889125233723
+    },
+    "null_mean": {
+     "road_morf": 0.010954094087784822,
+     "road_lerf": 0.9482550168037415,
+     "deletion": 0.01394334424434493,
+     "insertion": 0.3020242761820555
+    },
+    "diff": {
+     "road_morf": -0.0031529969710599095,
+     "road_lerf": 0.00022036790847779208,
+     "deletion": -0.0003516519637203168,
+     "insertion": -0.006635363658683224
+    },
+    "gap_diff": 0.0033733648795377016,
+    "beats_all_nulls_gap": true
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9326684832572937,
+     "road_lerf": 0.9299639701843262,
+     "deletion": 0.9289736813969083,
+     "insertion": 0.23664402949770885
+    },
+    "null_mean": {
+     "road_morf": 0.9303564381599425,
+     "road_lerf": 0.9312875270843506,
+     "deletion": 0.9301213688320585,
+     "insertion": 0.23427974268901397
+    },
+    "diff": {
+     "road_morf": 0.0023120450973511675,
+     "road_lerf": -0.0013235569000243919,
+     "deletion": -0.0011476874351502575,
+     "insertion": 0.002364286808694882
+    },
+    "gap_diff": -0.0036356019973755593,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0235_liver": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.20553433591784667,
+     "road_lerf": 0.9861689805984497,
+     "deletion": 0.4276019010635534,
+     "insertion": 0.42049894730277537
+    },
+    "null_mean": {
+     "road_morf": 0.3739372293767519,
+     "road_lerf": 0.9874135088920593,
+     "deletion": 0.3938133899700511,
+     "insertion": 0.41863532599459774
+    },
+    "diff": {
+     "road_morf": -0.16840289345890522,
+     "road_lerf": -0.001244528293609548,
+     "deletion": 0.03378851109350228,
+     "insertion": 0.001863621308177632
+    },
+    "gap_diff": 0.16715836516529567,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.3971182794218474,
+     "road_lerf": 0.9860106229782104,
+     "deletion": 0.510279504647153,
+     "insertion": 0.41054367151843113
+    },
+    "null_mean": {
+     "road_morf": 0.651249095115636,
+     "road_lerf": 0.9870871758461,
+     "deletion": 0.5374760895591091,
+     "insertion": 0.3251566159603826
+    },
+    "diff": {
+     "road_morf": -0.2541308156937886,
+     "road_lerf": -0.0010765528678895464,
+     "deletion": -0.02719658491195609,
+     "insertion": 0.08538705555804854
+    },
+    "gap_diff": 0.25305426282589905,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.3960962983313948,
+     "road_lerf": 0.9866593956947327,
+     "deletion": 0.4548981743484173,
+     "insertion": 0.4180682774316632
+    },
+    "null_mean": {
+     "road_morf": 0.536256915870472,
+     "road_lerf": 0.9871398305892944,
+     "deletion": 0.5190908500117801,
+     "insertion": 0.3434535595832142
+    },
+    "diff": {
+     "road_morf": -0.14016061753907716,
+     "road_lerf": -0.00048043489456173205,
+     "deletion": -0.06419267566336284,
+     "insertion": 0.07461471784844897
+    },
+    "gap_diff": 0.13968018264451543,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3352111382683006,
+     "road_lerf": 0.9866886019706727,
+     "deletion": 0.3863335076977788,
+     "insertion": 0.41076348892086756
+    },
+    "null_mean": {
+     "road_morf": 0.4444663569971453,
+     "road_lerf": 0.9873911714553832,
+     "deletion": 0.4608928277854968,
+     "insertion": 0.37672849496214555
+    },
+    "diff": {
+     "road_morf": -0.1092552187288447,
+     "road_lerf": -0.0007025694847105912,
+     "deletion": -0.07455932008771798,
+     "insertion": 0.034034993958722004
+    },
+    "gap_diff": 0.1085526492441341,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3438752043992281,
+     "road_lerf": 0.9873099088668823,
+     "deletion": 0.37047704235172,
+     "insertion": 0.3396284216024229
+    },
+    "null_mean": {
+     "road_morf": 0.4931278032064438,
+     "road_lerf": 0.9875742530822753,
+     "deletion": 0.41334963640094635,
+     "insertion": 0.35337911049543663
+    },
+    "diff": {
+     "road_morf": -0.1492525988072157,
+     "road_lerf": -0.0002643442153930087,
+     "deletion": -0.04287259404922633,
+     "insertion": -0.01375068889301373
+    },
+    "gap_diff": 0.1489882545918227,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9708114743232727,
+     "road_lerf": 0.9725564002990723,
+     "deletion": 0.9301809006267123,
+     "insertion": 0.40368900321239176
+    },
+    "null_mean": {
+     "road_morf": 0.9724610662460329,
+     "road_lerf": 0.9738980031013489,
+     "deletion": 0.9500741521517435,
+     "insertion": 0.4808640404092638
+    },
+    "diff": {
+     "road_morf": -0.0016495919227601519,
+     "road_lerf": -0.0013416028022765758,
+     "deletion": -0.019893251525031186,
+     "insertion": -0.07717503719687202
+    },
+    "gap_diff": 0.0003079891204835761,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.955390739440918,
+     "road_lerf": 0.9804331660270691,
+     "deletion": 0.8377805484665765,
+     "insertion": 0.42398705087964295
+    },
+    "null_mean": {
+     "road_morf": 0.9666275358200073,
+     "road_lerf": 0.9791022396087646,
+     "deletion": 0.9509487403763665,
+     "insertion": 0.36264967683244154
+    },
+    "diff": {
+     "road_morf": -0.011236796379089253,
+     "road_lerf": 0.0013309264183044567,
+     "deletion": -0.11316819190979,
+     "insertion": 0.06133737404720141
+    },
+    "gap_diff": 0.01256772279739371,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.3034107563085854,
+     "road_lerf": 0.9840051770210266,
+     "deletion": 0.47484243464552695,
+     "insertion": 0.3995276991310672
+    },
+    "null_mean": {
+     "road_morf": 0.7963453674316406,
+     "road_lerf": 0.986950316429138,
+     "deletion": 0.5618027000377575,
+     "insertion": 0.3830794019202116
+    },
+    "diff": {
+     "road_morf": -0.49293461112305526,
+     "road_lerf": -0.0029451394081113635,
+     "deletion": -0.0869602653922305,
+     "insertion": 0.01644829721085561
+    },
+    "gap_diff": 0.4899894717149439,
+    "beats_all_nulls_gap": true
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9811003804206848,
+     "road_lerf": 0.9810562372207642
+    },
+    "null_mean": {
+     "road_morf": 0.9812539410591125,
+     "road_lerf": 0.9809366869926451
+    },
+    "diff": {
+     "road_morf": -0.00015356063842764112,
+     "road_lerf": 0.00011955022811904747
+    },
+    "gap_diff": 0.0002731108665466886,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.2631006017330379,
+     "road_lerf": 0.9876074433326721
+    },
+    "null_mean": {
+     "road_morf": 0.41133542412441554,
+     "road_lerf": 0.986721053123474
+    },
+    "diff": {
+     "road_morf": -0.14823482239137764,
+     "road_lerf": 0.000886390209198118
+    },
+    "gap_diff": 0.14912121260057576,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.26236498766845673,
+     "road_lerf": 0.9881986856460572
+    },
+    "null_mean": {
+     "road_morf": 0.3775894878507825,
+     "road_lerf": 0.9868864774703979
+    },
+    "diff": {
+     "road_morf": -0.11522450018232577,
+     "road_lerf": 0.0013122081756592463
+    },
+    "gap_diff": 0.11653670835798502,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.4862385541200638,
+     "road_lerf": 0.9889176726341248
+    },
+    "null_mean": {
+     "road_morf": 0.5722153352200985,
+     "road_lerf": 0.9870484828948974
+    },
+    "diff": {
+     "road_morf": -0.0859767811000347,
+     "road_lerf": 0.0018691897392273393
+    },
+    "gap_diff": 0.08784597083926204,
+    "beats_all_nulls_gap": true
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.9493678927421569,
+     "road_lerf": 0.9617786645889282
+    },
+    "null_mean": {
+     "road_morf": 0.9732693290710449,
+     "road_lerf": 0.9797339177131652
+    },
+    "diff": {
+     "road_morf": -0.02390143632888797,
+     "road_lerf": -0.01795525312423696
+    },
+    "gap_diff": 0.005946183204651012,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9686425924301147,
+     "road_lerf": 0.9454159379005432
+    },
+    "null_mean": {
+     "road_morf": 0.9756284904479979,
+     "road_lerf": 0.9622060346603394
+    },
+    "diff": {
+     "road_morf": -0.006985898017883185,
+     "road_lerf": -0.016790096759796147
+    },
+    "gap_diff": -0.009804198741912962,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9710558891296387,
+     "road_lerf": 0.952929162979126
+    },
+    "null_mean": {
+     "road_morf": 0.9755900263786316,
+     "road_lerf": 0.9657999157905579
+    },
+    "diff": {
+     "road_morf": -0.0045341372489928755,
+     "road_lerf": -0.012870752811431907
+    },
+    "gap_diff": -0.008336615562439031,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.9851878881454468,
+     "road_lerf": 0.3845131008885801
+    },
+    "null_mean": {
+     "road_morf": 0.9873231601715087,
+     "road_lerf": 0.7285548615455628
+    },
+    "diff": {
+     "road_morf": -0.0021352720260618963,
+     "road_lerf": -0.3440417606569827
+    },
+    "gap_diff": -0.3419064886309208,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.28079331539632285,
+     "road_lerf": 0.9865363240242004,
+     "deletion": 0.4424531780696108,
+     "insertion": 0.352196180286796
+    },
+    "null_mean": {
+     "road_morf": 0.2828986682226133,
+     "road_lerf": 0.9865915226936339,
+     "deletion": 0.4441987419002569,
+     "insertion": 0.35093215009161005
+    },
+    "diff": {
+     "road_morf": -0.0021053528262904297,
+     "road_lerf": -5.519866943348717e-05,
+     "deletion": -0.0017455638306460575,
+     "insertion": 0.00126403019518595
+    },
+    "gap_diff": 0.0020501541568569426,
+    "beats_all_nulls_gap": true
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9812763452529907,
+     "road_lerf": 0.9809588193893433,
+     "deletion": 0.9781248635715909,
+     "insertion": 0.37181655752255227
+    },
+    "null_mean": {
+     "road_morf": 0.9809838509559631,
+     "road_lerf": 0.9810504364967347,
+     "deletion": 0.9792780783441332,
+     "insertion": 0.40175805763821204
+    },
+    "diff": {
+     "road_morf": 0.0002924942970276012,
+     "road_lerf": -9.161710739147289e-05,
+     "deletion": -0.001153214772542266,
+     "insertion": -0.02994150011565977
+    },
+    "gap_diff": -0.0003841114044190741,
+    "beats_all_nulls_gap": false
+   }
+  }
+ },
+ "s0235_pancreas": {
+  "trained": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.14130702720150928,
+     "road_lerf": 0.9260079622268677,
+     "deletion": 7.796762269243346e-05,
+     "insertion": 0.38966301787230706
+    },
+    "null_mean": {
+     "road_morf": 0.10191381029784678,
+     "road_lerf": 0.9324143052101135,
+     "deletion": 2.7126402743464044e-05,
+     "insertion": 0.38638185399532904
+    },
+    "diff": {
+     "road_morf": 0.0393932169036625,
+     "road_lerf": -0.006406342983245827,
+     "deletion": 5.0841219948969414e-05,
+     "insertion": 0.0032811638769780216
+    },
+    "gap_diff": -0.04579955988690833,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.01694364065421895,
+     "road_lerf": 0.9344383835792541,
+     "deletion": 0.056711599097821766,
+     "insertion": 0.48876363314856364
+    },
+    "null_mean": {
+     "road_morf": 0.013432310775398262,
+     "road_lerf": 0.9332724404335021,
+     "deletion": 0.009960495418205099,
+     "insertion": 0.44594631805852664
+    },
+    "diff": {
+     "road_morf": 0.003511329878820687,
+     "road_lerf": 0.0011659431457520242,
+     "deletion": 0.04675110367961667,
+     "insertion": 0.042817315090037
+    },
+    "gap_diff": -0.0023453867330686627,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.2019908620044609,
+     "road_lerf": 0.9373781561851502,
+     "deletion": 0.010037255118676687,
+     "insertion": 0.4716452525721656
+    },
+    "null_mean": {
+     "road_morf": 0.05932822041214628,
+     "road_lerf": 0.9335191321372986,
+     "deletion": 5.036903817541113e-05,
+     "insertion": 0.30080577754362714
+    },
+    "diff": {
+     "road_morf": 0.14266264159231462,
+     "road_lerf": 0.0038590240478515447,
+     "deletion": 0.009986886080501276,
+     "insertion": 0.17083947502853847
+    },
+    "gap_diff": -0.13880361754446308,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.3529953956607032,
+     "road_lerf": 0.9379624366760254,
+     "deletion": 0.0004149860458518031,
+     "insertion": 0.4437752631015922
+    },
+    "null_mean": {
+     "road_morf": 0.09722748406238993,
+     "road_lerf": 0.9333163857460022,
+     "deletion": 3.196219897814947e-05,
+     "insertion": 0.2831224639382955
+    },
+    "diff": {
+     "road_morf": 0.25576791159831325,
+     "road_lerf": 0.004646050930023238,
+     "deletion": 0.00038302384687365364,
+     "insertion": 0.16065279916329672
+    },
+    "gap_diff": -0.25112186066829,
+    "beats_all_nulls_gap": false
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.24056289792060853,
+     "road_lerf": 0.9298282265663147,
+     "deletion": 0.00023164443724196793,
+     "insertion": 0.36721182531781804
+    },
+    "null_mean": {
+     "road_morf": 0.19843566954135894,
+     "road_lerf": 0.9345682525634766,
+     "deletion": 3.329219164025942e-05,
+     "insertion": 0.14141661707888792
+    },
+    "diff": {
+     "road_morf": 0.04212722837924959,
+     "road_lerf": -0.004740025997161945,
+     "deletion": 0.00019835224560170851,
+     "insertion": 0.22579520823893012
+    },
+    "gap_diff": -0.04686725437641154,
+    "beats_all_nulls_gap": false
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.8514462828636169,
+     "road_lerf": 0.89739089012146,
+     "deletion": 0.48726166950331795,
+     "insertion": 0.5703232826458083
+    },
+    "null_mean": {
+     "road_morf": 0.8788661885261536,
+     "road_lerf": 0.8782717752456666,
+     "deletion": 0.6262254410319859,
+     "insertion": 0.3090173132034931
+    },
+    "diff": {
+     "road_morf": -0.027419905662536714,
+     "road_lerf": 0.01911911487579343,
+     "deletion": -0.1389637715286679,
+     "insertion": 0.2613059694423152
+    },
+    "gap_diff": 0.046539020538330145,
+    "beats_all_nulls_gap": true
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.561923599243164,
+     "road_lerf": 0.9529079318046569,
+     "deletion": 0.06757175198031797,
+     "insertion": 0.4981906040956184
+    },
+    "null_mean": {
+     "road_morf": 0.8339949727058411,
+     "road_lerf": 0.9095370411872864,
+     "deletion": 0.17183818506697815,
+     "insertion": 0.2774246781725585
+    },
+    "diff": {
+     "road_morf": -0.27207137346267707,
+     "road_lerf": 0.04337089061737054,
+     "deletion": -0.10426643308666018,
+     "insertion": 0.22076592592305988
+    },
+    "gap_diff": 0.3154422640800476,
+    "beats_all_nulls_gap": true
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.1024610698223114,
+     "road_lerf": 0.8966161847114563,
+     "deletion": 0.20551892899319077,
+     "insertion": 0.41357949044970177
+    },
+    "null_mean": {
+     "road_morf": 0.17053278282284737,
+     "road_lerf": 0.9365917444229126,
+     "deletion": 0.1740677979003425,
+     "insertion": 0.3335233809220831
+    },
+    "diff": {
+     "road_morf": -0.06807171300053597,
+     "road_lerf": -0.03997555971145628,
+     "deletion": 0.03145113109284828,
+     "insertion": 0.08005610952761866
+    },
+    "gap_diff": 0.02809615328907969,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "randomised": {
+   "gradcam/decoder.stages.3": {
+    "map": {
+     "road_morf": 0.9276183724403382,
+     "road_lerf": 0.8552588582038879
+    },
+    "null_mean": {
+     "road_morf": 0.9310518193244933,
+     "road_lerf": 0.8746309041976928
+    },
+    "diff": {
+     "road_morf": -0.0034334468841551447,
+     "road_lerf": -0.01937204599380493
+    },
+    "gap_diff": -0.015938599109649787,
+    "beats_all_nulls_gap": false
+   },
+   "layercam/decoder.stages.0": {
+    "map": {
+     "road_morf": 0.008782045447617045,
+     "road_lerf": 0.9457194566726684
+    },
+    "null_mean": {
+     "road_morf": 0.008385158831466441,
+     "road_lerf": 0.9363366818428039
+    },
+    "diff": {
+     "road_morf": 0.00039688661615060357,
+     "road_lerf": 0.009382774829864493
+    },
+    "gap_diff": 0.00898588821371389,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.1": {
+    "map": {
+     "road_morf": 0.002775189407418566,
+     "road_lerf": 0.9423934698104859
+    },
+    "null_mean": {
+     "road_morf": 0.020530686024576424,
+     "road_lerf": 0.9357772254943848
+    },
+    "diff": {
+     "road_morf": -0.01775549661715786,
+     "road_lerf": 0.006616244316101083
+    },
+    "gap_diff": 0.02437174093325894,
+    "beats_all_nulls_gap": true
+   },
+   "layercam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.18843116164207457,
+     "road_lerf": 0.9450913667678833
+    },
+    "null_mean": {
+     "road_morf": 0.16647425621747972,
+     "road_lerf": 0.9334964060783386
+    },
+    "diff": {
+     "road_morf": 0.021956905424594858,
+     "road_lerf": 0.011594960689544687
+    },
+    "gap_diff": -0.010361944735050171,
+    "beats_all_nulls_gap": false
+   },
+   "hirescam/decoder.stages.2": {
+    "map": {
+     "road_morf": 0.10468673408031463,
+     "road_lerf": 0.9417239546775817
+    },
+    "null_mean": {
+     "road_morf": 0.2777967309951782,
+     "road_lerf": 0.9317364072799682
+    },
+    "diff": {
+     "road_morf": -0.17310999691486356,
+     "road_lerf": 0.009987547397613539
+    },
+    "gap_diff": 0.1830975443124771,
+    "beats_all_nulls_gap": true
+   },
+   "integrated_gradients": {
+    "map": {
+     "road_morf": 0.9122189998626709,
+     "road_lerf": 0.7886371850967407
+    },
+    "null_mean": {
+     "road_morf": 0.8974214673042298,
+     "road_lerf": 0.8498898863792419
+    },
+    "diff": {
+     "road_morf": 0.014797532558441073,
+     "road_lerf": -0.061252701282501154
+    },
+    "gap_diff": -0.07605023384094223,
+    "beats_all_nulls_gap": false
+   },
+   "expected_gradients": {
+    "map": {
+     "road_morf": 0.9126383304595947,
+     "road_lerf": 0.8330815315246582
+    },
+    "null_mean": {
+     "road_morf": 0.8929056262969972,
+     "road_lerf": 0.8615062761306763
+    },
+    "diff": {
+     "road_morf": 0.019732704162597536,
+     "road_lerf": -0.02842474460601807
+    },
+    "gap_diff": -0.04815744876861561,
+    "beats_all_nulls_gap": false
+   },
+   "occlusion": {
+    "map": {
+     "road_morf": 0.8928726196289063,
+     "road_lerf": 0.24585630893707275
+    },
+    "null_mean": {
+     "road_morf": 0.9373489785194395,
+     "road_lerf": 0.4016644752025605
+    },
+    "diff": {
+     "road_morf": -0.04447635889053325,
+     "road_lerf": -0.15580816626548774
+    },
+    "gap_diff": -0.11133180737495449,
+    "beats_all_nulls_gap": false
+   }
+  },
+  "controls": {
+   "signed_distance": {
+    "map": {
+     "road_morf": 0.0035704234573833054,
+     "road_lerf": 0.9413356900215148,
+     "deletion": 1.1563282044982226e-05,
+     "insertion": 0.47866534585288417
+    },
+    "null_mean": {
+     "road_morf": 0.003505042112856938,
+     "road_lerf": 0.9382082223892212,
+     "deletion": 1.2957113665818526e-05,
+     "insertion": 0.4782485897726373
+    },
+    "diff": {
+     "road_morf": 6.538134452636728e-05,
+     "road_lerf": 0.0031274676322936568,
+     "deletion": -1.3938316208363002e-06,
+     "insertion": 0.0004167560802468828
+    },
+    "gap_diff": 0.0030620862877672895,
+    "beats_all_nulls_gap": true
+   },
+   "random": {
+    "map": {
+     "road_morf": 0.9287748575210572,
+     "road_lerf": 0.9097241520881653,
+     "deletion": 0.896057493156857,
+     "insertion": 0.27623247044841354
+    },
+    "null_mean": {
+     "road_morf": 0.9137425708770752,
+     "road_lerf": 0.9151506996154785,
+     "deletion": 0.8952654984262255,
+     "insertion": 0.30102354948482446
+    },
+    "diff": {
+     "road_morf": 0.01503228664398193,
+     "road_lerf": -0.005426547527313197,
+     "deletion": 0.0007919947306315178,
+     "insertion": -0.024791079036410923
+    },
+    "gap_diff": -0.020458834171295126,
+    "beats_all_nulls_gap": false
+   }
+  }
+ }
+}

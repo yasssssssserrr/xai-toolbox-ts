@@ -1,0 +1,650 @@
+{
+ "s0013_liver": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.3811648274533715,
+  "top1pct_in_organ": 0.692140009965122,
+  "top1pct_within_15mm": 0.8523293472845043,
+  "deletion": 0.9239444666438632,
+  "insertion": 0.4498350653405083,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.569365490373719
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.552738987570426
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4862411770100205
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4532355443794197
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.44164791374279794
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.4363590861461013
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.44014285226816874
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.43474993623732716
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.42015291952942274
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.35452358288073715
+   }
+  ],
+  "other_class_spearman": 0.5228611343529128,
+  "sampling_noise_spearman": 0.44388384507478507
+ },
+ "s0013_pancreas": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.2597443435969295,
+  "top1pct_in_organ": 0.07754110612855007,
+  "top1pct_within_15mm": 0.33601145989038367,
+  "deletion": 0.7216479778289795,
+  "insertion": 0.44702452755008104,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5573951534589238
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5071603012950319
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4266452611711209
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4341191638712641
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.4441726215494019
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.43379127807795037
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4272408261951537
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.422100975317957
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.39912858879072666
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.36517160280655375
+   }
+  ],
+  "other_class_spearman": 0.5839585920629141,
+  "sampling_noise_spearman": 0.45124104892333633
+ },
+ "s0029_liver": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.2423487803578058,
+  "top1pct_in_organ": 0.4237045341305431,
+  "top1pct_within_15mm": 0.6184603886397608,
+  "deletion": 0.3606840136150519,
+  "insertion": 0.4576509714336642,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.4972391870611538
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5001211414122396
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.45188218306352046
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4482402379390702
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.4547023129156424
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.4494082004331549
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4610025594051761
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.45679344961099294
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.405610614963285
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.36369878211814965
+   }
+  ],
+  "other_class_spearman": 0.4909748433664978,
+  "sampling_noise_spearman": 0.45285365953503853
+ },
+ "s0029_pancreas": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.18366021899083426,
+  "top1pct_in_organ": 0.07666915794718485,
+  "top1pct_within_15mm": 0.31402590931738916,
+  "deletion": 0.10827470690370926,
+  "insertion": 0.4220174849033358,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5293444876945261
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5008417100260187
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.40551369041585056
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4180279816337441
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.43427330181784063
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.419237462296616
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4213481218390435
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.4078443306078785
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.3782924460445577
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.3530514660167464
+   }
+  ],
+  "other_class_spearman": 0.5400529093603897,
+  "sampling_noise_spearman": 0.4595886384190647
+ },
+ "s0038_liver": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.31061983840159885,
+  "top1pct_in_organ": 0.6900847035376183,
+  "top1pct_within_15mm": 0.8535127055306427,
+  "deletion": 0.8267011510001289,
+  "insertion": 0.43021765351585894,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5884482145598192
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5599675173207102
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.49341757646857215
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.45453196935328904
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.4552036888669783
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.4589805044196487
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.45802604135374725
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.44821488855476055
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.39848044095361795
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.3497957438967637
+   }
+  ],
+  "other_class_spearman": 0.5366535144077582,
+  "sampling_noise_spearman": 0.43148034123065093
+ },
+ "s0038_pancreas": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.17457984622110975,
+  "top1pct_in_organ": 0.093796711509716,
+  "top1pct_within_15mm": 0.32286995515695066,
+  "deletion": 0.10771792692442735,
+  "insertion": 0.42039269540048374,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5595833190753287
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5515880336755036
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.42929601050842325
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4344420517027194
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.46211739077030584
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.45310186651172013
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.45962936285802114
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.4449145308610212
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.41032255780290544
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.38077325304947274
+   }
+  ],
+  "other_class_spearman": 0.5671475558349365,
+  "sampling_noise_spearman": 0.4722751488792385
+ },
+ "s0040_liver": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.24756173793198577,
+  "top1pct_in_organ": 0.552192326856004,
+  "top1pct_within_15mm": 0.768061783756851,
+  "deletion": 0.43752172423733604,
+  "insertion": 0.5014926533562318,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5193415952752813
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5155756564145347
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4669965675918833
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.45160145267108537
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.45172194473157873
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.4487959405440464
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4457748341411319
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.43871641778738185
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.3925305043633194
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.3615512096472565
+   }
+  ],
+  "other_class_spearman": 0.5018587162891313,
+  "sampling_noise_spearman": 0.4686462251658478
+ },
+ "s0040_pancreas": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.2269216636848039,
+  "top1pct_in_organ": 0.11814897857498755,
+  "top1pct_within_15mm": 0.3654708520179372,
+  "deletion": 0.0626185289681113,
+  "insertion": 0.4040377520852619,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5716737214725819
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5335664646399364
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4369678886731642
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.44037960722195313
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.4588551098235964
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.454813703490485
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4546720006097342
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.4402463754073292
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.39955413796631595
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.39252673347479994
+   }
+  ],
+  "other_class_spearman": 0.5715928294578333,
+  "sampling_noise_spearman": 0.47334559953612465
+ },
+ "s0119_liver": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.2681495644289853,
+  "top1pct_in_organ": 0.6765695067264574,
+  "top1pct_within_15mm": 0.8596786248131539,
+  "deletion": 0.8189235660764906,
+  "insertion": 0.48822381637945284,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5491093554743229
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5241095935034609
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4533526832106373
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4301067292959761
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.43163451270827913
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.4337088930228606
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.42684073208155715
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.4199840984571581
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.3784093327414365
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.33659995302483325
+   }
+  ],
+  "other_class_spearman": 0.4923310615354618,
+  "sampling_noise_spearman": 0.4573030519509366
+ },
+ "s0119_pancreas": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.1578976778003923,
+  "top1pct_in_organ": 0.11061285500747384,
+  "top1pct_within_15mm": 0.39057050323866466,
+  "deletion": 0.28208663935462636,
+  "insertion": 0.48207483026716447,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5221800673775772
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.48730810447053285
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.39425245309997314
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4204606766777097
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.45805961222514935
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.44451545584834995
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.45457726409601573
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.438321172598785
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.3866317794767686
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.35673579409773587
+   }
+  ],
+  "other_class_spearman": 0.5263816469274831,
+  "sampling_noise_spearman": 0.4163908229336489
+ },
+ "s0235_liver": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.3679880241564512,
+  "top1pct_in_organ": 0.7131913303437967,
+  "top1pct_within_15mm": 0.861297957149975,
+  "deletion": 0.837779700756073,
+  "insertion": 0.423987848919621,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": false,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.6094177929060969
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.5162608773652863
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4671100703309875
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.43531543510334253
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.4333912909997425
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.43511636445824864
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4439421238952966
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.4343446054560172
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.4117527378105807
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.36667795261578146
+   }
+  ],
+  "other_class_spearman": 0.5032356961132635,
+  "sampling_noise_spearman": 0.4642872278394311
+ },
+ "s0235_pancreas": {
+  "n_baselines": 5,
+  "input_term_spearman": 0.2773718322549056,
+  "top1pct_in_organ": 0.05642750373692078,
+  "top1pct_within_15mm": 0.2406576980568012,
+  "deletion": 0.06757919166961478,
+  "insertion": 0.4982002865464751,
+  "del_beats_all_random": true,
+  "ins_beats_all_random": true,
+  "cascade": [
+   {
+    "stage": "seg_layers",
+    "spearman": 0.5545234334836955
+   },
+   {
+    "stage": "decoder.3",
+    "spearman": 0.503472634340271
+   },
+   {
+    "stage": "decoder.2",
+    "spearman": 0.4387855250103783
+   },
+   {
+    "stage": "decoder.1",
+    "spearman": 0.4337043869556891
+   },
+   {
+    "stage": "decoder.0",
+    "spearman": 0.44544681872041736
+   },
+   {
+    "stage": "encoder.4",
+    "spearman": 0.43352632882958
+   },
+   {
+    "stage": "encoder.3",
+    "spearman": 0.4411423767699676
+   },
+   {
+    "stage": "encoder.2",
+    "spearman": 0.43468730119758126
+   },
+   {
+    "stage": "encoder.1",
+    "spearman": 0.42025891991399467
+   },
+   {
+    "stage": "encoder.0",
+    "spearman": 0.38007414671237894
+   }
+  ],
+  "other_class_spearman": 0.541471727871172,
+  "sampling_noise_spearman": 0.4456183962723669
+ }
+}

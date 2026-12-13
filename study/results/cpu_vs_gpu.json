@@ -1,0 +1,44 @@
+{
+ "run": "s0013_liver",
+ "gpu_device": "NVIDIA GeForce RTX 5060 Ti",
+ "maps": {
+  "gradcam_decoder": {
+   "spearman": 0.9999995146933177,
+   "max_abs_diff_rel": 0.0007544485852122307
+  },
+  "gradcam_bottleneck": {
+   "spearman": 0.999971703063753,
+   "max_abs_diff_rel": 0.007242775056511164
+  },
+  "integrated_gradients": {
+   "spearman": 0.985468857684209,
+   "max_abs_diff_rel": 0.030808625742793083
+  }
+ },
+ "ig_completeness_error": {
+  "gpu": 0.10680773514110825,
+  "cpu": 0.12156251629147545
+ },
+ "context_dice_vs_gt": {
+  "none": {
+   "gpu": 0.9878956710383592,
+   "cpu": 0.9879081462855452
+  },
+  "keep_30mm_around_organ": {
+   "gpu": 0.9817915523725594,
+   "cpu": 0.9817789141821612
+  },
+  "noise_100HU": {
+   "gpu": 0.9733823529411765,
+   "cpu": 0.9733823529411765
+  },
+  "resolution_x3": {
+   "gpu": 0.9322111187836306,
+   "cpu": 0.9322267966022201
+  },
+  "remove_other_structures": {
+   "gpu": 0.9778121205431063,
+   "cpu": 0.9778001275572781
+  }
+ }
+}
