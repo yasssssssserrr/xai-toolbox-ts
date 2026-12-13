@@ -19,6 +19,8 @@ the viewer. The project does not support other models yet.
 for the case on screen whether the model relies on what the map marks. A method counts as better or worse only when the
 95% interval of the paired difference excludes zero. The comparisons are not corrected for their number.
 
+![Scorecard: each method marked better, worse or no clear difference against the location-only reference, liver and pancreas](docs/scorecard.png)
+
 ## Main finding
 
 On average, no compared method beat a plain distance-to-organ map on ROAD, a test of whether the model relies on the
