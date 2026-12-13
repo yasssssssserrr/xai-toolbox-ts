@@ -17,12 +17,11 @@
 <script>const CLS=window.XRAY;</script>
 <script src="detect_data.js?v=909ec152"></script>
 <script>const DET=window.XRAY;</script>
-<script src="verdict.js?v=82a0464e"></script>
+<script src="verdict.js?v=0a39539f"></script>
 <script>
-const FAITH=['road_gap','road','deletion','insertion'];
 // cells: {test id: [mean, verdict]} per method; only the tests that ask "does the model rely on it" are counted
 function block(title,reference,tests,rows){
- const rel=tests.filter(t=>FAITH.includes(t[0])),loc=tests.filter(t=>!FAITH.includes(t[0])&&t[0]!=='randomised'),cols=[...rel,...loc];
+ const rel=tests.filter(t=>V.FAITH.includes(t[0])),loc=tests.filter(t=>!V.FAITH.includes(t[0])&&t[0]!=='randomised'),cols=[...rel,...loc];
  const wins=r=>rel.filter(([k])=>r.cells[k]&&r.cells[k][1]==='better').length;
  return `<section class="card"><h3>${title}</h3><p class="note">Reference: ${reference}.</p><div class="scroll"><table>
  <thead><tr><td></td><th scope="colgroup" colspan="${rel.length+1}">Does the model rely on what is marked?</th>${loc.length?`<th scope="colgroup" colspan="${loc.length}">Does it point where a radiologist would?</th>`:''}</tr>

@@ -24,7 +24,7 @@ async function render(){
  const r=rec(),f=$('find').value,id=stem(f,r.image),m=S.method,thr=$('thr').value;
  $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('mnote').textContent=X.methods.find(x=>x[0]===m)[2];
  const views=document.querySelector('.views');views.setAttribute('aria-busy','true');
- let d;try{d=await load(id)}catch(_){views.removeAttribute('aria-busy');$('facts').textContent='Could not load this image.';return}
+ let d;try{d=await load(id)}catch(_){views.removeAttribute('aria-busy');V.show($('trust'),'');$('facts').textContent='Could not load this image.';return}
  if(rec()!==r||S.method!==m)return;
  views.removeAttribute('aria-busy');
  draw($('c0'),d,r.box,null,`${f} X-ray with box`,r.predicted);
@@ -33,10 +33,10 @@ async function render(){
  $('cap1').textContent=names[m];$('cap2').textContent=names[ref];
  const s=r.scores[m],b=r.scores[ref],pc=v=>(v*100).toFixed(0)+'%',two=v=>v.toFixed(2);
  $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} <small>vs ${pc(b.inside)} for the reference</small>`],
-  ...X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} <small>vs ${two(b[k])} for the reference</small>`])
+  ...X.metrics.filter(([k])=>V.FAITH.includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} <small>vs ${two(b[k])} for the reference</small>`])
  ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
- const tests=X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>({label,here:V.one(s[k],b[k],better),all:V.judge((X.stats.all.all[k][m]||{}).vs,better)}));
- $('trust').hidden=false;$('trust').innerHTML=V.banner(tests,names[m],'Reference: where boxes of this finding usually are.');
+ const tests=X.metrics.filter(([k])=>V.FAITH.includes(k)).map(([k,label,better])=>({label,here:V.one(s[k],b[k],better),all:V.judge((X.stats.all.all[k][m]||{}).vs,better)}));
+ V.show($('trust'),V.banner(tests,names[m],'Reference: where boxes of this finding usually are.'));
  if(r.labels)labelChart(r,f)}
 // every label of the classifier for the image on screen: its score, and Deep SHAP's total relevance for it
 function labelChart(r,f){$('labels').innerHTML=labelTable(r.labels,f,'Model score')}

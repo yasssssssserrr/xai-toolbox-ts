@@ -1,5 +1,5 @@
 // node test_verdict.js
-const assert=require('assert'),{judge,one,banner}=require('./verdict.js');
+const assert=require('assert'),{judge,one,banner,scored,show}=require('./verdict.js');
 assert.strictEqual(judge({lo:.1,hi:.2},'higher'),'better');
 assert.strictEqual(judge({lo:.1,hi:.2},'lower'),'worse');
 assert.strictEqual(judge({lo:-.2,hi:-.1},'lower'),'better');
@@ -11,4 +11,13 @@ assert.strictEqual(one(.5,.5,'higher'),'same');
 assert.strictEqual(one(null,.5,'higher'),null);
 assert(banner([{label:'a',here:null,all:null}],'X','n').includes('Not tested'));
 assert(banner([{label:'a',here:'better',all:'worse'}],'X','').includes('on 1 of 1 tests; across all cases it is clearly better on 0 of 1'));
+const layer='gradcam|decoder.stages.1';
+assert.strictEqual(scored({layer}),true);
+assert.strictEqual(scored({}),true);
+assert.strictEqual(scored({layer:'gradcam|decoder.stages.3'}),false);
+assert.strictEqual(scored({layer,upload:'u1'}),false);
+assert.strictEqual(scored({live:true}),false);
+let writes=0;const el={dataset:{},set innerHTML(v){writes++}};
+show(el,'a');show(el,'a');assert.strictEqual(writes,1);
+show(el,'');assert(el.hidden);
 console.log('verdict ok');
