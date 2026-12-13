@@ -37,6 +37,7 @@ async function render(){
  ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
  const tests=X.metrics.filter(([k])=>V.FAITH.includes(k)).map(([k,label,better])=>({label,here:V.one(s[k],b[k],better),all:V.judge((X.stats.all.all[k][m]||{}).vs,better)}));
  V.show($('trust'),V.banner(tests,names[m],'Reference: where boxes of this finding usually are.'));
+ title();
  if(r.labels)labelChart(r,f)}
 // every label of the classifier for the image on screen: its score, and Deep SHAP's total relevance for it
 function labelChart(r,f){$('labels').innerHTML=labelTable(r.labels,f,'Model score')}
@@ -51,6 +52,9 @@ function labelSummary(key,found){const seen=new Map();
  return `<h3>Average over every label</h3><p class="note">${all.length} images: only those shown on the Local tab, not all boxed findings. Relevance is measured against 16 other X-rays, so it shows a pattern, not a probability. <a href="docs.html#labels">More</a></p><div class="scroll">${labelTable(all[0].map((l,i)=>({label:l.label,score:mean(i,'score'),relevance:mean(i,'relevance')})),key,'Mean model score')}</div>`}
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
+// the browser tab names what is on screen
+function title(){const g=!$('global').hidden,f=g?$('gfind').value:$('find').value;
+ document.title=[f==='all'?'All findings':f,g?'all images':names[S.method]].join(' · ')+' | Veriscope'}
 function tables(){
  const key=$('gfind').value,g=X.stats[key],found=$('gfound').checked,S_=found?g.found:g.all;
  let h=`<p class="note">${P.note(g,X.images[X.findings[0]].length)} Each value is a mean over patients with its 95% t-interval. "vs reference" is the per-patient difference to the reference map. These numbers describe this data only: no significance test was run.</p><p class="note"><strong>How to read:</strong> one table per test, one row per method. The first number is the method's average, the brackets show how uncertain it is. "vs reference" is the method minus the map that never looks at the image; if its brackets include 0, there is no clear difference. <a href="docs.html#scores">What each test means</a></p>`;
@@ -59,11 +63,11 @@ function tables(){
   h+=`<div class="scroll"><table><caption>${label} (${better} is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">Patients</th><th scope="col">Mean [95% CI]</th><th scope="col">vs reference [95% CI]</th></tr></thead><tbody>${X.methods.map(([i,l])=>{const r=rows[i];return r?`<tr><th scope="row">${l}</th><td>${r.n}</td><td>${ci(r)}</td><td>${r.vs?ci(r.vs):'-'}</td></tr>`:`<tr><th scope="row">${l}</th><td colspan="3">n/a</td></tr>`}).join('')}</tbody></table></div>`}
  $('gbody').innerHTML=h+labelSummary(key,found)}
 $('tables').innerHTML=`<label class="f" for="gfind">Finding</label><select id="gfind"></select><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="gfound"> Only images where the model detects the finding</label><div id="gbody"></div>`;
-fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=tables;if(P.allDetected)$('gfound').parentElement.style.display='none';tables();
+fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=()=>{tables();title()};if(P.allDetected)$('gfound').parentElement.style.display='none';tables();
 function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?'detected':'missed'})`]));render()}
 fill($('find'),X.findings.map(f=>[f,f]));$('find').onchange=images;$('img').onchange=render;$('alpha').oninput=$('thr').oninput=render;
 S.method=chooser({current:S.method,show:m=>{S.method=m;tab(false);render()}});
-function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}history.replaceState(null,'',location.pathname+(g?'#global':''))}
+function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}title();history.replaceState(null,'',location.pathname+(g?'#global':''))}
 $('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
 document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};
 images();if(location.hash==='#global')tab(true);

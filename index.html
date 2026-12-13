@@ -116,7 +116,7 @@ function render(){
  <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
  <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>
  <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;
- trust(r,m,!!(lv&&lv.map));
+ trust(r,m,!!(lv&&lv.map));title();
  // rewritten only when it changes, so a screen reader is not interrupted on every slice
  if($('facts').dataset.html!==facts){$('facts').dataset.html=facts;$('facts').innerHTML=facts}}
 // only the audited organs have scores
@@ -158,7 +158,10 @@ $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;
 $('upDelete').onclick=async()=>{if(!S.up)return;await fetch('/api/upload/delete?id='+S.up.id,{method:'POST',headers:{'X-XAI-Local':'1'}});
  S.up=null;$('file').value='';$('upDelete').hidden=true;upMsg('Upload deleted from this computer.');history.replaceState(null,'','?');pick();};
 // ---- global tab
-function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];globalDetail(org);
+// the browser tab names what is on screen
+function title(){const r=run(),g=!$('global').hidden;if(!g&&!r)return;
+ document.title=(g?[organName(S.gOrgan||'liver'),'all cases']:[organName(r.organ),M[S.method].label,r.case||'upload']).join(' · ')+' | Veriscope'}
+function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];globalDetail(org);title();
  seg($('gOrgans'),'gorgan',[...new Set(X.runs.map(r=>r.organ))].map(o=>[o,organName(o)]),org,o=>{S.gOrgan=o;globalTab()});
  for(const m of X.methods)for(const o of(m.param?m.param.options:[{key:null}]))rows.push([label(m,o.key),mapId(m,o.key)]);
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
@@ -196,7 +199,7 @@ function globalDetail(org){const G=X.global,o=G.organs[org];if(!o){$('faith').in
    const v=r.vs_baseline;return `<tr><th scope="row">${name[i]}</th><td>${r.n}${r.missing.length?` <small>(missing ${r.missing.join(', ')})</small>`:''}</td><td>${ci(r)}</td><td>${num(r.sd)}</td><td>${v?ci(v):'-'}</td><td>${v?`${v.wins}/${v.n}`:'-'}</td></tr>`}).join('')}</tbody></table></div>
   <details><summary>${label}: per case</summary><div class="scroll"><table><thead><tr><th scope="col">Method</th>${S.cases.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${ids.filter(i=>rows[i]).map(i=>`<tr><th scope="row">${name[i]}</th>${S.cases.map(c=>`<td>${num(rows[i].values[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
  $('faith').innerHTML=h}
-function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}if(g)globalTab();history.replaceState(null,'',location.pathname+location.search+(g?'#global':''))}
+function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}if(g)globalTab();else title();history.replaceState(null,'',location.pathname+location.search+(g?'#global':''))}
 $('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
 document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};
 // ---- wiring
