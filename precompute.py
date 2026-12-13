@@ -3,7 +3,7 @@
 Same methods and settings as the audit (CAMs on four layers, IG 32 steps from a blurred baseline, occlusion 16), but
 no Expected Gradients, faithfulness or sanity checks. Dice needs the organ's reference mask next to the CT.
 
-usage: <xai-totalsegmentator venv python> precompute.py <case folder>... --organs spleen aorta ...
+usage: <study venv python> precompute.py <case folder>... --organs spleen aorta ...
 """
 import argparse
 import json

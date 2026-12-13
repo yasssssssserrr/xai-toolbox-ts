@@ -3,7 +3,7 @@
 Model: LawrenceBai/vinbigdata-cxr-yolo26l, base checkpoint (AGPL-3.0, as is the ultralytics library it needs).
 The score cut-off is chosen on DEV images and everything is reported on the others.
 
-usage: <xai-totalsegmentator venv python> detect.py
+usage: <study venv python> detect.py
 """
 import collections
 import hashlib

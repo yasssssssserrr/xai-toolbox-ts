@@ -4,7 +4,7 @@ Model: TorchXRayVision densenet121-res224-pc (trained on PadChest, so the NIH te
 Writes xray_data.js and xray/<finding>_<image>.js for xray.html; per-image scores are cached in runs/xray/ so an
 interrupted run continues. Research only, not for medical use.
 
-usage: <xai-totalsegmentator venv python> classify.py [--limit N]
+usage: <study venv python> classify.py [--limit N]
 """
 import argparse
 import base64

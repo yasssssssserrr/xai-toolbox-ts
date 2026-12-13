@@ -9,7 +9,7 @@ for liver and pancreas instead of only showing heatmaps:
 2. **Faithfulness**: does removing the voxels a map ranks highest hurt the prediction more than removing random voxels, or voxels ranked only by their distance to the organ?
 3. **What the model relies on**: Dice when context around the organ is removed, or under noise, intensity and resolution changes.
 
-**Viewer:** `site/` (GitHub Pages) shows a CT slice, masks and every map side by side for each case, plus all numbers.
+**Viewer:** `site/` (static; open through a local web server) shows a CT slice, masks and every map side by side for each case, plus all numbers.
 Not for clinical use.
 
 ## Results

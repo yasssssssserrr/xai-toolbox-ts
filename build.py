@@ -1,12 +1,12 @@
 """Build a self-contained, offline XAI viewer for TotalSegmentator from saved runs.
 
-Reads (read-only) runs/<case>_<organ>/{maps.npz,extra_maps.npz,results.json} of the xai-totalsegmentator repo
+Reads (read-only) runs/<case>_<organ>/{maps.npz,extra_maps.npz,results.json} of study/
 and the method registry methods.json, and writes data.js plus cases/<run>.js next to this file (index.html loads
 them, one case at a time).
 Add a method or layer option by adding it to methods.json; no code change needed.
 Needs numpy and scipy only. No network access of any kind.
 
-usage: python build.py [path-to-xai-totalsegmentator]
+usage: python build.py [path-to-study]
 """
 import base64
 import hashlib
@@ -21,7 +21,7 @@ from scipy.ndimage import distance_transform_edt
 import analysis
 
 HERE = Path(__file__).parent
-REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "xai-totalsegmentator"
+REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "study"
 Z_STEP, MARGIN = int(os.environ.get("XAI_Z_STEP", "3")), 8  # 1 keeps every slice (3x the file size)
 
 

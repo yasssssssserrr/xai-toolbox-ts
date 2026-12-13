@@ -1,7 +1,7 @@
 """Download named cases of the TotalSegmentator dataset v2.0.1 (CC BY 4.0) into data/<case>/.
 
 HTTP range reads on the official Zenodo zip, so only the CT and the organ masks listed here are transferred.
-usage: <xai-totalsegmentator venv python> fetch_cases.py s0236 s0244 ...
+usage: <study venv python> fetch_cases.py s0236 s0244 ...
 """
 import re
 import sys

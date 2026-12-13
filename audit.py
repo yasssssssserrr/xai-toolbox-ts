@@ -1,8 +1,8 @@
 """Faithfulness tests for the liver and pancreas runs precomputed here, and Expected Gradients maps for every other organ.
 
-Runs the sibling project's own experiment functions on each stored patch and mask, and writes only under ./runs.
+Runs the study's own experiment functions on each stored patch and mask, and writes only under ./runs.
 One difference to the first 6 cases: there the patch is centred on the reference mask, here on the predicted one.
-Resumable. usage: <xai-totalsegmentator venv python> audit.py [run names...]
+Resumable. usage: <study venv python> audit.py [run names...]
 """
 import copy
 import json
@@ -13,14 +13,14 @@ import numpy as np
 import torch
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 
-ONLY, sys.argv = sys.argv[1:], sys.argv[:1]  # build.py would read a run name as the sibling's path
+ONLY, sys.argv = sys.argv[1:], sys.argv[:1]  # build.py would read a run name as the study path
 
 import server  # noqa: E402  (puts xai_ts on the path)
 
 sys.path.insert(0, str(server.REPO / "scripts"))
 
 AUDITED = ("liver", "pancreas")
-N_BASELINES = 5  # as in the sibling's audit: the other 5 of its 6 cases
+N_BASELINES = 5  # as in the study: the other 5 of its 6 cases
 RUNS = server.HERE / "runs"
 
 
@@ -50,7 +50,7 @@ def add_expected_gradients(net, run, organ: str, c: int):
 
 
 def prerequisites(net, run, c: int) -> None:
-    """What the sibling's run_case.py records and the follow-up experiments read: curves, cascade, other class."""
+    """What study/scripts/run_case.py records and the follow-up experiments read: curves, cascade, other class."""
     import run_case as rc
     from xai_ts import context as ctx
     from xai_ts.attribution import OrganScore

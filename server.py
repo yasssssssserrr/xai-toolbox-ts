@@ -1,6 +1,6 @@
 """Local server for the viewer: serves this folder, takes a CT upload, and recomputes explanations on demand.
 
-Run with the xai-totalsegmentator interpreter (it has torch, captum, nibabel and the weights):
+Run with the study/.venv interpreter (it has torch, captum, nibabel and the weights):
     <repo>\\.venv\\Scripts\\python.exe server.py [path-to-xai-totalsegmentator]
 Then open http://127.0.0.1:8765/index.html. Listens on 127.0.0.1 only; other Host headers are refused and every
 POST needs the X-XAI-Local header, which a web page on another origin cannot send.

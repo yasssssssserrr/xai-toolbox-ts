@@ -89,7 +89,7 @@ def _similarity(rho: float) -> float:
 
 def case_metrics(run: Path, results: Path) -> dict:
     """{method id: {metric id: value}} of one audited run; a value a file lacks stays absent."""
-    local = run / "audit.json"  # audit.py writes this next to a run; the sibling's audit keeps one file per test
+    local = run / "audit.json"  # audit.py writes this next to a run; the study keeps one file per test
     local = json.loads(local.read_text()) if local.exists() else None
 
     def load(name):

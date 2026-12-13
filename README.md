@@ -46,7 +46,7 @@ python fetch_xrays.py    # about 350 MB
 python classify.py       # about an hour on an RTX 5060 Ti; resumes if interrupted
 ```
 
-(`python` is the environment of the segmentation project.) Images: [NIH ChestX-ray14](https://nihcc.app.box.com/v/ChestXray-NIHCC),
+(`python` is `study\.venv\Scripts\python.exe`.) Images: [NIH ChestX-ray14](https://nihcc.app.box.com/v/ChestXray-NIHCC),
 provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017), fetched from a Hugging Face mirror. Model
 weights CC BY 4.0.
 
@@ -115,20 +115,27 @@ loader.
 
 ## Run locally
 
-The toolbox reads saved runs, code and weights from a sibling `xai-totalsegmentator` folder, which is not part of
-this repository. Put both folders side by side, then:
+The toolbox uses the code, results and Python environment in [`study/`](study/README.md), the experiments that test
+whether the explanations are faithful. Saved runs, CT scans and weights are not committed; the study's README shows how
+to recompute them. Create the environment once:
 
 ```powershell
-..\xai-totalsegmentator\.venv\Scripts\python.exe build.py    # writes data.js and cases/
-..\xai-totalsegmentator\.venv\Scripts\python.exe server.py   # then open http://127.0.0.1:8765/index.html
-..\xai-totalsegmentator\.venv\Scripts\python.exe -m pytest test_toolbox.py
+uv sync --directory study
+```
+
+Then, from this folder:
+
+```powershell
+study\.venv\Scripts\python.exe build.py    # writes data.js and cases/
+study\.venv\Scripts\python.exe server.py   # then open http://127.0.0.1:8765/index.html
+study\.venv\Scripts\python.exe -m pytest test_toolbox.py
 ```
 
 To add organs or cases, compute their maps first (about 30 s per organ on the GPU), then run `build.py` again:
 
 ```powershell
-..\xai-totalsegmentator\.venv\Scripts\python.exe fetch_cases.py s0236                          # CT and masks into data/
-..\xai-totalsegmentator\.venv\Scripts\python.exe precompute.py data\s0236 --organs spleen aorta
+study\.venv\Scripts\python.exe fetch_cases.py s0236                          # CT and masks into data/
+study\.venv\Scripts\python.exe precompute.py data\s0236 --organs spleen aorta
 ```
 
 Set `XAI_DEVICE=cpu` to leave the GPU free. A plain static web server shows the stored maps without live recompute

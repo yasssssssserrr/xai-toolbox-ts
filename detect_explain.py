@@ -4,7 +4,7 @@ Explains a detection that matches the NIH box (same class, IoU >= detect.HIT_IOU
 anchor's class probability times its IoU with that detected box. Writes detect_data.js and detect/<finding>_<image>.js
 (same layout as the classification files); per-image results are cached in runs/detect/ so a run continues.
 
-usage: <xai-totalsegmentator venv python> detect_explain.py [--limit N]
+usage: <study venv python> detect_explain.py [--limit N]
 """
 import argparse
 import json

@@ -2,7 +2,7 @@
 
 NIH Clinical Center data, "no restrictions" on use (Wang et al., CVPR 2017). HTTP range reads on the Hugging Face
 mirror's zip files, so only the boxed images are transferred (about 350 MB of 45 GB).
-usage: <xai-totalsegmentator venv python> fetch_xrays.py
+usage: <study venv python> fetch_xrays.py
 """
 import csv
 from pathlib import Path
