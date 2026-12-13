@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: chest X-ray detection</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=230a3c4d"></head><body>
+<link rel="stylesheet" href="style.css?v=562d08d6"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="docs.html">Documentation</a></nav>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav>
 </header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
@@ -20,6 +20,7 @@
 <main id="main">
  <div class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-local" aria-selected="true" aria-controls="local">Local: one image</button><button role="tab" id="t-global" aria-selected="false" aria-controls="global" tabindex="-1">Global: all explained detections</button></div>
  <section id="local" role="tabpanel" aria-labelledby="t-local">
+  <section class="finding trust" id="trust" aria-live="polite" hidden></section>
   <div class="views">
    <figure><canvas id="c0" role="img"></canvas><figcaption>Radiologist's box in green, detector's box dashed cyan</figcaption></figure>
    <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
@@ -35,8 +36,9 @@
 </main></div>
 <footer class="note">X-rays: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH ChestX-ray14</a>, provided by the NIH Clinical Center (Wang et al., ChestX-ray8, CVPR 2017); resized to 224 px and overlaid with model outputs. Model: <a href="https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l">YOLO26l trained on VinDr-CXR</a> (AGPL-3.0, <a href="https://github.com/NextBai/chesteye">code</a>). <strong>Not for medical use.</strong></footer>
 <script src="detect_data.js?v=909ec152"></script>
+<script src="verdict.js?v=82a0464e"></script>
 <script src="bar.js?v=eb54546c"></script>
 <script>window.PAGE={dir:'detect',scripts:'detect.py, then detect_explain.py',score:'Detector probability for',allDetected:true,
  scoreText:r=>r.score.toFixed(2),
  note:g=>`${g.targets} correct detections (same finding, score of at least 0.02, overlap with the box of at least 0.4) from ${g.patients} patients. The explained score is the class probability times the overlap with the detector's own box. Deletion and insertion hide or restore blocks of the image, because scattered single pixels add noise of their own. A share can exceed 1: a partly restored image sometimes scores higher than the full one, mostly for weak detections.`};</script>
-<script src="viewer.js?v=41f5acbc"></script></body></html>
+<script src="viewer.js?v=4b3a4bce"></script></body></html>

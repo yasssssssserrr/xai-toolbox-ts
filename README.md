@@ -13,6 +13,12 @@ the viewer. The project does not support other models yet.
 
 [Documentation](https://xai-toolbox.amplify.app/docs.html): every control, dataset, method and score in plain words.
 
+## Scorecard
+
+`scorecard.html` compares every method with its location-only reference across the three tasks, and each viewer page says
+for the case on screen whether the model relies on what the map marks. A method counts as better or worse only when the
+95% interval of the paired difference excludes zero. The comparisons are not corrected for their number.
+
 ## Main finding
 
 On average, no compared method beat a plain distance-to-organ map on ROAD, a test of whether the model relies on the

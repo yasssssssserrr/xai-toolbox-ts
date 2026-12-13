@@ -35,6 +35,8 @@ async function render(){
  $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} <small>vs ${pc(b.inside)} for the reference</small>`],
   ...X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} <small>vs ${two(b[k])} for the reference</small>`])
  ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
+ const tests=X.metrics.filter(([k])=>!['inside','pointing','randomised'].includes(k)).map(([k,label,better])=>({label,here:V.one(s[k],b[k],better),all:V.judge((X.stats.all.all[k][m]||{}).vs,better)}));
+ $('trust').hidden=false;$('trust').innerHTML=V.banner(tests,names[m],'Reference: where boxes of this finding usually are.');
  if(r.labels)labelChart(r,f)}
 // every label of the classifier for the image on screen: its score, and Deep SHAP's total relevance for it
 function labelChart(r,f){$('labels').innerHTML=labelTable(r.labels,f,'Model score')}

@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: CT segmentation</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=230a3c4d"></head><body>
+<link rel="stylesheet" href="style.css?v=562d08d6"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="docs.html">Documentation</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
 <aside class="side" aria-label="Controls">
@@ -36,6 +36,7 @@
 <main id="main">
  <div class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-local" aria-selected="true" aria-controls="local">Local: one case</button><button role="tab" id="t-global" aria-selected="false" aria-controls="global" tabindex="-1">Global: all cases</button></div>
  <section id="local" role="tabpanel" aria-labelledby="t-local">
+  <section class="finding trust" id="trust" aria-live="polite" hidden></section>
   <div class="views">
    <figure><canvas id="c0" role="img"></canvas><figcaption>CT with the predicted organ outlined in green</figcaption></figure>
    <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
@@ -54,6 +55,7 @@
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
 <script src="data.js?v=1206f7e6"></script>
+<script src="verdict.js?v=82a0464e"></script>
 <script src="bar.js?v=eb54546c"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
@@ -114,8 +116,15 @@ function render(){
  <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
  <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>
  <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;
+ trust(r,m);
  // rewritten only when it changes, so a screen reader is not interrupted on every slice
  if($('facts').dataset.html!==facts){$('facts').dataset.html=facts;$('facts').innerHTML=facts}}
+// only the audited organs, at the layer fixed in analysis.py, have scores
+function trust(r,m){const s=!r.upload&&(X.global.organs[r.organ]||{}).stats,audited=!m.param||S.choice[m.id].endsWith('decoder.stages.1');
+ const tests=X.global.metrics.filter(t=>t[0]!=='randomised').map(([k,l,better])=>{const rows=s&&audited?s.metrics[k]:{},a=rows[m.id],b=rows.distance;
+  return{label:l,here:a&&b?V.one(a.values[r.case],b.values[r.case],better):null,all:a?V.judge(a.vs_baseline,better):null}});
+ const html=V.banner(tests,m.label,tests.some(t=>t.here)?'Reference: distance to the organ.':'Scores exist for liver and pancreas in the example cases, at decoder stage 1.');
+ $('trust').hidden=false;if($('trust').dataset.html!==html){$('trust').dataset.html=html;$('trust').innerHTML=html}}
 function pick(){drawOrgans();const r=run();if(!r){return}
  if(!r.d){delete $('facts').dataset.html;$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),e=>{if(run()===r)$('facts').textContent='Could not load this case'+(e&&e.message?': '+e.message:'.')});return}
  $('slice').max=r.shape[0]-1;$('slice').value=S.slice[r.id]??(r.shape[0]>>1);$('liveMsg').textContent='';panel();render();}

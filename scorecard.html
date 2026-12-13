@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veriscope: scorecard</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=562d08d6"></head><body>
+<a class="skip" href="#main">Skip to the scorecard</a>
+<header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="index.html">Segmentation</a> <a href="xray.html">Classification</a> <a href="detect.html">Detection</a> <a href="docs.html">Documentation</a></nav></header>
+<main id="main" class="board">
+ <h2 class="title">Which heat maps can you trust?</h2>
+ <p class="lede">Each explanation method is compared with a map that never looks at the model and only knows where things usually are. A method is <strong>better</strong> or <strong>worse</strong> only when the 95% interval of the difference excludes zero. <a href="docs.html#verdicts">How this is decided</a></p>
+ <p class="note">Read each block on its own: tasks use different models, references and tests. Many comparisons are shown and none is corrected for that, so read them as a description, not as proof.</p>
+ <div id="blocks"></div>
+</main>
+<footer class="note">Data and model credits are on each viewer page. <strong>Not for clinical or medical use.</strong></footer>
+<script src="data.js?v=1206f7e6"></script>
+<script src="xray_data.js?v=5fc8741c"></script>
+<script>const CLS=window.XRAY;</script>
+<script src="detect_data.js?v=909ec152"></script>
+<script>const DET=window.XRAY;</script>
+<script src="verdict.js?v=82a0464e"></script>
+<script>
+const FAITH=['road_gap','road','deletion','insertion'];
+// cells: {test id: [mean, verdict]} per method; only the tests that ask "does the model rely on it" are counted
+function block(title,reference,tests,rows){
+ const rel=tests.filter(t=>FAITH.includes(t[0])),loc=tests.filter(t=>!FAITH.includes(t[0])&&t[0]!=='randomised'),cols=[...rel,...loc];
+ const wins=r=>rel.filter(([k])=>r.cells[k]&&r.cells[k][1]==='better').length;
+ return `<section class="card"><h3>${title}</h3><p class="note">Reference: ${reference}.</p><div class="scroll"><table>
+ <thead><tr><td></td><th scope="colgroup" colspan="${rel.length+1}">Does the model rely on what is marked?</th>${loc.length?`<th scope="colgroup" colspan="${loc.length}">Does it point where a radiologist would?</th>`:''}</tr>
+ <tr><th scope="col">Method</th><th scope="col">Clearly better on</th>${cols.map(t=>`<th scope="col">${t[1]}</th>`).join('')}</tr></thead>
+ <tbody>${rows.sort((a,b)=>wins(b)-wins(a)).map(r=>`<tr><th scope="row">${r.name}</th><td><strong>${wins(r)} of ${rel.length}</strong></td>${cols.map(([k])=>{const c=r.cells[k];return `<td>${c?`${V.badge(c[1])} <small>${c[0].toFixed(2)}</small>`:V.badge(null)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`}
+function segmentation(organ){const G=window.XAI.global,s=(G.organs[organ]||{}).stats;if(!s)return'';
+ const tests=G.metrics.filter(m=>m[0]!=='randomised');
+ const rows=G.methods.filter(([i])=>i!=='distance'&&i!=='random'&&tests.some(([k])=>s.metrics[k][i])).map(([i,name])=>({name,cells:Object.fromEntries(tests.filter(([k])=>s.metrics[k][i]).map(([k,,better])=>[k,[s.metrics[k][i].mean,V.judge(s.metrics[k][i].vs_baseline,better)]]))}));
+ return block(`CT segmentation, ${organ} (${s.cases.length} cases)`,'distance to the organ',tests,rows)}
+function images(X,title){const s=X.stats.all,tests=X.metrics.filter(([k])=>k!=='randomised'&&s.all[k]);
+ const rows=X.methods.filter(([i])=>i!=='prior').map(([i,name])=>({name,cells:Object.fromEntries(tests.filter(([k])=>s.all[k][i]).map(([k,,better])=>[k,[s.all[k][i].mean,V.judge(s.all[k][i].vs,better)]]))}));
+ return block(`${title} (${s.targets} boxed findings, ${s.patients} patients)`,'where boxes of the finding usually are',tests,rows)}
+document.getElementById('blocks').innerHTML=segmentation('liver')+segmentation('pancreas')+images(CLS,'Chest X-ray classification')+images(DET,'Chest X-ray detection');
+</script></body></html>

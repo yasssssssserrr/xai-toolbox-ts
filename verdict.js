@@ -1,0 +1,22 @@
+// One rule for every page: is a method better than the reference map that knows only the location?
+// Over all cases it needs a 95% interval of the paired difference (method - reference) that excludes 0.
+(function(root){
+const sign=better=>better==='higher'?1:-1;
+const judge=(d,better)=>!d||d.lo==null||d.hi==null?null:d.lo*sign(better)>0&&d.hi*sign(better)>0?'better':d.lo*sign(better)<0&&d.hi*sign(better)<0?'worse':'unclear';
+const one=(a,b,better)=>a==null||b==null?null:Math.abs(a-b)<1e-9?'same':(a-b)*sign(better)>0?'better':'worse';
+const TEXT={better:'▲ better',worse:'▼ worse',unclear:'≈ no clear difference',same:'≈ same'};
+const badge=v=>`<span class="v v-${v||'none'}">${TEXT[v]||'not tested'}</span>`;
+// tests: [{label,here,all}] - "here" is this case, "all" is every case
+function banner(tests,method,note){
+ const scored=tests.filter(t=>t.here);
+ if(!scored.length)return `<h2>Does the model rely on what this map marks?</h2><p><strong>Not tested.</strong> ${note}</p>`;
+ const won=scored.filter(t=>t.here==='better').length,clear=tests.filter(t=>t.all==='better').length;
+ return `<h2>Does the model rely on what this map marks?</h2><p><strong>Here ${method} beats the location-only reference on ${won} of ${scored.length} tests; across all cases it is clearly better on ${clear} of ${tests.length}.</strong> The tests hide or restore what the map marks and watch the model. ${note}</p>
+ <ul class="tests">${tests.map(t=>`<li><b>${t.label}</b> here ${badge(t.here)} all cases ${badge(t.all)}</li>`).join('')}</ul>`}
+const api={judge,one,badge,banner};
+if(typeof module!=='undefined'){module.exports=api;return}
+root.V=api;
+// larger images on demand
+for(const fig of document.querySelectorAll('.views figure')){const b=document.createElement('button');b.type='button';b.className='zoom';b.textContent='Enlarge';b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{const big=fig.classList.toggle('big');b.textContent=big?'Shrink':'Enlarge';b.setAttribute('aria-pressed',big)};fig.append(b)}
+})(this);

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: documentation</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=230a3c4d"></head><body>
+<link rel="stylesheet" href="style.css?v=562d08d6"></head><body>
 <a class="skip" href="#main">Skip to the text</a>
 <header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="index.html">Back to the viewer</a></nav></header>
 <main id="main" class="doc">
@@ -84,6 +84,9 @@
 <dt>vs reference, vs baseline</dt><dd>The method minus the reference map, on the same cases. If the interval includes 0, there is no clear difference.</dd>
 </dl>
 
+<h2 id="verdicts">Verdicts and the scorecard</h2>
+<p>Every verdict compares a method with a reference map that never looks at the model: distance to the organ for CT, the usual place of a finding's box for X-rays. Across all cases a method is <strong>better</strong> or <strong>worse</strong> only when the 95% t-interval of the paired difference excludes zero; otherwise there is <strong>no clear difference</strong>. For a single case the page only says which of the two scored better there.</p>
+<p>The question "does the model rely on what is marked?" is answered by ROAD, deletion and insertion. Landing inside the radiologist's box is shown separately and never counts towards it. Views without stored scores say "not tested". The comparisons are not corrected for their number.</p>
 <h2 id="labels">All labels chart (classification)</h2>
 <p>Under each X-ray, one row per label of the classifier.</p>
 <dl>
