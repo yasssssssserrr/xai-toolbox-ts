@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: CT segmentation</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=006bf804"></head><body>
+<link rel="stylesheet" href="style.css?v=230a3c4d"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="docs.html">Documentation</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
@@ -14,8 +14,8 @@
    <label><input type="radio" name="source" value="upload" id="srcUpload"><span>Upload a CT</span></label></div>
   <div id="storedBox"><label class="f" for="case">Case</label><select id="case"></select></div>
   <div id="uploadBox" hidden class="drop">
-   <p class="hint">NIfTI file (.nii or .nii.gz), one 3D CT. It is copied only into this toolbox's <code>uploads</code> folder, segmented on this computer, and you can delete it below.</p>
-   <input type="file" id="file" accept=".nii,.gz,.nii.gz" aria-label="Choose a CT file">
+   <p class="hint">NIfTI file (.nii or .nii.gz) with one 3D CT, or a .zip of one DICOM CT series. It is copied only into this toolbox's <code>uploads</code> folder, segmented on this computer, and you can delete it below.</p>
+   <input type="file" id="file" accept=".nii,.gz,.nii.gz,.zip" aria-label="Choose a CT file">
    <p class="msg" id="upMsg" role="status" aria-live="polite"></p>
    <button class="link" id="upDelete" hidden>Delete this upload</button></div>
   <label class="f" id="organLbl">Organ</label>
@@ -42,19 +42,19 @@
    <figure><canvas id="c2" role="img"></canvas><figcaption id="cap2"></figcaption></figure></div>
   <div class="controls"><div><label class="f" for="slice" style="margin-top:0"><span>Slice <output id="sliceOut"></output></span></label><input type="range" id="slice" min="0" value="0"></div>
    <div class="legend" aria-hidden="true"><span>low</span><i></i><span>high relevance</span></div></div>
-  <dl class="facts" id="facts"></dl></section>
+  <dl class="facts" id="facts" aria-live="polite"></dl></section>
  <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
   <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
- <p id="headline"><strong>No explanation method did better than a very simple map that only colours what is close to the organ.</strong> The test (ROAD) removes the marked voxels and watches how much the model's output changes; this holds in all 6 cases tested (liver and pancreas).</p>
- <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest. Deletion and insertion are more mixed. One layer left out of the comparison, Grad-CAM at the last decoder stage, does score higher on liver, but it mostly restates the model's own output.</p></details>
+ <p id="headline"><strong>On average, no explanation method did better than a very simple map that only colours what is close to the organ.</strong> The test (ROAD) removes the marked voxels and watches how much the model's output changes; this was checked on 18 liver and 18 pancreas cases.</p>
+ <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest; it beat the simple map in 1 of 18 liver cases, and occlusion did in 1 of 18 pancreas cases. Layers left out of the comparison do better: Grad-CAM at the last decoder stage beats the simple map on all 18 liver cases, though it follows the model's own output closely, and LayerCAM at decoder stage 0 roughly equals it on pancreas. Deletion also favours the simple map, but on insertion Integrated Gradients and Expected Gradients beat it in most cases.</p></details>
 </section>
   <div class="seg" role="radiogroup" aria-label="Organ" id="gOrgans"></div>
   <p class="note">Share of squared attribution that falls inside the predicted organ, one value per example case (bar = min to max over cases, tick = mean). It shows where a map is strong. It does not show whether the model relies on that area. <strong>How to read:</strong> one line per method; the dark tick is the average case, the light bar runs from the lowest to the highest. The distance reference is strongest inside the organ by design, so a method that does not beat it has only shown where the organ is.</p>
   <div id="gbars"></div><div id="faith"></div></section>
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
-<script src="data.js?v=85f852fc"></script>
-<script src="bar.js?v=2dfb254b"></script>
+<script src="data.js?v=1206f7e6"></script>
+<script src="bar.js?v=eb54546c"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
 const organName=o=>{const side=o.match(/_(left|right)(?=_|$)/),n=(side?side[1]+' ':'')+o.replace(/_(left|right)(?=_|$)/,'').replaceAll('_',' ');return n[0].toUpperCase()+n.slice(1)};
@@ -62,9 +62,9 @@ const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const volumes=v=>({ct:dec(v.ct),mask:dec(v.mask),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))});
 const loading={};
 async function loadOrgan(r){const res=await fetch(`/api/organ?upload=${r.upload}&organ=${r.organ}`),v=await res.json();if(!res.ok)throw new Error(v.error);
- Object.assign(r,{shape:v.shape,mask_voxels:v.voxels,d:volumes(v)})}
+ Object.assign(r,{shape:v.shape,mask_voxels:v.voxels,width_mm:v.width_mm,d:volumes(v)})}
 function load(r){if(r.upload)return loading[r.id]??=loadOrgan(r).finally(()=>delete loading[r.id]);
- return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js`;
+ return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js?v=${r.v}`;
  s.onload=()=>{r.d=volumes(window.XAI_CASES[r.id]);ok()};s.onerror=()=>{delete loading[r.id];s.remove();fail()};document.head.append(s)})}
 const S={source:'stored',case:X.runs[0].case,organ:'liver',method:'layercam',choice:{},live:{},up:null,liveIds:null,slice:{}};
 for(const m of X.methods)if(m.param)S.choice[m.id]=m.param.options[m.param.default].key;
@@ -110,12 +110,14 @@ function render(){
  if(ref&&r.d.maps[ref])draw($('c2'),r,z,r.d.maps[ref],a,thr,`${M[ref].label} over the CT, ${nm}`);
  const pc=v=>v==null?'n/a':(v*100).toFixed(1)+'%',inside=lv?lv.inside:r.inside_mass&&r.inside_mass[id];
  const t=r.timing_s&&typeof r.timing_s==='object'?Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0).toFixed(1)+' s (whole run)':'n/a';
- $('facts').innerHTML=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels</dd></div>
+ const facts=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels${r.width_mm<=15?` <small class="warn">Thin: at most ${r.width_mm} mm across at 3 mm voxels, so read the maps with care.</small>`:''}</dd></div>
  <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
  <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>
- <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;}
+ <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;
+ // rewritten only when it changes, so a screen reader is not interrupted on every slice
+ if($('facts').dataset.html!==facts){$('facts').dataset.html=facts;$('facts').innerHTML=facts}}
 function pick(){drawOrgans();const r=run();if(!r){return}
- if(!r.d){$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),e=>{if(run()===r)$('facts').textContent='Could not load this case'+(e&&e.message?': '+e.message:'.')});return}
+ if(!r.d){delete $('facts').dataset.html;$('facts').textContent='Loading the case...';load(r).then(()=>run()===r&&pick(),e=>{if(run()===r)$('facts').textContent='Could not load this case'+(e&&e.message?': '+e.message:'.')});return}
  $('slice').max=r.shape[0]-1;$('slice').value=S.slice[r.id]??(r.shape[0]>>1);$('liveMsg').textContent='';panel();render();}
 function setSource(s){S.source=s;$('storedBox').hidden=s!=='stored';$('uploadBox').hidden=s!=='upload';pick();}
 // ---- live recompute
@@ -139,7 +141,7 @@ async function poll(id){for(;;){const j=await(await fetch('/api/job?id='+id)).js
   if(j.error&&!j.state)throw new Error(j.error);if(j.state==='error')throw new Error(j.error);
   if(j.state==='done')return adoptUpload(id,j);upMsg(j.step+'...');await new Promise(r=>setTimeout(r,1500));}}
 $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;
- if(!/\.nii(\.gz)?$/i.test(f.name)){upMsg('Please choose a .nii or .nii.gz file.','err');return}
+ if(!/\.(nii(\.gz)?|zip)$/i.test(f.name)){upMsg('Please choose a .nii, .nii.gz or DICOM .zip file.','err');return}
  const x=new XMLHttpRequest();x.open('POST','/api/upload?filename='+encodeURIComponent(f.name));x.setRequestHeader('X-XAI-Local','1');x.setRequestHeader('Content-Type','application/octet-stream');
  x.upload.onprogress=e=>e.lengthComputable&&upMsg(`Uploading ${(e.loaded/e.total*100).toFixed(0)}%...`);
  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(_){}if(x.status!==202)return upMsg(j.error||'Upload failed.','err');
@@ -153,7 +155,7 @@ function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===o
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
-const COLORS={seg_gradcam:'#7c3aed',layercam:'#0369a1',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#101828',occlusion:'#067647'};
+const COLORS={seg_gradcam:'#7c3aed',hirescam:'#0e7490',layercam:'#0369a1',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#101828',occlusion:'#067647'};
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o.profiles[i]),W=640,H=280,L=40,B=34,n=G.edges_mm.length-1;
@@ -167,7 +169,8 @@ function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o
  ${G.edges_mm.filter((_,k)=>k%3===0).map(e=>`<text text-anchor="middle" x="${L+(e-G.edges_mm[0])/(G.edges_mm[n]-G.edges_mm[0])*(W-L-8)}" y="${H-18}">${e}</text>`).join('')}
  <text text-anchor="middle" x="${(W+L)/2}" y="${H-3}">distance to organ surface in mm (negative = inside)</text>
  ${ids.map(i=>Object.values(o.profiles[i].cases).map(p=>line(p,i,'opacity=".18"')).join('')+line(o.profiles[i].mean,i,`stroke-width="2.5"${i==='distance'?' stroke-dasharray="6 3"':''}`)).join('')}</svg>
- <p class="note">${ids.map(i=>`<span style="white-space:nowrap;margin-right:14px"><b style="color:${COLORS[i]}">&#9644;</b> ${G.methods.find(m=>m[0]===i)[1]}</span>`).join(' ')}</p>`}
+ <p class="note">${ids.map(i=>`<span style="white-space:nowrap;margin-right:14px"><b style="color:${COLORS[i]}">&#9644;</b> ${G.methods.find(m=>m[0]===i)[1]}</span>`).join(' ')}</p>
+ <details><summary>The same chart as a table</summary><div class="scroll"><table><caption>Mean attribution by distance to the organ surface (1 = the map's average)</caption><thead><tr><th scope="col">Method</th>${G.edges_mm.slice(0,-1).map((e,k)=>`<th scope="col">${e} to ${G.edges_mm[k+1]} mm</th>`).join('')}</tr></thead><tbody>${ids.map(i=>`<tr><th scope="row">${G.methods.find(m=>m[0]===i)[1]}</th>${o.profiles[i].mean.map(v=>`<td>${num(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
 function globalDetail(org){const G=X.global,o=G.organs[org];if(!o){$('faith').innerHTML=`<p class="note">Fewer than three cases have ${organName(org).toLowerCase()}, so there is no aggregate.</p>`;return}
  const name=Object.fromEntries(G.methods),ids=G.methods.map(m=>m[0]);
  const nCases=Math.max(...Object.values(o.profiles).map(p=>Object.keys(p.cases).length));

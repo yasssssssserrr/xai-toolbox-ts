@@ -21,6 +21,7 @@ import threading
 import time
 import traceback
 import uuid
+import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -35,6 +36,7 @@ sys.path.insert(0, str(REPO / "src"))
 PORT = int(os.environ.get("XAI_PORT", "8765"))
 UPLOADS = HERE / "uploads"
 MAX_UPLOAD_BYTES, MAX_VOXELS, MIN_ORGAN_VOXELS = 1_500_000_000, 12_000_000, 50
+MAX_DICOM_FILES, MAX_DICOM_BYTES = 3000, 2_000_000_000
 CLASS_IDS = {name: i for i, name in class_map["total"].items()}  # all 117 structures of the --fast model
 METHODS = {m["id"]: m for m in json.loads((HERE / "methods.json").read_text(encoding="utf-8"))}
 LIVE = {i: m for i, m in METHODS.items() if "live" in m}
@@ -203,9 +205,36 @@ def organ_view(uid: str, organ: str) -> dict:
     zi, yy, xx = build.crop_slices(mask)
     crop3 = lambda v: v[zi][:, yy, xx]  # noqa: E731
     ref = build.norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
-    return {"voxels": int(mask.sum()), "shape": [len(zi), int(yy.stop - yy.start), int(xx.stop - xx.start)],
+    return {"voxels": int(mask.sum()), "width_mm": build.width_mm(mask), "shape": [len(zi), int(yy.stop - yy.start), int(xx.stop - xx.start)],
             "ct": build.u8(crop3(np.clip((xp - lo) / (hi - lo), 0, 1)) * 255), "mask": build.u8(crop3(mask) * 255),
             "maps": {"distance": build.u8(crop3(ref) * 255)}}
+
+
+def dicom_to_nifti(archive, out) -> None:
+    """The CT series in a .zip of DICOM files, written as NIfTI; the largest series if there are several."""
+    import SimpleITK as sitk
+
+    if not zipfile.is_zipfile(archive):
+        raise BadRequest("the file is not a zip archive")
+    with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory() as tmp:
+        members = [m for m in z.infolist() if not m.is_dir()]
+        if len(members) > MAX_DICOM_FILES or sum(m.file_size for m in members) > MAX_DICOM_BYTES:
+            raise BadRequest("the zip holds too many or too large files for one CT series")
+        for i, m in enumerate(members):  # our own names: paths inside the zip are never used
+            with z.open(m) as src, open(os.path.join(tmp, f"{i:05}.dcm"), "wb") as dst:
+                shutil.copyfileobj(src, dst)
+        reader = sitk.ImageSeriesReader()
+        series = [reader.GetGDCMSeriesFileNames(tmp, s) for s in reader.GetGDCMSeriesIDs(tmp)]
+        files = max(series, key=len, default=())
+        if len(files) < 2:
+            raise BadRequest("no DICOM series with several slices was found in the zip")
+        head = sitk.ImageFileReader()
+        head.SetFileName(files[0])
+        head.ReadImageInformation()
+        if not head.HasMetaDataKey("0008|0060") or head.GetMetaData("0008|0060").strip() != "CT":
+            raise BadRequest("the DICOM series is not a CT scan")
+        reader.SetFileNames(files)
+        sitk.WriteImage(reader.Execute(), str(out))
 
 
 def segment_job(uid: str, path) -> None:
@@ -213,6 +242,10 @@ def segment_job(uid: str, path) -> None:
     job = JOBS[uid]
     try:
         with LOCK:
+            if path.suffix == ".zip":
+                job.update(state="running", step="Reading the DICOM series")
+                dicom_to_nifti(path, path.with_name("ct.nii.gz"))
+                path = path.with_name("ct.nii.gz")
             job.update(state="running", step="Loading the segmentation model")
             x, labels = scan_ct(path, lambda s: job.update(step=s))
             np.savez(UPLOADS / uid / "scan.npz", x=x, labels=labels)
@@ -279,15 +312,15 @@ class Handler(SimpleHTTPRequestHandler):
         if u.path != "/api/upload":
             return self.send_error(404)
         name = q.get("filename", "").lower()
-        if not name.endswith((".nii", ".nii.gz")):
-            return self.reply(400, {"error": "upload a NIfTI file (.nii or .nii.gz)"})
+        if not name.endswith((".nii", ".nii.gz", ".zip")):
+            return self.reply(400, {"error": "upload a NIfTI file (.nii or .nii.gz) or a .zip of one DICOM series"})
         size = int(self.headers.get("Content-Length") or 0)
         if size <= 0 or size > MAX_UPLOAD_BYTES:
             return self.reply(413, {"error": "file is empty or larger than 1.5 GB"})
         uid = uuid.uuid4().hex
         folder = UPLOADS / uid
         folder.mkdir(parents=True)
-        dest = folder / ("ct.nii.gz" if name.endswith(".gz") else "ct.nii")
+        dest = folder / ("dicom.zip" if name.endswith(".zip") else "ct.nii.gz" if name.endswith(".gz") else "ct.nii")
         with open(dest, "wb") as f:
             left = size
             while left:

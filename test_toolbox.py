@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -91,3 +92,50 @@ def test_choice_bar_lists_the_methods_each_page_shows():
     assert bar["xray.html"] == [list(m[:2]) for m in classify.METHODS]
     assert bar["detect.html"] == [list(m[:2]) for m in detect_explain.METHODS]
 
+
+
+def _dicom_zip(tmp_path, modality="CT"):
+    sitk = pytest.importorskip("SimpleITK")
+    volume = np.arange(12 * 8 * 8, dtype=np.int16).reshape(12, 8, 8)
+    writer = sitk.ImageFileWriter()
+    writer.KeepOriginalImageUIDOn()
+    archive = tmp_path / "series.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        for i, plane in enumerate(volume):
+            image = sitk.GetImageFromArray(plane[None])
+            image.SetSpacing((2.0, 2.0, 5.0))
+            for tag, value in (("0008|0060", modality), ("0020|000d", "1.2.3"), ("0020|000e", "1.2.3.4"),
+                               ("0008|0018", f"1.2.3.4.{i}"), ("0020|0032", f"0\\0\\{5 * i}"),
+                               ("0020|0037", "1\\0\\0\\0\\1\\0"), ("0020|0013", str(i))):
+                image.SetMetaData(tag, value)
+            writer.SetFileName(str(tmp_path / "slice.dcm"))
+            writer.Execute(image)
+            z.write(tmp_path / "slice.dcm", f"../../nested/{i}")  # a hostile path inside the zip is never used
+    return archive, volume
+
+
+def test_a_zipped_dicom_series_becomes_a_ct_volume(tmp_path):
+    nib = pytest.importorskip("nibabel")
+    archive, volume = _dicom_zip(tmp_path)
+    server.dicom_to_nifti(archive, tmp_path / "ct.nii.gz")
+    ct = nib.load(tmp_path / "ct.nii.gz")
+    assert ct.shape == (8, 8, 12) and ct.header.get_zooms() == (2.0, 2.0, 5.0)
+    assert np.array_equal(np.asanyarray(ct.dataobj), volume.transpose(2, 1, 0))
+    assert not (tmp_path.parent / "nested").exists()
+
+
+def test_uploads_that_are_not_a_ct_series_are_refused(tmp_path):
+    archive, _ = _dicom_zip(tmp_path, modality="MR")
+    with pytest.raises(server.BadRequest, match="CT"):
+        server.dicom_to_nifti(archive, tmp_path / "ct.nii.gz")
+    (tmp_path / "junk.zip").write_bytes(b"not a zip")
+    with pytest.raises(server.BadRequest, match="zip"):
+        server.dicom_to_nifti(tmp_path / "junk.zip", tmp_path / "ct.nii.gz")
+
+
+def test_width_of_a_thin_structure():
+    mask = np.zeros((20, 20, 20), bool)
+    mask[:, 9:11, 9:11] = True
+    assert build.width_mm(mask) <= 9
+    mask[:, 2:18, 2:18] = True
+    assert build.width_mm(mask) > 30

@@ -5,7 +5,8 @@ const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const stem=(f,i)=>`${f}_${i.replace('.png','')}`;
 const loading={},S={method:X.methods[0][0]};
 const names=Object.fromEntries(X.methods.map(m=>[m[0],m[1]])),ref='prior';
-const load=id=>loading[id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`${P.dir}/${id}.js`;
+const load=id=>loading[id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`${P.dir}/${id}.js?m=${X.methods.length}`; // a new method changes these files: skip the cached one
+
  s.onload=()=>{const v=window.XRAY_CASES[id];ok({ct:dec(v.ct),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))})};
  s.onerror=()=>{delete loading[id];s.remove();fail()};document.head.append(s)});
 const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};

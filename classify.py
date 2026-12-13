@@ -25,9 +25,11 @@ SIZE, PER_FINDING = 224, 10
 WEIGHTS = "densenet121-res224-pc"
 BLUR_PX, BACKGROUNDS, IG_STEPS, SEGMENTS, SAMPLES, WINDOW, STRIDE = 10, 16, 32, 64, 500, 32, 16
 FRACTIONS = np.linspace(0, 1, 11)
+FINER_LABELS, FINER_ALPHA = 3, 1.0  # the defaults of the official integration (pytorch-grad-cam)
 
 METHODS = [
     ("gradcam", "Grad-CAM", "Reads the last layer of the network, so the map is coarse (7 x 7 squares, enlarged)."),
+    ("finer_cam", "Finer-CAM", f"Like Grad-CAM, but marks what separates this finding from the {FINER_LABELS} findings the model scores most like it."),
     ("integrated_gradients", "Integrated Gradients", f"Turns a blurred X-ray into the real one in {IG_STEPS} steps and adds up how each point changes the score."),
     ("occlusion", "Occlusion", f"Blurs one {WINDOW} px square at a time and measures how much the score drops."),
     ("lime", "LIME", f"Cuts the X-ray into about {SEGMENTS} regions, hides random sets of them {SAMPLES} times and estimates which ones matter."),
@@ -156,7 +158,25 @@ def superpixels(x):
     return torch.from_numpy(seg.astype(np.int64))[None, None].to(x.device)
 
 
-def explain(net, x, target: int, backgrounds, seed: int = 0, only=None) -> dict[str, np.ndarray]:
+def finer_neighbours(logits, target: int, comparable: list[int]) -> list[int]:
+    """The FINER_LABELS comparable labels whose logits are closest to the target's, never the target itself."""
+    others = [k for k in comparable if k != target]
+    return [others[i] for i in (logits[others] - logits[target]).abs().argsort()[:FINER_LABELS].tolist()]
+
+
+def finer_score(logits, target: int, comparable: list[int], alpha: float = FINER_ALPHA):
+    """(B,1) what Finer-CAM explains: the target logit minus its closest labels (Zhang et al., CVPR 2025).
+
+    Adapted to a multi-label model: the closest labels are weighted by their sigmoid, not by a softmax. Batch of one.
+    """
+    import torch
+
+    z = logits[:, finer_neighbours(logits[0].detach(), target, comparable)]
+    w = torch.sigmoid(z)
+    return logits[:, [target]] - alpha * (w * z).sum(1, keepdim=True) / w.sum(1, keepdim=True)
+
+
+def explain(net, x, target: int, backgrounds, comparable: list[int], seed: int = 0, only=None) -> dict[str, np.ndarray]:
     """Signed attribution per method for the raw logit `target`; Deep SHAP also returns its completeness error."""
     import torch
     from captum import attr
@@ -168,6 +188,9 @@ def explain(net, x, target: int, backgrounds, seed: int = 0, only=None) -> dict[
     run = {
         "gradcam": lambda: attr.LayerAttribution.interpolate(
             attr.LayerGradCam(net, net[0]).attribute(x, target=target, relu_attributions=True), (SIZE, SIZE), "bilinear"),
+        "finer_cam": lambda: attr.LayerAttribution.interpolate(
+            attr.LayerGradCam(lambda i: finer_score(net(i), target, comparable), net[0]).attribute(
+                x, target=0, relu_attributions=True), (SIZE, SIZE), "bilinear"),
         "integrated_gradients": lambda: attr.IntegratedGradients(net).attribute(
             x, baselines=base, target=target, n_steps=IG_STEPS, internal_batch_size=16),
         "occlusion": lambda: attr.Occlusion(net).attribute(
@@ -304,6 +327,7 @@ def main() -> None:
         if hasattr(mod, "reset_parameters"):
             mod.reset_parameters()
 
+    comparable = [k for k, name in enumerate(names) if name and np.isfinite(threshs[k])]  # the other outputs are dummies
     images = sorted({i for _, i in keys})
     pick = np.random.default_rng(0).permutation(len(images))
     pool = [images[i] for i in pick[:BACKGROUNDS * 2]]  # twice as many, so the own patient can be left out
@@ -325,7 +349,7 @@ def main() -> None:
         mask = np.any([box_mask(r["box"], width, height) for r in group], axis=0)
         target = names.index(finding)
         backgrounds = torch.cat([v for i, v in pool_x.items() if i.split("_")[0] != patient][:BACKGROUNDS]).to(device)
-        maps = explain(net, x, target, backgrounds, seed=n)
+        maps = explain(net, x, target, backgrounds, comparable, seed=n)
         error = completeness_error(net, x, target, backgrounds, maps["deep_shap"])
         maps = {k: positive(v) for k, v in maps.items()}
         maps["prior"] = prior_map(rows, finding, patient)
@@ -338,7 +362,7 @@ def main() -> None:
                "scores": {k: {"inside": inside_box(v, mask), "pointing": pointing_hit(v, mask),
                               **faithfulness(net, x, v, target, t, seed=n)} for k, v in maps.items()}}
         if (finding, image) in shown:
-            after = explain(broken, x, target, backgrounds, seed=n)
+            after = explain(broken, x, target, backgrounds, comparable, seed=n)
             for k, v in after.items():
                 a, b = maps[k].ravel(), positive(v).ravel()
                 rho = spearmanr(a, b).statistic if a.std() > 0 and b.std() > 0 else 0.0
@@ -351,6 +375,35 @@ def main() -> None:
         records.append(rec)
         if n % 20 == 0:
             print(f"{n + 1}/{len(keys)} {finding} {image} completeness error {error:.3f}", flush=True)
+
+    for n, r in enumerate(records):  # methods added after a record was cached: compute only those
+        missing = [m for m, _, _ in METHODS if m not in r["scores"]]
+        if not missing:
+            continue
+        finding, image = r["finding"], r["image"]
+        group = boxes[(finding, image)]
+        x, width, height = load_image(DATA / image)
+        x = x.to(device)
+        mask = np.any([box_mask(b["box"], width, height) for b in group], axis=0)
+        target, t = names.index(finding), float(threshs[names.index(finding)])
+        backgrounds = torch.cat([v for i, v in pool_x.items() if i.split("_")[0] != r["patient"]][:BACKGROUNDS]).to(device)
+        maps = {k: positive(v) for k, v in explain(net, x, target, backgrounds, comparable, seed=n, only=missing).items()}
+        for k, v in maps.items():
+            r["scores"][k] = {"inside": inside_box(v, mask), "pointing": pointing_hit(v, mask),
+                              **faithfulness(net, x, v, target, t, seed=n)}
+        if (finding, image) in shown:
+            for k, v in explain(broken, x, target, backgrounds, comparable, seed=n, only=missing).items():
+                a, b = maps[k].ravel(), positive(v).ravel()
+                rho = spearmanr(a, b).statistic if a.std() > 0 and b.std() > 0 else 0.0
+                r["scores"][k]["randomised"] = abs(float(rho))
+            page = OUT / f"{finding}_{image[:-4]}.js"
+            head, body = page.read_text("utf-8").split("]=", 1)
+            volumes = json.loads(body[:-1])
+            volumes["maps"].update({k: u8(v * 255) for k, v in maps.items()})
+            page.write_text(f"{head}]={json.dumps(volumes)};", encoding="utf-8")
+        (RUNS / f"{finding}_{image[:-4]}.json").write_text(json.dumps(r))
+        if n % 100 == 0:
+            print(f"added {', '.join(missing)}: {n + 1}/{len(records)}", flush=True)
 
     for r in records:  # every label of the model, for the images the page shows; also fills older cache files
         if (r["finding"], r["image"]) not in shown or "labels" in r:

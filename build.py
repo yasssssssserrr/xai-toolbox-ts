@@ -9,7 +9,9 @@ Needs numpy and scipy only. No network access of any kind.
 usage: python build.py [path-to-xai-totalsegmentator]
 """
 import base64
+import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -20,7 +22,7 @@ import analysis
 
 HERE = Path(__file__).parent
 REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "xai-totalsegmentator"
-Z_STEP, MARGIN = 3, 8
+Z_STEP, MARGIN = int(os.environ.get("XAI_Z_STEP", "3")), 8  # 1 keeps every slice (3x the file size)
 
 
 def u8(a: np.ndarray) -> str:
@@ -42,6 +44,11 @@ def crop_slices(mask: np.ndarray) -> tuple[list[int], slice, slice]:
     zs, ys, xs = (span(mask, i) for i in range(3))
     zi = list(range(max(0, zs.min() - MARGIN), min(mask.shape[0], zs.max() + MARGIN + 1), Z_STEP))
     return zi, slice(max(0, ys.min() - MARGIN), ys.max() + MARGIN + 1), slice(max(0, xs.min() - MARGIN), xs.max() + MARGIN + 1)
+
+
+def width_mm(mask: np.ndarray) -> int:
+    """Width of the thickest part of the structure: twice the deepest voxel's distance to the outside."""
+    return int(round((2 * distance_transform_edt(np.pad(mask, 1)).max() - 1) * analysis.VOXEL_MM))
 
 
 def map_ids(method: dict) -> list[tuple[str, str]]:
@@ -78,7 +85,7 @@ def build_run(run: Path, methods: list[dict]) -> dict | None:
     inside = {k: float((v[mask] ** 2).sum() / max((v**2).sum(), 1e-12)) for k, v in maps.items()}
     return {
         "id": run.name, "case": r["case"], "organ": r["organ"], "shape": list(crop(ct).shape),
-        "dice": r["dice_pred_vs_gt"], "mask_voxels": r["mask_voxels"], "device": r.get("device"),
+        "dice": r["dice_pred_vs_gt"], "mask_voxels": r["mask_voxels"], "width_mm": width_mm(mask), "device": r.get("device"),
         "timing_s": r.get("timing_s"), "inside_mass": inside,
         "ct": u8(crop(ct) * 255), "mask": u8(crop(mask) * 255),
         "maps": {k: u8(crop(v) * 255) for k, v in maps.items()},
@@ -127,7 +134,9 @@ def main() -> None:
     for r in runs:
         volumes = {k: r.pop(k) for k in ("ct", "mask", "maps")}
         f = HERE / "cases" / f"{r['id']}.js"
-        f.write_text(f"(window.XAI_CASES=window.XAI_CASES||{{}})[{json.dumps(r['id'])}]={json.dumps(volumes)};", encoding="utf-8")
+        text = f"(window.XAI_CASES=window.XAI_CASES||{{}})[{json.dumps(r['id'])}]={json.dumps(volumes)};"
+        f.write_text(text, encoding="utf-8")
+        r["v"] = hashlib.sha256(text.encode()).hexdigest()[:8]  # the page asks for this version of the case file
         sizes.append(f.stat().st_size)
     data = {"methods": methods, "global": global_analysis(found, methods), "runs": runs}
     (HERE / "data.js").write_text("window.XAI=" + json.dumps(data) + ";", encoding="utf-8")

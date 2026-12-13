@@ -2,7 +2,7 @@
 // every page lists all methods, so the choice is complete before the button opens another page (test_toolbox.py keeps them current)
 const METHODS={
 "index.html":[["seg_gradcam","Seg-Grad-CAM"],["hirescam","HiResCAM"],["layercam","LayerCAM"],["integrated_gradients","Integrated Gradients"],["expected_gradients","Expected Gradients"],["occlusion","Occlusion (48 mm cubes)"]],
-"xray.html":[["gradcam","Grad-CAM"],["integrated_gradients","Integrated Gradients"],["occlusion","Occlusion"],["lime","LIME"],["kernel_shap","KernelSHAP"],["deep_shap","Deep SHAP"]],
+"xray.html":[["gradcam","Grad-CAM"],["finer_cam","Finer-CAM"],["integrated_gradients","Integrated Gradients"],["occlusion","Occlusion"],["lime","LIME"],["kernel_shap","KernelSHAP"],["deep_shap","Deep SHAP"]],
 "detect.html":[["drise","D-RISE"],["occlusion","Occlusion"],["integrated_gradients","Integrated Gradients"],["gradcam","Grad-CAM"]]
 };
 // returns the method this page should open with: the one asked for in the address, or its own default

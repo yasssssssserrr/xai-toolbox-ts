@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: documentation</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=006bf804"></head><body>
+<link rel="stylesheet" href="style.css?v=230a3c4d"></head><body>
 <a class="skip" href="#main">Skip to the text</a>
 <header><h1><img src="logo.svg" alt="" width="34" height="34">Veriscope</h1><nav><a href="index.html">Back to the viewer</a></nav></header>
 <main id="main" class="doc">
@@ -29,7 +29,7 @@
 <dt>Compare with (CT)</dt><dd>Which reference map is shown third, next to the chosen method, or none.</dd>
 <dt>Finding, Image (X-ray)</dt><dd>The finding to explain and the image. "detected" means the model reports it, "missed" means it does not.</dd>
 <dt>Only images where the model detects the finding</dt><dd>On the classification Global tab, leaves out missed images.</dd>
-<dt>Recompute live, Upload a CT</dt><dd>Only in a local copy of the project. The online demo shows stored results.</dd>
+<dt>Recompute live, Upload a CT</dt><dd>Only in a local copy of the project. The online demo shows stored results. An upload is a NIfTI file or a .zip of one DICOM CT series.</dd>
 <dt>Green, dashed cyan</dt><dd>On CT, green outlines the organ the model predicted. On X-rays, green is the radiologist's box and dashed cyan is the detector's box.</dd>
 </dl>
 
@@ -50,6 +50,7 @@
 <h2 id="methods">Explanation methods</h2>
 <dl>
 <dt>Grad-CAM, Seg-Grad-CAM</dt><dd>Looks at the internal feature maps of one layer and weights them by how much they raise the answer. Quick and coarse. "Seg" is the version for segmentation.</dd>
+<dt>Finer-CAM (classification)</dt><dd>A CVPR 2025 method (<a href="https://arxiv.org/abs/2501.11309">Zhang et al.</a>, <a href="https://github.com/Imageomics/Finer-CAM">code</a>). Grad-CAM asks what raises the score of a finding. Finer-CAM asks what raises it above the 3 findings the model scores most like it, so shared areas fade. It was designed for one-answer classifiers; here the 3 findings are weighted by their own scores because an X-ray can have several. The deletion, insertion and ROAD tests measure the score of the finding itself, not this difference.</dd>
 <dt>HiResCAM, LayerCAM</dt><dd>Variants of Grad-CAM that weight every position separately, which gives finer maps.</dd>
 <dt>Integrated Gradients</dt><dd>Starts from a blank or blurred input, turns it into the real one step by step, and adds up how each point changes the answer.</dd>
 <dt>Expected Gradients</dt><dd>Integrated Gradients that starts from parts of other scans instead of one blank input.</dd>
@@ -92,7 +93,7 @@
 
 <h2 id="limits">Limits</h2>
 <ul>
-<li>The CT tests of faithfulness use only 6 cases (liver and pancreas). Read them as examples, not as a benchmark.</li>
+<li>The CT tests of faithfulness use 18 cases of liver and pancreas from one model fold. Read them as examples, not as a benchmark.</li>
 <li>No statistical significance tests are reported.</li>
 <li>Small organs are only a few voxels wide at 3 mm.</li>
 <li>Radiologists' boxes cover only some findings, and a box is a rough outline.</li>

@@ -17,6 +17,7 @@ MIN_CASES = 3
 # (id, label, key in the audit's result files); layers fixed in advance: the audit's and the viewer's default
 METHODS = [("seg_gradcam", "Grad-CAM (decoder stage 1)", "gradcam/decoder.stages.1"),
            ("layercam", "LayerCAM (decoder stage 1)", "layercam/decoder.stages.1"),
+           ("hirescam", "HiResCAM (decoder stage 1)", "hirescam/decoder.stages.1"),
            ("integrated_gradients", "Integrated Gradients", "integrated_gradients"),
            ("expected_gradients", "Expected Gradients", "expected_gradients"),
            ("distance", "Distance to organ (baseline)", "distance_to_organ"),
@@ -88,7 +89,12 @@ def _similarity(rho: float) -> float:
 
 def case_metrics(run: Path, results: Path) -> dict:
     """{method id: {metric id: value}} of one audited run; a value a file lacks stays absent."""
+    local = run / "audit.json"  # audit.py writes this next to a run; the sibling's audit keeps one file per test
+    local = json.loads(local.read_text()) if local.exists() else None
+
     def load(name):
+        if local is not None:
+            return local.get(name.removesuffix(".json"), {})
         f = results / name
         return json.loads(f.read_text()).get(run.name, {}) if f.exists() else {}
 
@@ -101,7 +107,7 @@ def case_metrics(run: Path, results: Path) -> dict:
         v = {}
         if isinstance(road.get(key), dict):  # "random" holds a single MoRF score, not a gap
             v["road_gap"] = road[key]["gap"]
-        source = {"seg_gradcam": layers.get("decoder.stages.1"), "layercam": cams.get(key),
+        source = {"seg_gradcam": layers.get("decoder.stages.1"), "layercam": cams.get(key), "hirescam": cams.get(key),
                   "expected_gradients": eg or None, "distance": dist or None}.get(mid)
         if source:
             v.update({m: source[m] for m in ("deletion", "insertion") if m in source})

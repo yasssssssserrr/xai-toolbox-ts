@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from captum.attr import DeepLift
+from captum.attr import DeepLift, LayerGradCam
 
 import classify
 import fetch_xrays
@@ -67,3 +67,21 @@ def test_every_shown_image_has_a_named_score_and_relevance_for_each_label():
         labels = {l["label"]: l for l in r["labels"]}
         assert "" not in labels and len(labels) == len(r["labels"]) > 1
         assert all(0 <= l["score"] <= 1 and math.isfinite(l["relevance"]) for l in labels.values())
+
+
+def test_finer_cam_compares_with_the_closest_valid_labels_only():
+    logits = torch.tensor([2.0, 1.9, 2.0, -5.0, 2.5, 1.0])  # label 2 is a dummy output, so not comparable
+    near = classify.finer_neighbours(logits, 0, [0, 1, 3, 4, 5])
+    assert near == [1, 4, 5]
+
+
+def test_finer_cam_without_comparison_is_grad_cam():
+    torch.manual_seed(0)
+    features = torch.nn.Conv2d(1, 4, 3)
+    net = torch.nn.Sequential(features, torch.nn.ReLU(), torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(),
+                              torch.nn.Linear(4, 5)).eval()
+    x = torch.rand(1, 1, 8, 8)
+    plain = LayerGradCam(net, features).attribute(x, target=2, relu_attributions=True)
+    finer = LayerGradCam(lambda i: classify.finer_score(net(i), 2, list(range(5)), alpha=0.0), features).attribute(
+        x, target=0, relu_attributions=True)
+    assert torch.allclose(plain, finer)

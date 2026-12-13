@@ -52,7 +52,7 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 .track{position:relative;height:16px;background:#edf0f5;border-radius:4px}.rng{position:absolute;top:0;height:16px;background:#c9a6e2;border-radius:4px}.mean{position:absolute;top:-2px;height:20px;width:4px;background:var(--primary);border-radius:2px}
 table{border-collapse:collapse;width:100%;max-width:900px;font-size:.9rem}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
 thead th{font-size:.78rem;color:var(--muted)}tbody tr:hover{background:var(--card)}.scroll{overflow-x:auto}
-caption{text-align:left;font-weight:600;padding:14px 0 4px}td small{color:var(--muted)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}h3{font-size:1rem;margin:22px 0 4px}
+caption{text-align:left;font-weight:600;padding:14px 0 4px}td small{color:var(--muted)}.facts dd small.warn{color:var(--danger)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}h3{font-size:1rem;margin:22px 0 4px}
 summary::before{content:"";border:5px solid transparent;border-left-color:currentColor}details[open]>summary::before{transform:rotate(90deg)}
 svg text{fill:var(--muted)}
 .note{color:var(--muted);font-size:.85rem;max-width:90ch}footer{padding:4px 20px 24px;max-width:1700px;margin:0 auto}

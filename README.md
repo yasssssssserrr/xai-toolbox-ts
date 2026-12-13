@@ -15,11 +15,15 @@ the viewer. The project does not support other models yet.
 
 ## Main finding
 
-No compared method beat a plain distance-to-organ map on ROAD, a test of whether the model relies on the
-highlighted voxels, in any of the 6 audited cases (liver and pancreas). The comparison fixes Grad-CAM and LayerCAM at
-decoder stage 1 and includes Integrated Gradients, Expected Gradients and occlusion; LayerCAM came closest. Deletion
-and insertion are more mixed. Grad-CAM at the last decoder stage, left out of the comparison, does score higher on
-liver (0.81 against 0.76), but it mostly restates the model's own output.
+On average, no compared method beat a plain distance-to-organ map on ROAD, a test of whether the model relies on the
+highlighted voxels, on liver or pancreas (18 cases each). LayerCAM came closest; it beat the distance map in 1 of 18
+liver cases, and occlusion did in 1 of 18 pancreas cases. The comparison fixes Grad-CAM, LayerCAM and HiResCAM at
+decoder stage 1 and includes Integrated Gradients, Expected Gradients and occlusion.
+
+The layer matters. Outside the fixed comparison, Grad-CAM at the last decoder stage beats the distance map on liver in
+18 of 18 cases (0.80 against 0.76), though it follows the model's own output closely, and LayerCAM at decoder stage 0
+roughly equals it on pancreas (0.930 against 0.931, better in 10 of 18). The tests also disagree: ROAD and deletion
+favour the distance map, while on insertion Integrated Gradients and Expected Gradients beat it in 16 to 18 of 18 cases.
 
 ![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
 
@@ -28,10 +32,12 @@ liver (0.81 against 0.76), but it mostly restates the model's own output.
 ## Chest X-ray classification
 
 A second task: TorchXRayVision DenseNet121 (trained on PadChest) explained on the NIH images that have a finding box,
-with Grad-CAM, Integrated Gradients, occlusion, LIME, KernelSHAP and Deep SHAP ([live](https://xai-toolbox.amplify.app/xray.html)).
+with Grad-CAM, Finer-CAM ([CVPR 2025](https://arxiv.org/abs/2501.11309)), Integrated Gradients, occlusion, LIME, KernelSHAP and Deep SHAP ([live](https://xai-toolbox.amplify.app/xray.html)).
 
 Every method beats a map of where boxes usually sit on deletion, insertion and ROAD, with Integrated Gradients
-clearly ahead. None beats it at landing inside the radiologist's box. Averaged over 984 boxed findings from 726
+clearly ahead. None beats it at landing inside the radiologist's box. Finer-CAM did not improve on Grad-CAM here: the
+same share inside the box (14%), a lower hit rate (24% against 29%) and weaker ROAD (0.08 against 0.12). It still beats the map on deletion and ROAD, but on insertion only by a hair, and not on
+the images where the model detects the finding. Averaged over 984 boxed findings from 726
 patients; single findings differ. Not for medical use.
 
 ```powershell
@@ -103,7 +109,8 @@ loader.
   cava and urinary bladder (where the scan contains them).
 - Judge them by location, consistency between cases, and, for liver and pancreas, faithfulness (ROAD, deletion,
   insertion, weight randomisation) with 95% intervals against a distance baseline. See [docs/GLOBAL.md](docs/GLOBAL.md).
-- Recompute maps live and upload your own CT (`.nii`, `.nii.gz`) when you run it locally. An upload offers every one
+- Recompute maps live and upload your own CT (`.nii`, `.nii.gz` or a `.zip` of one DICOM
+  series) when you run it locally. An upload offers every one
   of the model's 117 structures that it finds in the scan.
 
 ## Run locally
@@ -134,6 +141,7 @@ or upload.
 | `methods.json` | Method registry. Add an entry to add a method or layer option |
 | `analysis.py` | Global analysis: distance profiles, consistency, statistics ([method and limits](docs/GLOBAL.md)) |
 | `fetch_cases.py` | Downloads named dataset cases into `data/` |
+| `audit.py` | Faithfulness tests for every liver and pancreas run, Expected Gradients for the other organs |
 | `precompute.py` | Computes maps for more organs or cases into `runs/` |
 | `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
 | `index.html` | The viewer, no framework and no external requests |
@@ -144,15 +152,14 @@ On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad
 
 ## Limits
 
-- 18 cases for maps and consistency, but only 6 for faithfulness. One fold of the `--fast` model. Treat the numbers as
-  examples, not as a benchmark.
-- "Inside organ" measures location, not faithfulness. Deletion and insertion were only tested for Seg-Grad-CAM,
-  Integrated Gradients and occlusion, on liver and pancreas.
-- Organs beyond liver and pancreas have no Expected Gradients, and no Dice unless a reference mask is present.
-- Small or thin structures are only a few voxels wide at 3 mm; read their maps with care.
-- NIfTI only, no DICOM. Uploaded scans have no reference segmentation, so no Dice.
-- Slices are cropped to the organ and every 3rd one is kept.
-- Not audited with a screen reader.
+- One fold of the 3 mm `--fast` model and 18 test cases. Treat the numbers as examples, not as a benchmark.
+- Faithfulness tests (ROAD, deletion, insertion, weight randomisation) cover liver and pancreas only. The other organs
+  have maps, Expected Gradients and consistency.
+- Organs without a reference mask have no Dice. Uploaded scans never have one.
+- Small or thin structures are only a few voxels wide at 3 mm. The viewer warns when the thickest part is 15 mm or less.
+- DICOM upload takes a `.zip` of one CT series and, like all uploads, works only with the local server.
+- Slices are cropped to the organ and every 3rd one is kept. Set `XAI_Z_STEP=1` before `build.py` to keep them all.
+- Checked with an automated accessibility audit, not by a person using a screen reader.
 
 ## Data
 
