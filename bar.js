@@ -1,13 +1,14 @@
-// the choice bar shared by the three pages: problem type -> model -> explanation method
+// the choice bar shared by the four pages: problem type -> model -> explanation method
 // every page lists all methods, so the choice is complete before the button opens another page (test_toolbox.py keeps them current)
 const METHODS={
 "index.html":[["seg_gradcam","Seg-Grad-CAM"],["hirescam","HiResCAM"],["layercam","LayerCAM"],["integrated_gradients","Integrated Gradients"],["expected_gradients","Expected Gradients"],["occlusion","Occlusion (48 mm cubes)"]],
 "xray.html":[["gradcam","Grad-CAM"],["finer_cam","Finer-CAM"],["integrated_gradients","Integrated Gradients"],["occlusion","Occlusion"],["lime","LIME"],["kernel_shap","KernelSHAP"],["deep_shap","Deep SHAP"]],
-"detect.html":[["drise","D-RISE"],["occlusion","Occlusion"],["integrated_gradients","Integrated Gradients"],["gradcam","Grad-CAM"]]
+"detect.html":[["drise","D-RISE"],["occlusion","Occlusion"],["integrated_gradients","Integrated Gradients"],["gradcam","Grad-CAM"]],
+"ultrasound.html":[["gradcam","Grad-CAM"],["integrated_gradients","Integrated Gradients"],["occlusion","Occlusion"]]
 };
 // returns the method this page should open with: the one asked for in the address, or its own default
 function chooser({current,show}){
- const tasks=[['index.html','Segmentation','TotalSegmentator (nnU-Net, 3 mm)','layercam'],['xray.html','Classification','DenseNet121 (PadChest)','gradcam'],['detect.html','Detection','YOLO26l (VinDr-CXR)','drise']];
+ const tasks=[['index.html','Segmentation','TotalSegmentator (nnU-Net, 3 mm)','layercam'],['xray.html','Classification','DenseNet121 (PadChest)','gradcam'],['detect.html','Detection','YOLO26l (VinDr-CXR)','drise'],['ultrasound.html','Ultrasound classification','USFM ViT-B (frozen) + linear layer','gradcam']];
  const here=tasks.find(t=>location.pathname.endsWith(t[0]))||tasks[0];
  const asked=new URLSearchParams(location.search).get('method');
  if(METHODS[here[0]].some(m=>m[0]===asked))current=asked;

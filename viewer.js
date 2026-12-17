@@ -27,16 +27,16 @@ async function render(){
  let d;try{d=await load(id)}catch(_){views.removeAttribute('aria-busy');V.show($('trust'),'');$('facts').textContent='Could not load this image.';return}
  if(rec()!==r||S.method!==m)return;
  views.removeAttribute('aria-busy');
- draw($('c0'),d,r.box,null,`${f} X-ray with box`,r.predicted);
+ draw($('c0'),d,r.box,null,`${f} ${P.noun||'X-ray'} with box`,r.predicted);
  draw($('c1'),d,r.box,d.maps[m],`${names[m]} heat map for ${f}`,r.predicted);
  draw($('c2'),d,r.box,d.maps[ref],`${names[ref]} heat map for ${f}`,r.predicted);
  $('cap1').textContent=names[m];$('cap2').textContent=names[ref];
  const s=r.scores[m],b=r.scores[ref],pc=v=>(v*100).toFixed(0)+'%',two=v=>v.toFixed(2);
- $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the box',`${pc(s.inside)} <small>vs ${pc(b.inside)} for the reference</small>`],
+ $('facts').innerHTML=[[`${P.score} ${f}`,P.scoreText(r)],['Attribution inside the '+(P.region||'box'),`${pc(s.inside)} <small>vs ${pc(b.inside)} for the reference</small>`],
   ...X.metrics.filter(([k])=>V.FAITH.includes(k)).map(([k,label,better])=>[`${label}, ${better} is better`,`${two(s[k])} <small>vs ${two(b[k])} for the reference</small>`])
  ].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
  const tests=X.metrics.filter(([k])=>V.FAITH.includes(k)).map(([k,label,better])=>({label,here:V.one(s[k],b[k],better),all:V.judge((X.stats.all.all[k][m]||{}).vs,better)}));
- V.show($('trust'),V.banner(tests,names[m],'Reference: where boxes of this finding usually are.'));
+ V.show($('trust'),V.banner(tests,names[m],P.reference||'Reference: where boxes of this finding usually are.'));
  title();
  if(r.labels)labelChart(r,f)}
 // every label of the classifier for the image on screen: its score, and Deep SHAP's total relevance for it
@@ -64,7 +64,8 @@ function tables(){
  $('gbody').innerHTML=h+labelSummary(key,found)}
 $('tables').innerHTML=`<label class="f" for="gfind">Finding</label><select id="gfind"></select><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="gfound"> Only images where the model detects the finding</label><div id="gbody"></div>`;
 fill($('gfind'),[['all','All findings'],...X.findings.map(f=>[f,f])]);$('gfind').onchange=$('gfound').onchange=()=>{tables();title()};if(P.allDetected)$('gfound').parentElement.style.display='none';tables();
-function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?'detected':'missed'})`]));render()}
+const W=P.words||['detected','missed'];
+ function images(){fill($('img'),X.images[$('find').value].map((r,i)=>[i,`${r.image.replace('.png','')} (${r.detected?W[0]:W[1]})`]));render()}
 fill($('find'),X.findings.map(f=>[f,f]));$('find').onchange=images;$('img').onchange=render;$('alpha').oninput=$('thr').oninput=render;
 S.method=chooser({current:S.method,show:m=>{S.method=m;tab(false);render()}});
 function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}title();history.replaceState(null,'',location.pathname+(g?'#global':''))}

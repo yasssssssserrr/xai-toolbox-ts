@@ -8,14 +8,14 @@ The CT viewer explains [TotalSegmentator](https://github.com/wasserth/TotalSegme
 (nnU-Net, `--fast`, 3 mm). Pick a case, an organ and a method, and compare the map with a simple map of the distance to
 the organ. This is a research demo, not for clinical use.
 
-There are three models, one each for segmentation, classification and detection. You choose one in the bar at the top of
+There are four models, one each for segmentation, classification, detection and ultrasound classification. You choose one in the bar at the top of
 the viewer. The project does not support other models yet.
 
 [Documentation](https://xai-toolbox.amplify.app/docs.html): every control, dataset, method and score in plain words.
 
 ## Scorecard
 
-`scorecard.html` compares every method with its location-only reference across the three tasks, and each viewer page says
+`scorecard.html` compares every method with its location-only reference across the four tasks, and each viewer page says
 for the case on screen whether the model relies on what the map marks. A method counts as better or worse only when the
 95% interval of the paired difference excludes zero. The comparisons are not corrected for their number.
 
@@ -110,6 +110,37 @@ Before running, put the checkpoint (`runs/detect/vinbig/yolo26l_imgsz1024-2/weig
 53 MB) at `data/models/yolo26l-vinbig/best.pt`. `detect.py` checks its SHA-256 and loads it with PyTorch's restricted
 loader.
 
+## Ultrasound classification
+
+A fourth task: benign or malignant breast tumour on [BUS-BRA](https://zenodo.org/records/8231412) ultrasound images, from the
+frozen [USFM](https://github.com/openmedlab/USFM) ViT-B (Jiao et al., *Medical Image Analysis* 96, 2024) and one linear
+layer trained on its 768 features. Nothing in USFM is fine-tuned. The network is written in plain torch (no mmcv, no mmsegmentation)
+and reproduces the official classification network's features to 2e-6; input handling is the official one (224 px,
+bicubic, ImageNet mean and std). Patients are split 70/15/15 with seed 0, and the decision threshold and the linear
+layer's penalty are chosen on the validation patients only.
+
+Test result (159 patients, 279 images): AUC 0.74, 95% interval 0.66 to 0.82 (bootstrap over patients). Sensitivity 0.62 and specificity
+0.74 at the validation threshold. This is a weak classifier, and the explanations describe it, not ultrasound diagnosis.
+
+Explanations of the malignant score, on the test images only: Grad-CAM on the ViT's patch tokens (last block), Integrated Gradients and
+occlusion, scored with classify.py's own functions against the drawn tumour outline, with a reference map of where tumours
+were in the training patients. Intervals are over patients. All three methods beat the reference on deletion and ROAD, and
+Grad-CAM and Integrated Gradients also on insertion (occlusion is not clearly different). None beats it at landing inside the
+tumour: 9%, 9% and 14% of the map is inside the outline, against 28% for the reference. Not for medical use.
+
+```powershell
+python ultrasound.py             # features, linear layer, test AUC (about 3 minutes on a CPU)
+python ultrasound.py --explain   # maps and scores for the test images (about 10 minutes on an RTX 5060 Ti)
+```
+
+**Licences and limits.** USFM's weights are CC BY-NC 4.0: non-commercial use only, which also limits this task. BUS-BRA is CC BY 4.0;
+it must be cited as Gómez-Flores, Gregorio-Calas and Pereira, *BUS-BRA: A Breast Ultrasound Dataset for Assessing Computer-aided Diagnosis
+Systems*, Medical Physics 51, 3110-3123, 2024, [doi 10.1002/mp.16812](https://doi.org/10.1002/mp.16812). USFM's pretraining images (about two million) are
+not listed, so **overlap with BUS-BRA cannot be ruled out**. `USFM_latest.pth` (Google Drive) is not committed; `usfm.py` checks its SHA-256
+(pinned from the file as first downloaded, since Drive publishes no hash) and loads it with PyTorch's restricted loader. The checkpoint has
+no weights for the official `fc_norm`, so it is a LayerNorm without parameters, which is what the official code starts from; unused checkpoint
+keys are `mask_token`, `norm.weight` and `norm.bias`. Put the file at `data/models/usfm/USFM_latest.pth` and unzip BUS-BRA into `data/bus_bra/`.
+
 ## What you can do
 
 - Compare methods: Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
@@ -191,3 +222,4 @@ The code in this repository is [MIT](LICENSE). That does not cover what it uses:
 - `detect.py` and `detect_explain.py` use the `ultralytics` library and a YOLO26l checkpoint, both AGPL-3.0. Using or
   sharing them together with that code follows the AGPL.
 - Images and other model weights keep their own terms, given in the sections above.
+- `usfm.py` and `ultrasound.py` use USFM's weights (CC BY-NC 4.0, non-commercial only) and BUS-BRA (CC BY 4.0).

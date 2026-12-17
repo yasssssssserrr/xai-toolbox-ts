@@ -13,12 +13,16 @@ import build
 import classify
 import detect_explain
 import server
+import ultrasound
 
 
 def test_norm_scales_to_unit_range_and_handles_empty_maps():
     assert build.norm(np.array([-2.0, 0.0, 4.0]), signed=False).max() == 1
     assert build.norm(np.array([-2.0, 0.0]), signed=True)[0] == 1
     assert not build.norm(np.zeros(5), signed=False).any()
+    sparse = np.zeros(1000)
+    sparse[0] = 42.0  # < 0.5% non-zero, so the 99.5th percentile is 0
+    assert build.norm(sparse, signed=False)[0] == 1.0
 
 
 def test_crop_slices_pads_around_the_organ_inside_the_volume():
@@ -75,8 +79,8 @@ def test_negative_correlation_after_randomisation_counts_as_similarity():
 def test_pages_link_the_current_scripts_and_styles():
     """Browsers keep old copies, so each link carries a hash of the file. On failure, put the new hash in the page."""
     here = Path(__file__).parent
-    for page in ("index.html", "xray.html", "detect.html", "docs.html", "scorecard.html"):
-        links = re.findall(r'(?:src|href)="((?:style\.css|bar\.js|viewer\.js|data\.js|xray_data\.js|detect_data\.js|verdict\.js)[^"]*)"', (here / page).read_text("utf-8"))
+    for page in ("index.html", "xray.html", "detect.html", "ultrasound.html", "docs.html", "scorecard.html"):
+        links = re.findall(r'(?:src|href)="((?:style\.css|bar\.js|viewer\.js|data\.js|xray_data\.js|detect_data\.js|ultrasound_data\.js|verdict\.js)[^"]*)"', (here / page).read_text("utf-8"))
         assert links, page
         for link in links:
             name = link.split("?")[0]
@@ -93,6 +97,7 @@ def test_choice_bar_lists_the_methods_each_page_shows():
     assert bar["index.html"] == [[m["id"], m["label"]] for m in stored if not m.get("reference")]
     assert bar["xray.html"] == [list(m[:2]) for m in classify.METHODS]
     assert bar["detect.html"] == [list(m[:2]) for m in detect_explain.METHODS]
+    assert bar["ultrasound.html"] == [list(m[:2]) for m in ultrasound.METHODS]
 
 
 

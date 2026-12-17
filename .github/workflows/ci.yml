@@ -22,6 +22,6 @@ jobs:
           uv run pytest -q
           uv run python scripts/check_site.py
       - name: Viewer tests
-        run: study/.venv/bin/python -m pytest -q test_toolbox.py test_classify.py test_detect.py
+        run: study/.venv/bin/python -m pytest -q test_toolbox.py test_classify.py test_detect.py test_usfm.py test_ultrasound.py
       - name: Verdict rule
         run: node test_verdict.js

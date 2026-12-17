@@ -4,7 +4,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=724bd369"></head><body>
 <a class="skip" href="#main">Skip to the scorecard</a>
-<header><h1><a href="index.html"><img src="logo.svg" alt="" width="34" height="34">Veriscope</a></h1><nav><a href="index.html">Segmentation</a> <a href="xray.html">Classification</a> <a href="detect.html">Detection</a> <a href="docs.html">Documentation</a></nav></header>
+<header><h1><a href="index.html"><img src="logo.svg" alt="" width="34" height="34">Veriscope</a></h1><nav><a href="index.html">Segmentation</a> <a href="xray.html">Classification</a> <a href="detect.html">Detection</a> <a href="ultrasound.html">Ultrasound</a> <a href="docs.html">Documentation</a></nav></header>
 <main id="main" class="board">
  <h2 class="title">Which heat maps can you trust?</h2>
  <p class="lede">Each explanation method is compared with a map that never looks at the model and only knows where things usually are. A method is <strong>better</strong> or <strong>worse</strong> only when the 95% interval of the difference excludes zero. <a href="docs.html#verdicts">How this is decided</a></p>
@@ -12,11 +12,13 @@
  <div id="blocks"></div>
 </main>
 <footer class="note">Data and model credits are on each viewer page. <strong>Not for clinical or medical use.</strong></footer>
-<script src="data.js?v=1206f7e6"></script>
+<script src="data.js?v=e639bebd"></script>
 <script src="xray_data.js?v=5fc8741c"></script>
 <script>const CLS=window.XRAY;</script>
 <script src="detect_data.js?v=909ec152"></script>
-<script>const DET=window.XRAY;</script>
+<script>const DET=window.XRAY;window.XRAY=null;</script>
+<script src="ultrasound_data.js?v=d42b604b"></script>
+<script>const US=window.XRAY;</script>
 <script src="verdict.js?v=0a39539f"></script>
 <script>
 // cells: {test id: [mean, verdict]} per method; only the tests that ask "does the model rely on it" are counted
@@ -31,8 +33,8 @@ function segmentation(organ){const G=window.XAI.global,s=(G.organs[organ]||{}).s
  const tests=G.metrics.filter(m=>m[0]!=='randomised');
  const rows=G.methods.filter(([i])=>i!=='distance'&&i!=='random'&&tests.some(([k])=>s.metrics[k][i])).map(([i,name])=>({name,cells:Object.fromEntries(tests.filter(([k])=>s.metrics[k][i]).map(([k,,better])=>[k,[s.metrics[k][i].mean,V.judge(s.metrics[k][i].vs_baseline,better)]]))}));
  return block(`CT segmentation, ${organ} (${s.cases.length} cases)`,'distance to the organ',tests,rows)}
-function images(X,title){const s=X.stats.all,tests=X.metrics.filter(([k])=>k!=='randomised'&&s.all[k]);
+function images(X,title,what='boxed findings',reference='where boxes of the finding usually are'){const s=X.stats.all,tests=X.metrics.filter(([k])=>k!=='randomised'&&s.all[k]);
  const rows=X.methods.filter(([i])=>i!=='prior').map(([i,name])=>({name,cells:Object.fromEntries(tests.filter(([k])=>s.all[k][i]).map(([k,,better])=>[k,[s.all[k][i].mean,V.judge(s.all[k][i].vs,better)]]))}));
- return block(`${title} (${s.targets} boxed findings, ${s.patients} patients)`,'where boxes of the finding usually are',tests,rows)}
-document.getElementById('blocks').innerHTML=segmentation('liver')+segmentation('pancreas')+images(CLS,'Chest X-ray classification')+images(DET,'Chest X-ray detection');
+ return block(`${title} (${s.targets} ${what}, ${s.patients} patients)`,reference,tests,rows)}
+document.getElementById('blocks').innerHTML=segmentation('liver')+segmentation('pancreas')+images(CLS,'Chest X-ray classification')+images(DET,'Chest X-ray detection')+(US?images(US,'Breast ultrasound classification','test images','where tumours usually are in the training patients'):'');
 </script></body></html>

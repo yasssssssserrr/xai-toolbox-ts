@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veriscope: ultrasound classification</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=724bd369"></head><body>
+<a class="skip" href="#main">Skip to the viewer</a>
+<header><h1><a href="index.html"><img src="logo.svg" alt="" width="34" height="34">Veriscope</a></h1><nav><a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav>
+</header>
+<form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
+<div class="layout">
+<aside class="side" aria-label="Controls">
+ <section class="card"><h2><b>1</b>Data</h2>
+  <label class="f" for="find">True class</label><select id="find"></select>
+  <label class="f" for="img">Image</label><select id="img"></select></section>
+ <section class="card"><h2><b>2</b>Display</h2>
+  <label class="f" for="alpha"><span>Heat opacity: <output id="alphaOut">60</output>%</span></label><input type="range" id="alpha" min="0" max="100" value="60">
+  <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">10</output>%</span></label><input type="range" id="thr" min="0" max="95" value="10">
+  <p class="hint" id="mnote"></p></section>
+</aside>
+<main id="main">
+ <div class="tabs" role="tablist" aria-label="View"><button role="tab" id="t-local" aria-selected="true" aria-controls="local">Local: one image</button><button role="tab" id="t-global" aria-selected="false" aria-controls="global" tabindex="-1">Global: all test images</button></div>
+ <section id="local" role="tabpanel" aria-labelledby="t-local">
+  <section class="finding trust" id="trust" aria-live="polite" hidden></section>
+  <div class="views">
+   <figure><canvas id="c0" role="img"></canvas><figcaption>Ultrasound with a box around the tumour outline in green</figcaption></figure>
+   <figure><canvas id="c1" role="img"></canvas><figcaption id="cap1"></figcaption></figure>
+   <figure><canvas id="c2" role="img"></canvas><figcaption id="cap2"></figcaption></figure></div>
+  <div class="legend" aria-hidden="true" style="margin-top:14px"><span>low</span><i></i><span>high evidence for malignant</span></div>
+  <dl class="facts" id="facts" aria-live="polite"></dl></section>
+ <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
+  <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
+  <p id="headline"><strong>On this classifier, Grad-CAM, Integrated Gradients and occlusion all mark pixels the model really uses better than a map of where tumours usually are, on deletion and ROAD (and on insertion for the first two). None of them marks the tumour: each lands inside the drawn outline far less often than that location-only map does.</strong></p>
+  <details><summary>Details and limits</summary><p id="details">Averaged over 279 test images from 159 patients (intervals are over patients; images of one patient are not independent). The classifier is weak: test AUC 0.74 (95% interval 0.66 to 0.82), and right on 196 of 279 images. Share of the map inside the tumour outline: Grad-CAM 9%, Integrated Gradients 9%, occlusion 14%, against 28% for the reference; pointing-game hit rate 7%, 0% and 22% against 61%. On the 20 images shown, half of Grad-CAM's strongest points lie within 12 px of the image border, which is 20% of the area; this was not tested on all images. The ROAD gap of the reference is slightly below zero (-0.06), so beating it is a low bar. Occlusion is not clearly better than the reference on insertion. Weight randomisation (20 images): the maps change a lot after scrambling the weights (similarity 0.03 Integrated Gradients, 0.13 occlusion, 0.22 Grad-CAM). That the model relies on pixels outside the tumour may mean it uses other cues (device, skin, shadows); that was not tested. USFM's pretraining images are not listed, so overlap with BUS-BRA cannot be ruled out. A research demo, not for medical use.</p></details>
+ </section>
+  <div id="tables"></div></section>
+</main></div>
+<footer class="note">Images: <a href="https://zenodo.org/records/8231412">BUS-BRA</a> (Gómez-Flores, Gregorio-Calas and Pereira, <em>Medical Physics</em> 51, 3110-3123, 2024, <a href="https://doi.org/10.1002/mp.16812">doi 10.1002/mp.16812</a>; CC BY 4.0), resized to 224 px and overlaid with model outputs. Model: <a href="https://github.com/openmedlab/USFM">USFM</a> ViT-B (Jiao et al., <em>Medical Image Analysis</em> 96, 2024), frozen, with one linear layer trained here. USFM's weights are CC BY-NC 4.0: non-commercial use only. Its pretraining images are not listed, so overlap with BUS-BRA cannot be ruled out. <strong>Research demo. Not for medical use.</strong></footer>
+<script src="ultrasound_data.js?v=d42b604b"></script>
+<script src="verdict.js?v=0a39539f"></script>
+<script src="bar.js?v=5371c61b"></script>
+<script>window.PAGE={dir:'ultrasound',scripts:'ultrasound.py, then ultrasound.py --explain',score:'Malignant score, true class',words:['classified correctly','classified wrongly'],noun:'ultrasound',region:'tumour outline',
+  reference:'Reference: where tumours usually are in the training patients.',allDetected:false,
+  scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'right':'wrong'} side of the threshold, 0.50)`,
+  note:(g,shown)=>`${g.targets} test images from ${g.patients} patients; the classifier is right on ${g.detected}. The maps explain the malignant score. Scores use the tumour outline, not the box. Weight randomisation is measured on the ${shown} images shown per class.`};</script>
+<script src="viewer.js?v=cea854c6"></script></body></html>

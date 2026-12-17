@@ -16,6 +16,7 @@
 <dt>Segmentation</dt><dd>The model marks which voxels of a CT scan belong to an organ.</dd>
 <dt>Classification</dt><dd>The model says which findings it sees in a chest X-ray.</dd>
 <dt>Detection</dt><dd>The model draws a box around each finding in a chest X-ray.</dd>
+<dt>Ultrasound classification</dt><dd>The model says whether a breast tumour in an ultrasound image is benign or malignant. The maps explain its malignant score.</dd>
 <dt>Local tab</dt><dd>One case or image: the input, the map of the chosen method, and a reference map.</dd>
 <dt>Global tab</dt><dd>All cases or images together, with the main finding and the test results.</dd>
 </dl>
@@ -38,6 +39,8 @@
 <dt>CT: TotalSegmentator dataset v2.0.1</dt><dd>Public CT scans with organ masks (Wasserthal et al., Radiology: AI, 2023, CC BY 4.0). The viewer uses 18 cases from the test split, mostly from Siemens scanners.</dd>
 <dt>X-ray: NIH ChestX-ray14</dt><dd>Public chest X-rays from the NIH Clinical Center (Wang et al., CVPR 2017). Only the images with a box drawn for a finding are used, so the maps can be checked against it. Images are resized to 224 pixels for classification.</dd>
 <dt>Training data of the X-ray models</dt><dd>The classifier was trained on PadChest and the detector on VinDr-CXR. The NIH images are new to both.</dd>
+<dt>Ultrasound: BUS-BRA</dt><dd>1,875 breast ultrasound images of 1,064 patients with biopsy-proven benign or malignant tumours and a drawn tumour outline (Gómez-Flores, Gregorio-Calas and Pereira, Medical Physics 51, 2024, <a href="https://doi.org/10.1002/mp.16812">doi 10.1002/mp.16812</a>, CC BY 4.0). Patients are split 70/15/15 into train, validation and test with a fixed seed, so no patient is in two parts. Only test patients are explained; the linear layer and its decision threshold never saw them.</dd>
+<dt>Training data of the ultrasound model</dt><dd>USFM was pretrained on about two million ultrasound images whose sources are not listed, so overlap with BUS-BRA cannot be ruled out.</dd>
 </dl>
 
 <h2 id="models">Models</h2>
@@ -45,10 +48,12 @@
 <dt>TotalSegmentator (nnU-Net, 3 mm)</dt><dd>The fast, low-resolution version, one fold. <a href="https://github.com/wasserth/TotalSegmentator">Code</a>.</dd>
 <dt>DenseNet121 (PadChest)</dt><dd>From <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a>; weights CC BY 4.0.</dd>
 <dt>YOLO26l (VinDr-CXR)</dt><dd>A <a href="https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l">published checkpoint</a>, AGPL-3.0.</dd>
+<dt>USFM ViT-B (frozen) + linear layer</dt><dd>The <a href="https://github.com/openmedlab/USFM">USFM</a> ultrasound foundation model (Jiao et al., Medical Image Analysis 96, 2024), with weights that are frozen: nothing in it is fine-tuned. One linear layer on its 768 features is trained here. The weights are CC BY-NC 4.0, so non-commercial use only.</dd>
 </dl>
 
 <h2 id="methods">Explanation methods</h2>
 <dl>
+<dt>Grad-CAM on ViT tokens (ultrasound)</dt><dd>The patch tokens after the last transformer block, the layer just before the model pools them, form a 14 x 14 grid of features. They are weighted by the average gradient of the malignant score, summed, kept if positive and enlarged. The layer was fixed before any result was seen.</dd>
 <dt>Grad-CAM, Seg-Grad-CAM</dt><dd>Looks at the internal feature maps of one layer and weights them by how much they raise the answer. Quick and coarse. "Seg" is the version for segmentation.</dd>
 <dt>Finer-CAM (classification)</dt><dd>A CVPR 2025 method (<a href="https://arxiv.org/abs/2501.11309">Zhang et al.</a>, <a href="https://github.com/Imageomics/Finer-CAM">code</a>). Grad-CAM asks what raises the score of a finding. Finer-CAM asks what raises it above the 3 findings the model scores most like it, so shared areas fade. It was designed for one-answer classifiers; here the 3 findings are weighted by their own scores because an X-ray can have several. The deletion, insertion and ROAD tests measure the score of the finding itself, not this difference.</dd>
 <dt>HiResCAM, LayerCAM</dt><dd>Variants of Grad-CAM that weight every position separately, which gives finer maps.</dd>
@@ -66,12 +71,13 @@
 <dl>
 <dt>Distance to organ (CT)</dt><dd>Colours voxels by how close they are to the predicted organ.</dd>
 <dt>Where boxes usually are (X-ray)</dt><dd>Shows where boxes of this finding lie in other patients. It never looks at the image.</dd>
+<dt>Where tumours usually are (ultrasound)</dt><dd>Shows the share of training patients whose tumour covers each point. It never looks at the image.</dd>
 </dl>
 
 <h2 id="scores">Scores and tests</h2>
 <p>The tests ask two questions. Location: is the map where the organ or finding is? Faithfulness: does the model really use what the map marks? A map can pass one and fail the other.</p>
 <dl>
-<dt>Attribution inside organ, inside the box</dt><dd>Location. How much of the map lies inside the organ or the radiologist's box. CT counts the squared values, so strong points weigh more.</dd>
+<dt>Attribution inside organ, inside the box</dt><dd>Location. How much of the map lies inside the organ, the radiologist's box or (ultrasound) the drawn tumour outline. CT counts the squared values, so strong points weigh more.</dd>
 <dt>Pointing game</dt><dd>Location. Is the strongest point of the map inside the box? The hit rate is the share of images where it is.</dd>
 <dt>Dice</dt><dd>Not about the explanation: how well the predicted organ overlaps the reference mask. 1 is a perfect match.</dd>
 <dt>Deletion (lower is better)</dt><dd>Faithfulness. Hide the most relevant points first and watch the model's answer. If the map is right, the answer falls fast.</dd>
@@ -101,5 +107,6 @@
 <li>Small organs are only a few voxels wide at 3 mm.</li>
 <li>Radiologists' boxes cover only some findings, and a box is a rough outline.</li>
 <li>The detector finds few of the small findings, and only its correct detections are explained.</li>
+<li>Ultrasound: one dataset, one split, and 159 test patients, so the intervals are wide. The linear layer's penalty was chosen on a small validation set. The page draws a box around the tumour outline, but the scores use the outline itself. Explanations of the malignant score on benign images are shown too, as that is what the model computes. Images of one patient are not independent, so intervals are over patients.</li>
 </ul>
 </main></body></html>

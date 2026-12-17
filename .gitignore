@@ -14,3 +14,6 @@ xray/
 xray_data.js
 detect/
 detect_data.js
+# ultrasound classification: generated data, downloaded BUS-BRA and USFM weights are under data/ and runs/
+ultrasound/
+ultrasound_data.js
