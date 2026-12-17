@@ -31,7 +31,7 @@ def u8(a: np.ndarray) -> str:
 
 def norm(m: np.ndarray, signed: bool) -> np.ndarray:
     a = np.abs(m) if signed else np.clip(m, 0, None)
-    hi = np.percentile(a, 99.5)
+    hi = np.percentile(a, 99.5) or float(a.max())
     return np.clip(a / hi, 0, 1) if hi > 0 else a * 0
 
 
