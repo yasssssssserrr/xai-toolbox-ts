@@ -90,6 +90,23 @@ def test_pages_link_the_current_scripts_and_styles():
             assert link == f"{name}?v={digest}", (page, link)
 
 
+def test_deploy_zip_has_forward_slash_paths_and_stops_on_a_missing_folder(tmp_path):
+    import make_deploy_zip as m
+
+    for name in m.FILES:
+        (tmp_path / name).write_text("x")
+    for folder in m.FOLDERS[:-1]:
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "a.js").write_text("x")
+    with pytest.raises(SystemExit):  # the last folder was never generated
+        m.build_zip(tmp_path / "out.zip", tmp_path)
+    (tmp_path / m.FOLDERS[-1]).mkdir()
+    (tmp_path / m.FOLDERS[-1] / "a.js").write_text("x")
+    assert m.build_zip(tmp_path / "out.zip", tmp_path) == len(m.FILES) + len(m.FOLDERS)
+    names = zipfile.ZipFile(tmp_path / "out.zip").namelist()
+    assert "cases/a.js" in names and not any("\\" in n for n in names)
+
+
 def test_choice_bar_lists_the_methods_each_page_shows():
     here = Path(__file__).parent
     bar = json.loads(re.search(r"const METHODS=(\{.*?\});", (here / "bar.js").read_text("utf-8"), re.S).group(1))

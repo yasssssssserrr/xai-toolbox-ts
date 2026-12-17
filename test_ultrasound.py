@@ -58,6 +58,13 @@ def test_linear_layer_separates_a_linear_problem_and_matches_raw_features():
     assert u.auc(y, x @ w + b) > 0.9 and abs(w[0]) > 3 * np.abs(w[1:]).max()
 
 
+def test_explain_cache_changes_when_the_classifier_is_retrained(tmp_path):
+    a, b = tmp_path / "a.npz", tmp_path / "b.npz"
+    np.savez(a, w=np.ones(3), b=0.0, threshold=0.1)
+    np.savez(b, w=np.ones(3), b=0.0, threshold=0.2)
+    assert u.probe_tag(a) == u.probe_tag(a) and u.probe_tag(a) != u.probe_tag(b)
+
+
 def test_table_without_a_patient_column_stops(tmp_path):
     f = tmp_path / "t.csv"
     f.write_text("ID,Pathology\nbus_0001-l,benign\n", encoding="utf-8")

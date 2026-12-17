@@ -227,7 +227,9 @@ def explain(net, x, only=None) -> dict[str, np.ndarray]:
 
 
 def randomise(net, seed: int = 0):
-    """A copy with every weight re-drawn (backbone and linear layer), for the weight randomisation test."""
+    """A copy with the weights of every layer re-drawn (backbone and linear layer), for the weight randomisation test.
+
+    The layer-scale vectors and the query/value biases keep their trained values; every matrix around them is new."""
     import copy
 
     import torch
@@ -297,12 +299,18 @@ def u8(a) -> str:
     return classify.u8(a)
 
 
+def probe_tag(path) -> str:
+    """Short hash of the trained linear layer: cached explanations belong to one classifier, so a retrain starts a new cache."""
+    import hashlib
+
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:10]
+
+
 def explain_test_images(limit: int | None = None) -> None:
     """Explain every test image, score the maps against the tumour outline, write ultrasound_data.js and ultrasound/*.js."""
     import torch
 
     rows, patients, y, parts = load_table_and_split()
-    by_id = {r["id"]: r for r in rows}
     saved = np.load(RUNS / "probe.npz")
     done = json.loads((RUNS / "checkpoint1.json").read_text())
     if not np.isclose(float(saved["threshold"]), done["threshold"]):
@@ -316,7 +324,7 @@ def explain_test_images(limit: int | None = None) -> None:
     test = [r for r, k in zip(rows, parts) if k == 2]
     order = np.random.default_rng(SEED).permutation(len(test))
     shown = {test[i]["id"] for c in CLASSES for i in [j for j in order if test[j]["malignant"] == (c == "Malignant")][:PER_CLASS]}
-    cache, out = RUNS / "explain", HERE / "ultrasound"
+    cache, out = RUNS / "explain" / probe_tag(RUNS / "probe.npz"), HERE / "ultrasound"
     cache.mkdir(parents=True, exist_ok=True)
     out.mkdir(exist_ok=True)
     records = []

@@ -1,4 +1,4 @@
-# <img src="logo.svg" alt="" width="32" height="32"> Veriscope
+# <img src="logo.png" alt="" width="32" height="32"> Veriscope
 
 Veriscope draws heat maps of what a medical imaging model looks at, and tests whether those maps can be trusted.
 
@@ -180,6 +180,21 @@ study\.venv\Scripts\python.exe precompute.py data\s0236 --organs spleen aorta
 Set `XAI_DEVICE=cpu` to leave the GPU free. A plain static web server shows the stored maps without live recompute
 or upload.
 
+## Deploy the online demo
+
+The demo is static files on AWS Amplify. After the data is generated (`build.py`, `classify.py`, `detect_explain.py`,
+`ultrasound.py --explain`), make the zip and deploy it:
+
+```powershell
+study\.venv\Scripts\python.exe make_deploy_zip.py
+aws amplifygen3 deploy --prebuilt veriscope_deploy.zip --app xai-toolbox -e production
+```
+
+Use `make_deploy_zip.py` and not another zip tool: a zip written on Windows with backslashes unpacks as files named
+`cases\x.js`, and every data file then answers 404. On some home connections `deploy` stops after 42 seconds with "The
+upload did not complete" (its upload has a 30-second limit). Running the same command from AWS CloudShell, where the
+upload takes a second, avoids that.
+
 ## How it works
 
 | File | Role |
@@ -192,6 +207,7 @@ or upload.
 | `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
 | `index.html` | The viewer, no framework and no external requests |
 | `server.py` | Local only: live recompute and CT upload. It has no authentication; do not expose it |
+| `make_deploy_zip.py` | Zips the site for Amplify with forward-slash paths |
 
 On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad-CAM reproduces the stored map
 (correlation above 0.999).

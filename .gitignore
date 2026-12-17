@@ -17,3 +17,6 @@ detect_data.js
 # ultrasound classification: generated data, downloaded BUS-BRA and USFM weights are under data/ and runs/
 ultrasound/
 ultrasound_data.js
+
+# deploy zip built by make_deploy_zip.py
+veriscope_deploy.zip
