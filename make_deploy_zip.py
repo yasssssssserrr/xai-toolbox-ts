@@ -1,4 +1,4 @@
-"""Zip the static site for `aws amplifygen3 deploy --prebuilt`, with forward-slash paths.
+"""Zip the static site for deploy.py, with forward-slash paths.
 
 A zip written on Windows with backslashes unpacks on Linux as files named `cases\\x.js`, so every data file answers 404.
 usage: <study venv python> make_deploy_zip.py [out.zip]

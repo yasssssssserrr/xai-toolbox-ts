@@ -1,10 +1,13 @@
 """Run: python -m pytest test_toolbox.py  (needs numpy, scipy, pytest; no model, no GPU)."""
+import base64
 import hashlib
 import json
 import re
 import shutil
 import subprocess
+import threading
 import zipfile
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import numpy as np
@@ -244,3 +247,43 @@ draw(cv,{shape:[1,2,3],d:{ct:[10,20,30,40,50,60],mask:[1,0,0,0,0,0]}},0,null,0,0
 console.log(JSON.stringify([...Array(6).keys()].map(i=>[...out.slice(i*4,i*4+3)])))""", encoding="utf-8")
     shown = json.loads(subprocess.run([node, str(script)], capture_output=True, text=True, check=True).stdout)
     assert [p[0] for p in shown[:5]] == [60, 50, 40, 30, 20] and shown[5] == [0, 255, 0]
+
+
+def test_deploy_sends_the_whole_zip_and_stops_when_a_deployment_fails(tmp_path):
+    import deploy
+
+    got = {}
+
+    class Store(BaseHTTPRequestHandler):
+        def do_PUT(self):
+            got.update(body=self.rfile.read(int(self.headers["Content-Length"])), digest=self.headers["x-amz-checksum-sha256"])
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    class Amplify:
+        states = ["QUEUED", "IN_PROGRESS", "SUCCEEDED", "FAILED"]
+
+        def create_source_upload(self, ZipUpload):
+            return {"SourceUploadId": "u1", "ZipUpload": {**ZipUpload, "UploadUrl": f"http://127.0.0.1:{store.server_port}/zip"}}
+
+        def create_deployment(self, SourceConfig, **app):
+            assert SourceConfig["ManualUploadSource"] == {"SourceUploadId": "u1", "SourceType": "PREBUILT_ARTIFACT"}
+            return {"DeploymentId": "d1"}
+
+        def get_deployment(self, **query):
+            return {"Status": self.states.pop(0)}
+
+    archive = tmp_path / "site.zip"
+    archive.write_bytes(bytes(range(256)) * 9000)
+    with HTTPServer(("127.0.0.1", 0), Store) as store:
+        threading.Thread(target=store.handle_request, daemon=True).start()
+        assert deploy.upload(Amplify(), archive) == "u1"
+    assert got["body"] == archive.read_bytes()
+    assert base64.b64decode(got["digest"]) == hashlib.sha256(got["body"]).digest()
+    client = Amplify()
+    assert deploy.release(client, "u1", poll_s=0)["Status"] == "SUCCEEDED"
+    with pytest.raises(SystemExit, match="FAILED"):
+        deploy.release(client, "u1", poll_s=0)

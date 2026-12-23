@@ -183,17 +183,15 @@ or upload.
 ## Deploy the online demo
 
 The demo is static files on AWS Amplify. After the data is generated (`build.py`, `classify.py`, `detect_explain.py`,
-`ultrasound.py --explain`), make the zip and deploy it:
+`ultrasound.py --explain`), sign in to AWS and run:
 
 ```powershell
-study\.venv\Scripts\python.exe make_deploy_zip.py
-aws amplifygen3 deploy --prebuilt veriscope_deploy.zip --app xai-toolbox -e production
+uv run --no-project deploy.py
 ```
 
-Use `make_deploy_zip.py` and not another zip tool: a zip written on Windows with backslashes unpacks as files named
-`cases\x.js`, and every data file then answers 404. On some home connections `deploy` stops after 42 seconds with "The
-upload did not complete" (its upload has a 30-second limit). Running the same command from AWS CloudShell, where the
-upload takes a second, avoids that.
+It zips the site, uploads it, replaces the live version and prints the address. It takes the place of
+`aws amplifygen3 deploy --prebuilt`, which stops slow uploads after a fixed time. Do not deploy a zip made with another
+tool: one written on Windows with backslashes unpacks as files named `cases\x.js`, and every data file then answers 404.
 
 ## How it works
 
@@ -207,7 +205,8 @@ upload takes a second, avoids that.
 | `build.py` | Packs saved maps into `data.js` and one file per case, loaded on demand |
 | `index.html` | The viewer, no framework and no external requests |
 | `server.py` | Local only: live recompute and CT upload. It has no authentication; do not expose it |
-| `make_deploy_zip.py` | Zips the site for Amplify with forward-slash paths |
+| `deploy.py` | Zips, uploads and deploys the site to Amplify |
+| `make_deploy_zip.py` | Makes that zip, with forward-slash paths |
 
 On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes under a second once the first request has loaded
 the model, and Seg-Grad-CAM reproduces the stored map
