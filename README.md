@@ -209,7 +209,8 @@ upload takes a second, avoids that.
 | `server.py` | Local only: live recompute and CT upload. It has no authentication; do not expose it |
 | `make_deploy_zip.py` | Zips the site for Amplify with forward-slash paths |
 
-On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad-CAM reproduces the stored map
+On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes under a second once the first request has loaded
+the model, and Seg-Grad-CAM reproduces the stored map
 (correlation above 0.999).
 
 ## Limits
@@ -218,6 +219,12 @@ On an RTX 5060 Ti, case s0013 liver: live LayerCAM takes about 7 s, and Seg-Grad
 - Faithfulness tests (ROAD, deletion, insertion, weight randomisation) cover liver and pancreas only. The other organs
   have maps, Expected Gradients and consistency.
 - Organs without a reference mask have no Dice. Uploaded scans never have one.
+- All 117 structures were checked against the reference masks on 32 test scans of different body regions (2,211 pairs of
+  scan and structure): mean Dice 0.91, and 94% of pairs reach 0.8. The model misses kidney cysts, and it is weaker where a
+  scan shows only part of a structure, as in heart, neck or leg scans.
+- Maps explain one block of about 34 x 34 x 38 cm. Structures longer than that, such as the spinal cord, are only partly
+  covered. For uploads, the viewer warns when the block's mask covers less than 90% of what the whole scan shows.
+- If the server is closed while it segments an upload, delete that upload's folder in `uploads/` by hand.
 - Small or thin structures are only a few voxels wide at 3 mm. The viewer warns when the thickest part is 15 mm or less.
 - DICOM upload takes a `.zip` of one CT series and, like all uploads, works only with the local server.
 - Slices are cropped to the organ and every 3rd one is kept. Set `XAI_Z_STEP=1` before `build.py` to keep them all.

@@ -5,7 +5,7 @@ Run with the study/.venv interpreter (it has torch, captum, nibabel and the weig
 Then open http://127.0.0.1:8765/index.html. Listens on 127.0.0.1 only; other Host headers are refused and every
 POST needs the X-XAI-Local header, which a web page on another origin cannot send.
 Everything stays on this machine: uploads are written under ./uploads/<id>/ and can be deleted from the page.
-One GPU job at a time (a lock); the model loads on first use. XAI_DEVICE=cpu keeps the GPU free.
+One GPU job at a time (one worker thread); the model loads on first use. XAI_DEVICE=cpu keeps the GPU free.
 
 Upload flow: NIfTI -> 3 mm canonical resampling + nnU-Net normalisation (as TotalSegmentator does) -> sliding-window
 segmentation of the whole scan, which finds every structure of the model. When you pick one, it gets a 112x112x128
@@ -17,11 +17,12 @@ import re
 import shutil
 import sys
 import tempfile
-import threading
 import time
 import traceback
 import uuid
 import zipfile
+import zlib
+from concurrent.futures import ThreadPoolExecutor
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -43,7 +44,9 @@ LIVE = {i: m for i, m in METHODS.items() if "live" in m}
 LAYERS = {o["key"].split("|")[1] for m in LIVE.values() if m["live"]["kind"] == "cam" for o in m["param"]["options"]}
 RUN_RE, ID_RE = re.compile(r"^s\d+_([A-Za-z0-9_]+)$"), re.compile(r"^[0-9a-f]{32}$")
 RUN_ROOTS = (HERE / "runs", REPO / "runs")  # precomputed here, then the audit's
-LOCK, STATE, JOBS = threading.Lock(), {}, {}
+# all model work runs in this one thread: one job at a time, and CUDA's slow per-thread setup (about 5 s) happens once
+WORKER = ThreadPoolExecutor(max_workers=1)
+STATE, JOBS = {}, {}
 
 
 class BadRequest(ValueError):
@@ -134,6 +137,23 @@ def explain(q: dict, method_id: str, layer: str | None, value: int | None) -> di
             "inside_mass": float((m[mask] ** 2).sum() / max((m**2).sum(), 1e-12))}
 
 
+def read_ct(path):
+    """The uploaded file as one 3D volume; anything else is refused with a reason the page can show."""
+    import nibabel as nib
+
+    try:
+        ct = nib.squeeze_image(nib.load(path))  # a 4D file with one volume is a 3D CT
+        ct = nib.Nifti1Image(np.asanyarray(ct.dataobj), ct.affine, ct.header)  # read it all now: a cut-off file fails here
+    except (nib.filebasedimages.ImageFileError, EOFError, OSError, zlib.error):
+        traceback.print_exc()
+        raise BadRequest("the file is damaged or is not a NIfTI image") from None
+    if ct.ndim != 3:
+        raise BadRequest("the file must be a single 3D CT volume")
+    if min(ct.shape) < 2:
+        raise BadRequest("the scan needs several slices")
+    return ct
+
+
 def scan_ct(path, step=lambda s: None, reference=None):
     """CT file -> (normalised image (1,Z,Y,X), predicted label map) on the 3 mm grid.
 
@@ -145,9 +165,7 @@ def scan_ct(path, step=lambda s: None, reference=None):
 
     p = model()
     step("Resampling to 3 mm and normalising")
-    ct = nib.load(path)
-    if ct.ndim != 3:
-        raise BadRequest("the file must be a single 3D CT volume")
+    ct = read_ct(path)
     with tempfile.TemporaryDirectory() as tmp:
         nib.save(_resample(ct, order=1, dtype=np.int32), f"{tmp}/img_0000.nii.gz")
         seg = None
@@ -180,21 +198,32 @@ def organ_patch(x: np.ndarray, labels: np.ndarray, class_id: int) -> tuple[np.nd
     return xp, mask
 
 
+def kept_share(labels: np.ndarray, class_id: int, mask: np.ndarray) -> float:
+    """Share of the structure found in the whole scan that the mask of its patch covers.
+
+    Low when the structure is longer than one patch, or when the network needs more context to recognise it."""
+    from xai_ts.volume import crop, patch_around
+
+    organ = labels == class_id
+    sl = patch_around(labels.shape, np.argwhere(organ).mean(0), mask.shape)
+    return float((mask & crop(organ, sl)).sum() / organ.sum())
+
+
 def prepare_organ(uid: str, organ: str):
-    """Patch and mask of one organ of an upload, built on first use and cached. Call with LOCK held."""
+    """Patch and mask of one organ of an upload, built on first use and cached. Runs in WORKER."""
     if not ID_RE.match(uid) or organ not in CLASS_IDS:
         raise BadRequest("unknown upload or organ")
     f, scan = UPLOADS / uid / f"{organ}.npz", UPLOADS / uid / "scan.npz"
-    if not f.exists():
+    if not f.exists() or "kept" not in np.load(f).files:  # files from before `kept` are rebuilt
         if not scan.exists():
             raise BadRequest("unknown upload")
         d, c = np.load(scan), CLASS_IDS[organ]
         if (d["labels"] == c).sum() < MIN_ORGAN_VOXELS:
             raise BadRequest("organ not found in this upload")
         xp, mask = organ_patch(d["x"], d["labels"], c)
-        if mask.sum() < MIN_ORGAN_VOXELS:
-            raise BadRequest("too little of this organ was predicted to explain it")
-        np.savez(f, x=xp, mask=mask, class_id=c, lohi=np.percentile(d["x"], [1, 99.5]))
+        if not mask.any():
+            raise BadRequest("the model finds this organ in the whole scan, but not in the patch around it, so there is nothing to explain")
+        np.savez(f, x=xp, mask=mask, class_id=c, kept=kept_share(d["labels"], c, mask), lohi=np.percentile(d["x"], [1, 99.5]))
     return f
 
 
@@ -205,7 +234,7 @@ def organ_view(uid: str, organ: str) -> dict:
     zi, yy, xx = build.crop_slices(mask)
     crop3 = lambda v: v[zi][:, yy, xx]  # noqa: E731
     ref = build.norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
-    return {"voxels": int(mask.sum()), "width_mm": build.width_mm(mask), "shape": [len(zi), int(yy.stop - yy.start), int(xx.stop - xx.start)],
+    return {"voxels": int(mask.sum()), "kept": float(d["kept"]), "width_mm": build.width_mm(mask), "shape": [len(zi), int(yy.stop - yy.start), int(xx.stop - xx.start)],
             "ct": build.u8(crop3(np.clip((xp - lo) / (hi - lo), 0, 1)) * 255), "mask": build.u8(crop3(mask) * 255),
             "maps": {"distance": build.u8(crop3(ref) * 255)}}
 
@@ -237,26 +266,48 @@ def dicom_to_nifti(archive, out) -> None:
         sitk.WriteImage(reader.Execute(), str(out))
 
 
-def segment_job(uid: str, path) -> None:
-    """Segment an uploaded CT once and list the structures found."""
-    job = JOBS[uid]
+def stored_name(head: bytes) -> str:
+    """File name for an upload, from its first bytes: a wrong extension is common and must not stop it."""
+    return "ct.nii.gz" if head.startswith(b"\x1f\x8b") else "dicom.zip" if head.startswith(b"PK") else "ct.nii"
+
+
+def organs_found(labels: np.ndarray) -> dict:
+    counts = np.bincount(labels.ravel(), minlength=len(CLASS_IDS) + 1)
+    return {o: {"voxels": int(counts[c])} for o, c in CLASS_IDS.items() if counts[c] >= MIN_ORGAN_VOXELS}
+
+
+def job_state(uid: str) -> dict | None:
+    """The job of an upload; after a server restart it is read back from the saved segmentation."""
+    if uid in JOBS or not ID_RE.match(uid):
+        return JOBS.get(uid)
     try:
-        with LOCK:
-            if path.suffix == ".zip":
-                job.update(state="running", step="Reading the DICOM series")
-                dicom_to_nifti(path, path.with_name("ct.nii.gz"))
-                path = path.with_name("ct.nii.gz")
-            job.update(state="running", step="Loading the segmentation model")
-            x, labels = scan_ct(path, lambda s: job.update(step=s))
-            np.savez(UPLOADS / uid / "scan.npz", x=x, labels=labels)
-            counts = np.bincount(labels.ravel(), minlength=len(CLASS_IDS) + 1)
-            job["organs"] = {o: {"voxels": int(counts[c])} for o, c in CLASS_IDS.items() if counts[c] >= MIN_ORGAN_VOXELS}
-        job.update(state="done", step="Done")
+        with np.load(UPLOADS / uid / "scan.npz") as d:
+            return {"state": "done", "step": "Done", "organs": organs_found(d["labels"])}
+    except (OSError, EOFError, KeyError, ValueError, zipfile.BadZipFile):
+        return None
+
+
+def segment_job(uid: str, path, job: dict) -> None:
+    """Segment an uploaded CT once and list the structures found. A failed or deleted upload leaves no file."""
+    error = None
+    try:
+        if path.suffix == ".zip":
+            job.update(state="running", step="Reading the DICOM series")
+            dicom_to_nifti(path, path.with_name("ct.nii.gz"))
+            path = path.with_name("ct.nii.gz")
+        job.update(state="running", step="Loading the segmentation model")
+        x, labels = scan_ct(path, lambda s: job.update(step=s))
+        np.savez(UPLOADS / uid / "scan.npz", x=x, labels=labels)
+        job["organs"] = organs_found(labels)
     except BadRequest as e:
-        job.update(state="error", error=str(e))
+        error = str(e)
     except Exception:  # noqa: BLE001 - keep the server alive; details stay in the server log
         traceback.print_exc()
-        job.update(state="error", error="segmentation failed, see the server log")
+        error = "segmentation failed, see the server log"
+    # after the except blocks: until they end, the traceback keeps the CT file open and Windows cannot delete it
+    if error or uid not in JOBS:
+        shutil.rmtree(UPLOADS / uid, ignore_errors=True)
+    job.update({"state": "error", "error": error} if error else {"state": "done", "step": "Done"})
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -282,17 +333,20 @@ class Handler(SimpleHTTPRequestHandler):
         if u.path == "/api/status":
             return self.reply(200, {"live": sorted(LIVE), "device": STATE.get("device"), "loaded": "p" in STATE})
         if u.path == "/api/job":
-            job = JOBS.get(q.get("id", ""))
+            job = job_state(q.get("id", ""))
             return self.reply(200, job) if job else self.reply(404, {"error": "unknown upload"})
         if u.path not in ("/api/explain", "/api/organ"):
             return super().do_GET()
         try:
+            if not q.get("value", "0").isdecimal():
+                raise BadRequest("value must be a whole number")
             value = int(q["value"]) if "value" in q else None
-            with LOCK:
-                if u.path == "/api/organ":
-                    return self.reply(200, organ_view(q.get("upload", ""), q.get("organ", "")))
-                return self.reply(200, explain(q, q.get("method"), q.get("layer"), value))
-        except (BadRequest, ValueError) as e:
+            if u.path == "/api/organ":
+                work = WORKER.submit(organ_view, q.get("upload", ""), q.get("organ", ""))
+            else:
+                work = WORKER.submit(explain, q, q.get("method"), q.get("layer"), value)
+            return self.reply(200, work.result())
+        except BadRequest as e:
             return self.reply(400, {"error": str(e)})
         except Exception:  # noqa: BLE001
             traceback.print_exc()
@@ -306,9 +360,9 @@ class Handler(SimpleHTTPRequestHandler):
             uid = q.get("id", "")
             if not ID_RE.match(uid):
                 return self.reply(400, {"error": "bad id"})
-            JOBS.pop(uid, None)
+            JOBS.pop(uid, None)  # a running job sees this and removes the folder when it stops
             shutil.rmtree(UPLOADS / uid, ignore_errors=True)
-            return self.reply(200, {"deleted": True})
+            return self.reply(200, {"deleted": not (UPLOADS / uid).exists()})
         if u.path != "/api/upload":
             return self.send_error(404)
         name = q.get("filename", "").lower()
@@ -320,8 +374,8 @@ class Handler(SimpleHTTPRequestHandler):
         uid = uuid.uuid4().hex
         folder = UPLOADS / uid
         folder.mkdir(parents=True)
-        dest = folder / ("dicom.zip" if name.endswith(".zip") else "ct.nii.gz" if name.endswith(".gz") else "ct.nii")
-        with open(dest, "wb") as f:
+        part = folder / "upload.part"
+        with open(part, "wb") as f:
             left = size
             while left:
                 chunk = self.rfile.read(min(1 << 20, left))
@@ -332,8 +386,11 @@ class Handler(SimpleHTTPRequestHandler):
         if left:
             shutil.rmtree(folder, ignore_errors=True)
             return self.reply(400, {"error": "upload was cut short"})
-        JOBS[uid] = {"state": "queued", "step": "Uploaded, waiting for the model", "organs": {}}
-        threading.Thread(target=segment_job, args=(uid, dest), daemon=True).start()
+        with open(part, "rb") as f:
+            dest = folder / stored_name(f.read(4))
+        part.rename(dest)
+        job = JOBS[uid] = {"state": "queued", "step": "Uploaded, waiting for the model", "organs": {}}
+        WORKER.submit(segment_job, uid, dest, job)
         return self.reply(202, {"id": uid})
 
 

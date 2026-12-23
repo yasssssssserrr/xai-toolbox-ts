@@ -14,7 +14,7 @@
    <label><input type="radio" name="source" value="upload" id="srcUpload"><span>Upload a CT</span></label></div>
   <div id="storedBox"><label class="f" for="case">Case</label><select id="case"></select></div>
   <div id="uploadBox" hidden class="drop">
-   <p class="hint">NIfTI file (.nii or .nii.gz) with one 3D CT, or a .zip of one DICOM CT series. It is copied only into this toolbox's <code>uploads</code> folder, segmented on this computer, and you can delete it below.</p>
+   <p class="hint">NIfTI file (.nii or .nii.gz) with one 3D CT, or a .zip of one DICOM CT series. It is copied only into this toolbox's <code>uploads</code> folder, segmented on this computer, and you can delete it below. A new upload replaces the one before.</p>
    <input type="file" id="file" accept=".nii,.gz,.nii.gz,.zip" aria-label="Choose a CT file">
    <p class="msg" id="upMsg" role="status" aria-live="polite"></p>
    <button class="link" id="upDelete" hidden>Delete this upload</button></div>
@@ -64,7 +64,7 @@ const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const volumes=v=>({ct:dec(v.ct),mask:dec(v.mask),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))});
 const loading={};
 async function loadOrgan(r){const res=await fetch(`/api/organ?upload=${r.upload}&organ=${r.organ}`),v=await res.json();if(!res.ok)throw new Error(v.error);
- Object.assign(r,{shape:v.shape,mask_voxels:v.voxels,width_mm:v.width_mm,d:volumes(v)})}
+ Object.assign(r,{shape:v.shape,mask_voxels:v.voxels,width_mm:v.width_mm,kept:v.kept,d:volumes(v)})}
 function load(r){if(r.upload)return loading[r.id]??=loadOrgan(r).finally(()=>delete loading[r.id]);
  return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js?v=${r.v}`;
  s.onload=()=>{r.d=volumes(window.XAI_CASES[r.id]);ok()};s.onerror=()=>{delete loading[r.id];s.remove();fail()};document.head.append(s)})}
@@ -98,7 +98,8 @@ function draw(cv,r,z,map,alpha,thr,aria){
  for(let i=0;i<H*W;i++){const c=r.d.ct[o+i];let R=c,G=c,B=c;
   if(map&&map[o+i]>=thr*2.55){const h=map[o+i]/255*alpha;R=R*(1-h)+255*h;G=G*(1-h)+120*h;B=B*(1-h);}
   const m=r.d.mask[o+i],y=(i/W)|0,e=m&&(!r.d.mask[o+i-1]||!r.d.mask[o+i+1]||(y>0&&!r.d.mask[o+i-W])||(y<H-1&&!r.d.mask[o+i+W]));
-  if(e){R=0;G=255;B=0}im.data.set([R,G,B,255],i*4);}
+  // stored back to front and left to right: turn both, so the front is up and the patient's right is on the left
+  if(e){R=0;G=255;B=0}im.data.set([R,G,B,255],(H*W-1-i)*4);}
  g.putImageData(im,0,0);}
 function render(){
  const r=run();if(!r||!r.d){return}
@@ -108,11 +109,12 @@ function render(){
  draw($('c0'),r,z,null,0,0,`CT slice, ${nm}, predicted organ outlined`);
  draw($('c1'),r,z,map,a,thr,`${label(m)} heat map over the CT, ${nm}`);
  $('cap1').textContent=map?label(m)+(lv?' (live recompute)':''):label(m)+(M[S.method].live?': press "Recompute live" to compute it':': not available for this run');
+ if(map&&!map.some(v=>v))$('cap1').textContent+=': empty, this method marks nothing around this organ';
  $('c2').parentElement.hidden=!ref||!r.d.maps[ref];$('cap2').textContent=ref?M[ref].label:'';
  if(ref&&r.d.maps[ref])draw($('c2'),r,z,r.d.maps[ref],a,thr,`${M[ref].label} over the CT, ${nm}`);
  const pc=v=>v==null?'n/a':(v*100).toFixed(1)+'%',inside=lv?lv.inside:r.inside_mass&&r.inside_mass[id];
- const t=r.timing_s&&typeof r.timing_s==='object'?Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0).toFixed(1)+' s (whole run)':'n/a';
- const facts=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels${r.width_mm<=15?` <small class="warn">Thin: at most ${r.width_mm} mm across at 3 mm voxels, so read the maps with care.</small>`:''}</dd></div>
+ const t=r.timing_s&&typeof r.timing_s==='object'?(r.timing_s.total??Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0)).toFixed(1)+' s (whole run)':'n/a';
+ const facts=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels${r.width_mm<=15?` <small class="warn">Thin: at most ${r.width_mm} mm across at 3 mm voxels, so read the maps with care.</small>`:''}${r.kept<.9?` <small class="warn">Partly shown: the maps explain one block of the scan (about 34 x 34 x 38 cm), and the mask there covers ${(r.kept*100).toFixed(0)}% of this organ as found in the whole scan.</small>`:''}</dd></div>
  <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
  <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>
  <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;
@@ -141,7 +143,8 @@ $('liveBtn').onclick=async()=>{const r=run(),key=liveKey();$('liveBtn').disabled
  catch(e){$('liveMsg').className='msg err';$('liveMsg').textContent='Failed: '+e.message}finally{$('liveBtn').disabled=false}};
 // ---- upload
 const upMsg=(t,c='')=>{$('upMsg').textContent=t;$('upMsg').className='msg '+c};
-function adoptUpload(id,job){const runs={};
+const dropUpload=async id=>(await fetch('/api/upload/delete?id='+id,{method:'POST',headers:{'X-XAI-Local':'1'}})).json();
+function adoptUpload(id,job){const runs={};if(S.up&&S.up.id!==id)dropUpload(S.up.id).catch(()=>{});
  for(const o of Object.keys(job.organs))runs[o]={id:`u:${id}/${o}`,upload:id,case:'uploaded CT',organ:o,dice:null,device:null,timing_s:null,inside_mass:{}};
  S.up={id,runs};$('upDelete').hidden=false;const n=Object.keys(runs).length;
  upMsg(n?`Found ${n} organ${n>1?'s':''}: ${n>1?'choose one under Organ':organName(Object.keys(runs)[0])}.`:'No supported organ was found in this scan.',n?'ok':'err');
@@ -155,7 +158,8 @@ $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;
  x.upload.onprogress=e=>e.lengthComputable&&upMsg(`Uploading ${(e.loaded/e.total*100).toFixed(0)}%...`);
  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(_){}if(x.status!==202)return upMsg(j.error||'Upload failed.','err');
   poll(j.id).catch(e=>upMsg(e.message,'err'))};x.onerror=()=>upMsg('Could not reach the local server.','err');x.send(f);};
-$('upDelete').onclick=async()=>{if(!S.up)return;await fetch('/api/upload/delete?id='+S.up.id,{method:'POST',headers:{'X-XAI-Local':'1'}});
+$('upDelete').onclick=async()=>{if(!S.up)return;
+ try{const j=await dropUpload(S.up.id);if(!j.deleted)throw new Error()}catch(_){return upMsg('Could not delete the upload. Try again, or remove its folder under uploads.','err')}
  S.up=null;$('file').value='';$('upDelete').hidden=true;upMsg('Upload deleted from this computer.');history.replaceState(null,'','?');pick();};
 // ---- global tab
 // the browser tab names what is on screen
