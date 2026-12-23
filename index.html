@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: CT segmentation</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=724bd369"></head><body>
+<link rel="stylesheet" href="style.css?v=780842d2"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><a href="index.html"><img src="logo.png" alt="" width="34" height="34">Veriscope</a></h1><nav><a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
+<header><h1><a href="index.html"><img src="logo.png" alt="" width="34" height="34">Veriscope</a></h1><nav aria-label="Pages"><a href="index.html" aria-current="page">Viewer</a> <a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav><div id="status" role="status" aria-live="polite">Checking the local server...</div></header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
 <aside class="side" aria-label="Controls">
- <section class="card" aria-labelledby="h-data"><h2 id="h-data"><b>1</b>Data</h2>
+ <section class="card" aria-labelledby="h-data"><h2 id="h-data">Data</h2>
   <div class="seg" role="radiogroup" aria-label="Data source">
    <label><input type="radio" name="source" value="stored" checked><span>Example cases</span></label>
    <label><input type="radio" name="source" value="upload" id="srcUpload"><span>Upload a CT</span></label></div>
@@ -21,7 +21,7 @@
   <label class="f" id="organLbl">Organ</label>
   <div class="seg" role="radiogroup" aria-labelledby="organLbl" id="organs"></div>
  </section>
- <section class="card" aria-labelledby="h-par"><h2 id="h-par"><b>2</b>Parameters</h2>
+ <section class="card" aria-labelledby="h-par"><h2 id="h-par">Parameters</h2>
   <label class="f" for="ref">Compare with</label><select id="ref"></select>
   <label class="f" id="liveWrap"><span id="liveLbl"></span><select id="liveVal"></select></label>
   <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">0</output>%</span></label><input type="range" id="thr" min="0" max="95" value="0">
@@ -166,7 +166,7 @@ function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===o
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
-const COLORS={seg_gradcam:'#7c3aed',hirescam:'#0e7490',layercam:'#0369a1',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#101828',occlusion:'#067647'};
+const COLORS={seg_gradcam:'#7c3aed',hirescam:'#0e9bbd',layercam:'#1e40af',integrated_gradients:'#b45309',expected_gradients:'#be185d',distance:'#0d253d',occlusion:'#067647'};
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 function profileChart(o){const G=X.global,ids=G.methods.map(m=>m[0]).filter(i=>o.profiles[i]),W=640,H=280,L=40,B=34,n=G.edges_mm.length-1;
@@ -215,5 +215,5 @@ S.method=chooser({current:S.method,show:m=>{S.method=m;tab(false);panel();render
 panel();pick();if(location.hash==='#global')tab(true);
 (['127.0.0.1','localhost'].includes(location.hostname)?fetch('/api/status'):Promise.reject()).then(r=>r.ok?r.json():Promise.reject()).then(s=>{S.liveIds=s.live;$('status').textContent='Local server connected: live recompute and upload available';$('srcUpload').disabled=false;panel();
  const id=new URLSearchParams(location.search).get('upload');if(id){document.querySelector('input[name=source][value=upload]').checked=true;setSource('upload');poll(id).catch(e=>upMsg(e.message,'err'))}})
- .catch(()=>{$('status').textContent='Demo: stored maps only';$('srcUpload').disabled=true;$('srcUpload').parentElement.hidden=true});
+ .catch(()=>{$('status').textContent='Demo: stored maps only';$('srcUpload').disabled=true;$('srcUpload').closest('.seg').hidden=true});
 </script></body></html>

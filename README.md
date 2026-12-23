@@ -197,6 +197,7 @@ tool: one written on Windows with backslashes unpacks as files named `cases\x.js
 | File | Role |
 |---|---|
 | `methods.json` | Method registry. Add an entry to add a method |
+| `DESIGN.md`, `style.css` | Design rules and the one stylesheet of all pages |
 | `analysis.py` | Global analysis: distance profiles, consistency, statistics ([method and limits](docs/GLOBAL.md)) |
 | `fetch_cases.py` | Downloads named dataset cases into `data/` |
 | `audit.py` | Faithfulness tests for every liver and pancreas run, Expected Gradients for the other organs |

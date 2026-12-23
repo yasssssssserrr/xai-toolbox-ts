@@ -2,17 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: chest X-ray detection</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=724bd369"></head><body>
+<link rel="stylesheet" href="style.css?v=780842d2"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
-<header><h1><a href="index.html"><img src="logo.png" alt="" width="34" height="34">Veriscope</a></h1><nav><a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav>
+<header><h1><a href="index.html"><img src="logo.png" alt="" width="34" height="34">Veriscope</a></h1><nav aria-label="Pages"><a href="index.html" aria-current="page">Viewer</a> <a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav>
 </header>
 <form id="chooser" class="chooser" aria-label="Choose what to explain"></form>
 <div class="layout">
 <aside class="side" aria-label="Controls">
- <section class="card"><h2><b>1</b>Data</h2>
+ <section class="card"><h2>Data</h2>
   <label class="f" for="find">Finding</label><select id="find"></select>
   <label class="f" for="img">Image</label><select id="img"></select></section>
- <section class="card"><h2><b>2</b>Display</h2>
+ <section class="card"><h2>Display</h2>
   <label class="f" for="alpha"><span>Heat opacity: <output id="alphaOut">60</output>%</span></label><input type="range" id="alpha" min="0" max="100" value="60">
   <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">10</output>%</span></label><input type="range" id="thr" min="0" max="95" value="10">
   <p class="hint" id="mnote"></p></section>
