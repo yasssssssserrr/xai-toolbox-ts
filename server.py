@@ -41,7 +41,6 @@ MAX_DICOM_FILES, MAX_DICOM_BYTES = 3000, 2_000_000_000
 CLASS_IDS = {name: i for i, name in class_map["total"].items()}  # all 117 structures of the --fast model
 METHODS = {m["id"]: m for m in json.loads((HERE / "methods.json").read_text(encoding="utf-8"))}
 LIVE = {i: m for i, m in METHODS.items() if "live" in m}
-LAYERS = {o["key"].split("|")[1] for m in LIVE.values() if m["live"]["kind"] == "cam" for o in m["param"]["options"]}
 RUN_RE, ID_RE = re.compile(r"^s\d+_([A-Za-z0-9_]+)$"), re.compile(r"^[0-9a-f]{32}$")
 RUN_ROOTS = (HERE / "runs", REPO / "runs")  # precomputed here, then the audit's
 # all model work runs in this one thread: one job at a time, and CUDA's slow per-thread setup (about 5 s) happens once
@@ -83,18 +82,17 @@ def load_case(q: dict):
     return d["x"].astype(np.float32), d["mask"].astype(bool), json.loads((folder / "results.json").read_text())["class_id"], folder
 
 
-def stored_map(folder, method: dict, layer: str | None) -> np.ndarray | None:
+def stored_map(folder, method: dict) -> np.ndarray | None:
     if folder is None:
         return None
-    live = method["live"]
-    file, key = (("extra_maps.npz", f"{live['mode']}|{layer}") if live["kind"] == "cam" else ("maps.npz", method["key"]))
+    file, key = method["source"], method["key"]
     if not (folder / file).exists():
         return None
     npz = np.load(folder / file)
     return npz[key] if key in npz.files else None
 
 
-def explain(q: dict, method_id: str, layer: str | None, value: int | None) -> dict:
+def explain(q: dict, method_id: str, value: int | None) -> dict:
     import torch
     from scipy.ndimage import gaussian_filter
 
@@ -104,8 +102,6 @@ def explain(q: dict, method_id: str, layer: str | None, value: int | None) -> di
     if not method:
         raise BadRequest("unknown method")
     live = method["live"]
-    if live["kind"] == "cam" and layer not in LAYERS:
-        raise BadRequest("unknown layer")
     if "param" in live and value not in live["param"]["options"]:
         raise BadRequest("parameter out of range")
     x, mask, class_id, folder = load_case(q)
@@ -115,6 +111,7 @@ def explain(q: dict, method_id: str, layer: str | None, value: int | None) -> di
     score = OrganScore(net, class_id, mask)
     xt = torch.from_numpy(x)[None, None].to(device)
     if live["kind"] == "cam":
+        layer = method["key"].split("|")[1]
         raw = grad_cams(score, dict(net.named_modules())[layer], xt, (live["mode"],))[live["mode"]]
     elif live["kind"] == "ig":
         base = torch.from_numpy(gaussian_filter(x, 5).astype(np.float32))[None, None].to(device)  # blurred baseline, as in the audit
@@ -128,7 +125,7 @@ def explain(q: dict, method_id: str, layer: str | None, value: int | None) -> di
 
     signed = bool(method.get("signed"))
     m = build.norm(raw, signed)
-    stored = stored_map(folder, method, layer)
+    stored = stored_map(folder, method)
     a, b = (np.abs(raw), np.abs(stored)) if stored is not None and signed else (raw, stored)
     corr = None if stored is None or raw.std() == 0 or stored.std() == 0 else float(np.corrcoef(a.ravel(), b.ravel())[0, 1])
     zi, yy, xx = build.crop_slices(mask)
@@ -344,7 +341,7 @@ class Handler(SimpleHTTPRequestHandler):
             if u.path == "/api/organ":
                 work = WORKER.submit(organ_view, q.get("upload", ""), q.get("organ", ""))
             else:
-                work = WORKER.submit(explain, q, q.get("method"), q.get("layer"), value)
+                work = WORKER.submit(explain, q, q.get("method"), value)
             return self.reply(200, work.result())
         except BadRequest as e:
             return self.reply(400, {"error": str(e)})

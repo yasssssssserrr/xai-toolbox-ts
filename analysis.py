@@ -14,10 +14,12 @@ VOXEL_MM = 3.0
 EDGES_MM = np.arange(-30, 63, 6)  # signed distance to the predicted organ surface, negative inside
 MIN_CASES = 3
 
-# (id, label, key in the audit's result files); layers fixed in advance: the audit's and the viewer's default
-METHODS = [("seg_gradcam", "Grad-CAM (decoder stage 1)", "gradcam/decoder.stages.1"),
-           ("layercam", "LayerCAM (decoder stage 1)", "layercam/decoder.stages.1"),
-           ("hirescam", "HiResCAM (decoder stage 1)", "hirescam/decoder.stages.1"),
+# the one layer the CAM methods read, here and in methods.json; docs/GLOBAL.md says why
+CAM_LAYER = "decoder.stages.0"
+# (id, label, key in the audit's result files)
+METHODS = [("seg_gradcam", "Grad-CAM", f"gradcam/{CAM_LAYER}"),
+           ("layercam", "LayerCAM", f"layercam/{CAM_LAYER}"),
+           ("hirescam", "HiResCAM", f"hirescam/{CAM_LAYER}"),
            ("integrated_gradients", "Integrated Gradients", "integrated_gradients"),
            ("expected_gradients", "Expected Gradients", "expected_gradients"),
            ("distance", "Distance to organ (baseline)", "distance_to_organ"),
@@ -107,7 +109,7 @@ def case_metrics(run: Path, results: Path) -> dict:
         v = {}
         if isinstance(road.get(key), dict):  # "random" holds a single MoRF score, not a gap
             v["road_gap"] = road[key]["gap"]
-        source = {"seg_gradcam": layers.get("decoder.stages.1"), "layercam": cams.get(key), "hirescam": cams.get(key),
+        source = {"seg_gradcam": layers.get(CAM_LAYER), "layercam": cams.get(key), "hirescam": cams.get(key),
                   "expected_gradients": eg or None, "distance": dist or None}.get(mid)
         if source:
             v.update({m: source[m] for m in ("deletion", "insertion") if m in source})

@@ -26,7 +26,6 @@
 <dt>Heat opacity</dt><dd>How strongly the orange colour covers the image. It changes only the picture.</dd>
 <dt>Minimum relevance shown</dt><dd>Hides weak parts of the map. Each map is scaled from 0 to 100% (its strongest 0.5% of points count as 100%); points below the chosen value are not coloured. It changes only the picture, never the numbers. It starts at 0% for CT and 10% for X-rays.</dd>
 <dt>Case, Organ, Slice (CT)</dt><dd>Which scan, which organ, and which cut through the body. The mouse wheel over an image also changes the slice. Only every third slice around the organ is stored.</dd>
-<dt>Layer (CT)</dt><dd>Which part of the network Seg-Grad-CAM, HiResCAM and LayerCAM read. Early decoder stages are coarser; the last one is close to the model's output itself.</dd>
 <dt>Compare with (CT)</dt><dd>Which reference map is shown third, next to the chosen method, or none.</dd>
 <dt>Finding, Image (X-ray)</dt><dd>The finding to explain and the image. "detected" means the model reports it, "missed" means it does not.</dd>
 <dt>Only images where the model detects the finding</dt><dd>On the classification Global tab, leaves out missed images.</dd>
@@ -57,6 +56,7 @@
 <dt>Grad-CAM, Seg-Grad-CAM</dt><dd>Looks at the internal feature maps of one layer and weights them by how much they raise the answer. Quick and coarse. "Seg" is the version for segmentation.</dd>
 <dt>Finer-CAM (classification)</dt><dd>A CVPR 2025 method (<a href="https://arxiv.org/abs/2501.11309">Zhang et al.</a>, <a href="https://github.com/Imageomics/Finer-CAM">code</a>). Grad-CAM asks what raises the score of a finding. Finer-CAM asks what raises it above the 3 findings the model scores most like it, so shared areas fade. It was designed for one-answer classifiers; here the 3 findings are weighted by their own scores because an X-ray can have several. The deletion, insertion and ROAD tests measure the score of the finding itself, not this difference.</dd>
 <dt>HiResCAM, LayerCAM</dt><dd>Variants of Grad-CAM that weight every position separately, which gives finer maps.</dd>
+<dt id="layer">Which layer on CT?</dt><dd>Seg-Grad-CAM, HiResCAM and LayerCAM all read decoder stage 0, the first layer after the narrowest part of the network. The last layer nearly copies the model's own output, so its map explains little. Of the other layers tested on all 36 cases, stage 0 had the best average ROAD score for each of the three methods. It was chosen after seeing these scores, so they may look slightly too good.</dd>
 <dt>Integrated Gradients</dt><dd>Starts from a blank or blurred input, turns it into the real one step by step, and adds up how each point changes the answer.</dd>
 <dt>Expected Gradients</dt><dd>Integrated Gradients that starts from parts of other scans instead of one blank input.</dd>
 <dt>Occlusion</dt><dd>Hides one block of the image at a time and measures how much the answer drops.</dd>

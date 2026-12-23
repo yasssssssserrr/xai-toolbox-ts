@@ -287,3 +287,9 @@ def test_deploy_sends_the_whole_zip_and_stops_when_a_deployment_fails(tmp_path):
     assert deploy.release(client, "u1", poll_s=0)["Status"] == "SUCCEEDED"
     with pytest.raises(SystemExit, match="FAILED"):
         deploy.release(client, "u1", poll_s=0)
+
+
+def test_cam_maps_and_scores_use_the_same_layer():
+    methods = json.loads((Path(__file__).parent / "methods.json").read_text(encoding="utf-8"))
+    keys = {m["id"]: m["key"].replace("|", "/") for m in methods if m.get("live", {}).get("kind") == "cam"}
+    assert keys and keys == {mid: key for mid, _, key in analysis.METHODS if mid in keys}

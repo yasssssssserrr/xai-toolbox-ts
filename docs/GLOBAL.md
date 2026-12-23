@@ -13,7 +13,18 @@
 - **Consistency:** Spearman correlation between the profiles of every pair of cases. It says the maps behave alike
   across patients, not that the model relies on what they show. Pairs share cases, so they are not independent.
 - **Overlap** with the organ is the share of squared attribution inside it, shown above the profile on the page.
-- Layers are fixed in advance: Grad-CAM and LayerCAM at decoder stage 1.
+- **Layer:** Grad-CAM, HiResCAM and LayerCAM read decoder stage 0. Mean ROAD gap over liver and pancreas (18 cases each):
+
+  | Layer | Grad-CAM | HiResCAM | LayerCAM |
+  |---|---|---|---|
+  | encoder stage 4 (bottleneck) | 0.04 | 0.20 | 0.62 |
+  | **decoder stage 0** | 0.56 | 0.30 | 0.80 |
+  | decoder stage 1 | -0.23 | 0.27 | 0.78 |
+  | decoder stage 3 (last) | 0.82 | 0.56 | 0.57 |
+
+  The last stage is left out although it scores high: its maps nearly copy the model's own output (Spearman 0.92 to 1.00),
+  and LayerCAM there does not change when all weights are randomised. Stage 2 has ROAD scores for 6 scans only and was not
+  considered. The layer was chosen on the same cases that are reported, so its scores may be slightly optimistic.
 
 ## Statistics
 

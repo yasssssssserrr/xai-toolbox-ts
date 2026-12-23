@@ -3,7 +3,7 @@
 Reads (read-only) runs/<case>_<organ>/{maps.npz,extra_maps.npz,results.json} of study/
 and the method registry methods.json, and writes data.js plus cases/<run>.js next to this file (index.html loads
 them, one case at a time).
-Add a method or layer option by adding it to methods.json; no code change needed.
+Add a method by adding it to methods.json; no code change needed.
 Needs numpy and scipy only. No network access of any kind.
 
 usage: python build.py [path-to-study]
@@ -51,13 +51,6 @@ def width_mm(mask: np.ndarray) -> int:
     return int(round((2 * distance_transform_edt(np.pad(mask, 1)).max() - 1) * analysis.VOXEL_MM))
 
 
-def map_ids(method: dict) -> list[tuple[str, str]]:
-    """(map id, source key) for every option of a method; id is '<method>' or '<method>/<key>'."""
-    if "param" in method:
-        return [(f"{method['id']}/{o['key']}", o["key"]) for o in method["param"]["options"]]
-    return [(method["id"], method["key"])]
-
-
 def build_run(run: Path, methods: list[dict]) -> dict | None:
     npz, res = run / "maps.npz", run / "results.json"
     if not (npz.exists() and res.exists()):
@@ -74,13 +67,13 @@ def build_run(run: Path, methods: list[dict]) -> dict | None:
     ct = np.clip((d["x"] - lo) / (hi - lo), 0, 1)
     maps = {}
     for m in methods:
-        for mid, key in map_ids(m):
-            if m["source"] == "builtin":
-                maps[mid] = norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
-            elif m["source"] in files and key in files[m["source"]].files:
-                maps[mid] = norm(files[m["source"]][key], signed=bool(m.get("signed")))
-            else:
-                print(f"{run.name}: {mid} not computed, skipped")
+        mid, key = m["id"], m["key"]
+        if m["source"] == "builtin":
+            maps[mid] = norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
+        elif m["source"] in files and key in files[m["source"]].files:
+            maps[mid] = norm(files[m["source"]][key], signed=bool(m.get("signed")))
+        else:
+            print(f"{run.name}: {mid} not computed, skipped")
     # share of squared attribution inside the predicted organ (location, not explanation)
     inside = {k: float((v[mask] ** 2).sum() / max((v**2).sum(), 1e-12)) for k, v in maps.items()}
     return {
@@ -106,7 +99,7 @@ def global_analysis(found: dict[str, Path], methods: list[dict]) -> dict:
             if m["source"] == "builtin":
                 amap = norm(1.0 / (1.0 + distance_transform_edt(~mask)), signed=False)
             else:
-                key = m["param"]["options"][m["param"]["default"]]["key"] if "param" in m else m["key"]
+                key = m["key"]
                 if m["source"] not in files or key not in files[m["source"]].files:
                     continue
                 amap = norm(files[m["source"]][key], signed=bool(m.get("signed")))

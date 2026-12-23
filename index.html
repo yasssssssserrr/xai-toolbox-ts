@@ -23,7 +23,6 @@
  </section>
  <section class="card" aria-labelledby="h-par"><h2 id="h-par"><b>2</b>Parameters</h2>
   <label class="f" for="ref">Compare with</label><select id="ref"></select>
-  <label class="f" id="choiceWrap">Layer<select id="choice"></select></label>
   <label class="f" id="liveWrap"><span id="liveLbl"></span><select id="liveVal"></select></label>
   <label class="f" for="thr"><span>Minimum relevance shown: <output id="thrOut">0</output>%</span></label><input type="range" id="thr" min="0" max="95" value="0">
   <label class="f" for="alpha"><span>Heat opacity: <output id="alphaOut">60</output>%</span></label><input type="range" id="alpha" min="0" max="100" value="60">
@@ -47,15 +46,15 @@
  <section id="global" role="tabpanel" aria-labelledby="t-global" hidden>
   <section class="finding" aria-labelledby="h-finding"><h2 id="h-finding">Main finding</h2>
  <p id="headline"><strong>On average, no explanation method did better than a very simple map that only colours what is close to the organ.</strong> The test (ROAD) removes the marked voxels and watches how much the model's output changes; this was checked on 18 liver and 18 pancreas cases.</p>
- <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest; it beat the simple map in 1 of 18 liver cases, and occlusion did in 1 of 18 pancreas cases. Layers left out of the comparison do better: Grad-CAM at the last decoder stage beats the simple map on all 18 liver cases, though it follows the model's own output closely, and LayerCAM at decoder stage 0 roughly equals it on pancreas. Deletion also favours the simple map, but on insertion Integrated Gradients and Expected Gradients beat it in most cases.</p></details>
+ <details><summary>Details and limits</summary><p>ROAD tests whether the model relies on the highlighted voxels. LayerCAM came closest: it equals the simple map on pancreas (0.930 against 0.931) and beats it in 2 of 18 liver cases. Grad-CAM, HiResCAM and LayerCAM all read decoder stage 0, <a href="docs.html#layer">the layer that scored best</a> without copying the model's own output. Deletion also favours the simple map, but on insertion Integrated Gradients and Expected Gradients beat it in most cases.</p></details>
 </section>
   <div class="seg" role="radiogroup" aria-label="Organ" id="gOrgans"></div>
   <p class="note">Share of squared attribution that falls inside the predicted organ, one value per example case (bar = min to max over cases, tick = mean). It shows where a map is strong. It does not show whether the model relies on that area. <strong>How to read:</strong> one line per method; the dark tick is the average case, the light bar runs from the lowest to the highest. The distance reference is strongest inside the organ by design, so a method that does not beat it has only shown where the organ is.</p>
   <div id="gbars"></div><div id="faith"></div></section>
 </main><aside class="side" id="side2" aria-label="Method and parameters" hidden></aside></div>
 <footer class="note">Example CT images: TotalSegmentator dataset v2.0.1 (Wasserthal et al., Radiology: AI 2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, subsampled and overlaid with model outputs. Uploads stay on your computer. Not for clinical use.</footer>
-<script src="data.js?v=e639bebd"></script>
-<script src="verdict.js?v=0a39539f"></script>
+<script src="data.js?v=cd05333e"></script>
+<script src="verdict.js?v=26e1d24a"></script>
 <script src="bar.js?v=5371c61b"></script>
 <script>
 const X=window.XAI,$=id=>document.getElementById(id),M=Object.fromEntries(X.methods.map(m=>[m.id,m]));
@@ -68,13 +67,10 @@ async function loadOrgan(r){const res=await fetch(`/api/organ?upload=${r.upload}
 function load(r){if(r.upload)return loading[r.id]??=loadOrgan(r).finally(()=>delete loading[r.id]);
  return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js?v=${r.v}`;
  s.onload=()=>{r.d=volumes(window.XAI_CASES[r.id]);ok()};s.onerror=()=>{delete loading[r.id];s.remove();fail()};document.head.append(s)})}
-const S={source:'stored',case:X.runs[0].case,organ:'liver',method:'layercam',choice:{},live:{},up:null,liveIds:null,slice:{}};
-for(const m of X.methods)if(m.param)S.choice[m.id]=m.param.options[m.param.default].key;
+const S={source:'stored',case:X.runs[0].case,organ:'liver',method:'layercam',live:{},up:null,liveIds:null,slice:{}};
 const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};
 const seg=(box,name,items,val,on)=>{box.innerHTML=items.map(([v,t,dis])=>`<label><input type="radio" name="${name}" value="${v}"${v===val?' checked':''}${dis?' disabled':''}><span>${t}</span></label>`).join('');
  box.querySelectorAll('input').forEach(i=>i.onchange=()=>on(i.value));};
-const mapId=(m,key)=>m.param?`${m.id}/${key??S.choice[m.id]}`:m.id;
-const label=(m,key)=>m.label+(m.param?` (${m.param.options.find(o=>o.key===(key??S.choice[m.id])).label})`:'');
 const cases=[...new Set(X.runs.map(r=>r.case))];
 const storedRun=()=>X.runs.find(r=>r.case===S.case&&r.organ===S.organ);
 const run=()=>S.source==='upload'?(S.up&&S.up.runs[S.organ]):storedRun();
@@ -86,12 +82,11 @@ function drawOrgans(){const l=organList();if(!l.includes(S.organ))S.organ=l.incl
  else seg(box,'organ',l.length?l.map(o=>[o,organName(o)]):[['','No organ yet',true]],S.organ,o=>{S.organ=o;pick()});}
 function panel(){
  const m=M[S.method],L=m.live,on=!!(L&&S.liveIds&&S.liveIds.includes(m.id));
- $('mnote').textContent=m.note||'';$('choiceWrap').hidden=!m.param;
- if(m.param){$('choiceWrap').firstChild.textContent=m.param.label;fill($('choice'),m.param.options.map(o=>[o.key,o.label]));$('choice').value=S.choice[m.id];}
+ $('mnote').textContent=m.note||'';
  $('livePanel').hidden=!on;$('liveOff').hidden=!!S.liveIds;$('liveWrap').hidden=!(on&&L.param);
  if(on&&L.param){$('liveLbl').textContent=L.param.label;fill($('liveVal'),L.param.options.map(v=>[v,v]));$('liveVal').value=L.param.default;}
  $('liveMsg').textContent='';}
-const liveKey=()=>{const m=M[S.method],r=run();return r?[r.id,m.id,m.param?S.choice[m.id]:'',m.live&&m.live.param?$('liveVal').value:''].join('|'):''};
+const liveKey=()=>{const m=M[S.method],r=run();return r?[r.id,m.id,m.live&&m.live.param?$('liveVal').value:''].join('|'):''};
 function draw(cv,r,z,map,alpha,thr,aria){
  const [Z,H,W]=r.shape;cv.width=W;cv.height=H;cv.setAttribute('aria-label',aria);
  const g=cv.getContext('2d'),im=g.createImageData(W,H),o=z*H*W;
@@ -103,12 +98,12 @@ function draw(cv,r,z,map,alpha,thr,aria){
  g.putImageData(im,0,0);}
 function render(){
  const r=run();if(!r||!r.d){return}
- const z=Math.min(+$('slice').value,r.shape[0]-1),a=$('alpha').value/100,thr=+$('thr').value,m=M[S.method],id=mapId(m),ref=$('ref').value;
+ const z=Math.min(+$('slice').value,r.shape[0]-1),a=$('alpha').value/100,thr=+$('thr').value,m=M[S.method],id=m.id,ref=$('ref').value;
  $('thrOut').value=thr;$('alphaOut').value=$('alpha').value;$('sliceOut').value=`${z+1} of ${r.shape[0]}`;
  const lv=S.live[liveKey()],map=(lv&&lv.map)||r.d.maps[id],nm=`${organName(r.organ)}, slice ${z+1} of ${r.shape[0]}`;
  draw($('c0'),r,z,null,0,0,`CT slice, ${nm}, predicted organ outlined`);
- draw($('c1'),r,z,map,a,thr,`${label(m)} heat map over the CT, ${nm}`);
- $('cap1').textContent=map?label(m)+(lv?' (live recompute)':''):label(m)+(M[S.method].live?': press "Recompute live" to compute it':': not available for this run');
+ draw($('c1'),r,z,map,a,thr,`${m.label} heat map over the CT, ${nm}`);
+ $('cap1').textContent=map?m.label+(lv?' (live recompute)':''):m.label+(M[S.method].live?': press "Recompute live" to compute it':': not available for this run');
  if(map&&!map.some(v=>v))$('cap1').textContent+=': empty, this method marks nothing around this organ';
  $('c2').parentElement.hidden=!ref||!r.d.maps[ref];$('cap2').textContent=ref?M[ref].label:'';
  if(ref&&r.d.maps[ref])draw($('c2'),r,z,r.d.maps[ref],a,thr,`${M[ref].label} over the CT, ${nm}`);
@@ -122,10 +117,10 @@ function render(){
  // rewritten only when it changes, so a screen reader is not interrupted on every slice
  if($('facts').dataset.html!==facts){$('facts').dataset.html=facts;$('facts').innerHTML=facts}}
 // only the audited organs have scores
-function trust(r,m,live){const s=V.scored({upload:r.upload,live,layer:m.param&&S.choice[m.id]})&&(X.global.organs[r.organ]||{}).stats;
+function trust(r,m,live){const s=V.scored({upload:r.upload,live})&&(X.global.organs[r.organ]||{}).stats;
  const tests=X.global.metrics.filter(t=>V.FAITH.includes(t[0])).map(([k,l,better])=>{const rows=s?s.metrics[k]:{},a=rows[m.id],b=rows.distance;
   return{label:l,here:a&&b?V.one(a.values[r.case],b.values[r.case],better):null,all:a?V.judge(a.vs_baseline,better):null}});
- const html=V.banner(tests,m.label,tests.some(t=>t.here)?'Reference: distance to the organ.':live?'This map was just recomputed, and the stored scores belong to the stored map.':'Scores exist for liver and pancreas in the example cases, at decoder stage 1.');
+ const html=V.banner(tests,m.label,tests.some(t=>t.here)?'Reference: distance to the organ.':live?'This map was just recomputed, and the stored scores belong to the stored map.':'Scores exist for liver and pancreas in the example cases.');
  V.show($('trust'),html)}
 function pick(){drawOrgans();const r=run();if(!r){return}
  if(!r.d){delete $('facts').dataset.html;$('facts').textContent='Loading the case...';V.show($('trust'),'');load(r).then(()=>run()===r&&pick(),e=>{if(run()===r)$('facts').textContent='Could not load this case'+(e&&e.message?': '+e.message:'.')});return}
@@ -134,7 +129,7 @@ function setSource(s){S.source=s;$('storedBox').hidden=s!=='stored';$('uploadBox
 // ---- live recompute
 function query(r){const m=M[S.method],q=new URLSearchParams({method:m.id});
  if(r.upload){q.set('upload',r.upload);q.set('organ',r.organ)}else q.set('run',r.id);
- if(m.param)q.set('layer',S.choice[m.id].split('|')[1]);if(m.live.param)q.set('value',$('liveVal').value);return q}
+ if(m.live.param)q.set('value',$('liveVal').value);return q}
 $('liveBtn').onclick=async()=>{const r=run(),key=liveKey();$('liveBtn').disabled=true;$('liveMsg').className='msg';
  $('liveMsg').textContent='Computing (the first request loads the model)...';
  try{const res=await fetch('/api/explain?'+query(r)),j=await res.json();if(!res.ok)throw new Error(j.error);
@@ -167,7 +162,7 @@ function title(){const r=run(),g=!$('global').hidden;if(!g&&!r)return;
  document.title=(g?[organName(S.gOrgan||'liver'),'all cases']:[organName(r.organ),M[S.method].label,r.case||'upload']).join(' · ')+' | Veriscope'}
 function globalTab(){const org=S.gOrgan||'liver',rs=X.runs.filter(r=>r.organ===org),rows=[];globalDetail(org);title();
  seg($('gOrgans'),'gorgan',[...new Set(X.runs.map(r=>r.organ))].map(o=>[o,organName(o)]),org,o=>{S.gOrgan=o;globalTab()});
- for(const m of X.methods)for(const o of(m.param?m.param.options:[{key:null}]))rows.push([label(m,o.key),mapId(m,o.key)]);
+ for(const m of X.methods)rows.push([m.label,m.id]);
  $('gbars').innerHTML=rows.map(([l,k])=>{const v=rs.map(r=>r.inside_mass[k]).filter(x=>x!=null);if(!v.length)return'';
   const mn=Math.min(...v),mx=Math.max(...v),me=v.reduce((a,b)=>a+b,0)/v.length;
   return `<div class="row"><span>${l}</span><div class="track" role="img" aria-label="${l}: mean ${(me*100).toFixed(0)} percent, range ${(mn*100).toFixed(0)} to ${(mx*100).toFixed(0)}"><div class="rng" style="left:${mn*100}%;width:${(mx-mn)*100}%"></div><div class="mean" style="left:calc(${me*100}% - 2px)"></div></div><span>${(me*100).toFixed(0)}% (n=${v.length})</span></div>`}).join('');}
@@ -211,7 +206,6 @@ fill($('case'),cases.map(c=>[c,c]));fill($('ref'),[['','(none)'],...X.methods.fi
 $('case').onchange=()=>{S.case=$('case').value;pick()};
 document.querySelectorAll('input[name=source]').forEach(i=>i.onchange=()=>setSource(i.value));
 ['ref','slice','alpha','thr','liveVal'].forEach(i=>$(i).oninput=()=>{if(i==='slice'){const r=run();if(r)S.slice[r.id]=+$('slice').value}render()});
-$('choice').onchange=()=>{S.choice[S.method]=$('choice').value;render()};
 document.querySelectorAll('canvas').forEach(c=>c.addEventListener('wheel',e=>{e.preventDefault();const s=$('slice');s.value=Math.max(0,Math.min(+s.max,+s.value+(e.deltaY>0?1:-1)));s.oninput()},{passive:false}));
 // narrow screens: images come right after the data card, in the DOM too, so focus order matches what is seen
 const narrow=matchMedia('(max-width:900px)'),lower=['h-par'].map(i=>$(i).parentElement);

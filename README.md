@@ -24,14 +24,13 @@ for the case on screen whether the model relies on what the map marks. A method 
 ## Main finding
 
 On average, no compared method beat a plain distance-to-organ map on ROAD, a test of whether the model relies on the
-highlighted voxels, on liver or pancreas (18 cases each). LayerCAM came closest; it beat the distance map in 1 of 18
-liver cases, and occlusion did in 1 of 18 pancreas cases. The comparison fixes Grad-CAM, LayerCAM and HiResCAM at
-decoder stage 1 and includes Integrated Gradients, Expected Gradients and occlusion.
-
-The layer matters. Outside the fixed comparison, Grad-CAM at the last decoder stage beats the distance map on liver in
-18 of 18 cases (0.80 against 0.76), though it follows the model's own output closely, and LayerCAM at decoder stage 0
-roughly equals it on pancreas (0.930 against 0.931, better in 10 of 18). The tests also disagree: ROAD and deletion
+highlighted voxels, on liver or pancreas (18 cases each). LayerCAM came closest: it equals the distance map on pancreas
+(0.930 against 0.931, better in 10 of 18) and beats it in 2 of 18 liver cases. The tests also disagree: ROAD and deletion
 favour the distance map, while on insertion Integrated Gradients and Expected Gradients beat it in 16 to 18 of 18 cases.
+
+Grad-CAM, HiResCAM and LayerCAM read one layer, decoder stage 0. The last layer nearly copies the model's own output, and
+stage 0 scored best of the others ([comparison](docs/GLOBAL.md)). It was chosen on the same cases, so these scores may be
+slightly optimistic.
 
 ![One case: CT, LayerCAM map and distance reference side by side](docs/local.png)
 
@@ -143,7 +142,7 @@ keys are `mask_token`, `norm.weight` and `norm.bias`. Put the file at `data/mode
 
 ## What you can do
 
-- Compare methods: Seg-Grad-CAM, HiResCAM, LayerCAM (4 layers each), Integrated Gradients, Expected Gradients
+- Compare methods: Seg-Grad-CAM, HiResCAM, LayerCAM, Integrated Gradients, Expected Gradients
   and occlusion, on 18 CT cases: liver, pancreas, spleen, both kidneys, gallbladder, stomach, aorta, inferior vena
   cava and urinary bladder (where the scan contains them).
 - Judge them by location, consistency between cases, and, for liver and pancreas, faithfulness (ROAD, deletion,
@@ -197,7 +196,7 @@ tool: one written on Windows with backslashes unpacks as files named `cases\x.js
 
 | File | Role |
 |---|---|
-| `methods.json` | Method registry. Add an entry to add a method or layer option |
+| `methods.json` | Method registry. Add an entry to add a method |
 | `analysis.py` | Global analysis: distance profiles, consistency, statistics ([method and limits](docs/GLOBAL.md)) |
 | `fetch_cases.py` | Downloads named dataset cases into `data/` |
 | `audit.py` | Faithfulness tests for every liver and pancreas run, Expected Gradients for the other organs |

@@ -3,8 +3,8 @@
 (function(root){
 // the tests that ask "does the model rely on it"; landing in a radiologist's box is not one of them
 const FAITH=['road_gap','road','deletion','insertion'];
-// stored scores describe the stored map only, at the layer fixed in analysis.py
-const scored=m=>!m.upload&&!m.live&&(!m.layer||m.layer.endsWith('decoder.stages.1'));
+// stored scores describe the stored map only
+const scored=m=>!m.upload&&!m.live;
 // rewrite only on change, so a screen reader is not interrupted; no html hides the box
 const show=(el,html)=>{el.hidden=!html;if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}};
 const sign=better=>better==='higher'?1:-1;
