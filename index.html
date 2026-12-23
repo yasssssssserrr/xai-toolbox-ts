@@ -65,7 +65,7 @@ const loading={};
 async function loadOrgan(r){const res=await fetch(`/api/organ?upload=${r.upload}&organ=${r.organ}`),v=await res.json();if(!res.ok)throw new Error(v.error);
  Object.assign(r,{shape:v.shape,mask_voxels:v.voxels,width_mm:v.width_mm,kept:v.kept,d:volumes(v)})}
 function load(r){if(r.upload)return loading[r.id]??=loadOrgan(r).finally(()=>delete loading[r.id]);
- return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.js?v=${r.v}`;
+ return loading[r.id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`cases/${r.id}.${r.v}.js`;
  s.onload=()=>{r.d=volumes(window.XAI_CASES[r.id]);ok()};s.onerror=()=>{delete loading[r.id];s.remove();fail()};document.head.append(s)})}
 const S={source:'stored',case:X.runs[0].case,organ:'liver',method:'layercam',live:{},up:null,liveIds:null,slice:{}};
 const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};

@@ -126,10 +126,12 @@ def main() -> None:
     sizes = []
     for r in runs:
         volumes = {k: r.pop(k) for k in ("ct", "mask", "maps")}
-        f = HERE / "cases" / f"{r['id']}.js"
         text = f"(window.XAI_CASES=window.XAI_CASES||{{}})[{json.dumps(r['id'])}]={json.dumps(volumes)};"
+        r["v"] = hashlib.sha256(text.encode()).hexdigest()[:8]
+        for old in (HERE / "cases").glob(f"{r['id']}.*js"):
+            old.unlink()
+        f = HERE / "cases" / f"{r['id']}.{r['v']}.js"  # version in the name: the CDN ignores ?v= and would send an old copy
         f.write_text(text, encoding="utf-8")
-        r["v"] = hashlib.sha256(text.encode()).hexdigest()[:8]  # the page asks for this version of the case file
         sizes.append(f.stat().st_size)
     data = {"methods": methods, "global": global_analysis(found, methods), "runs": runs}
     (HERE / "data.js").write_text("window.XAI=" + json.dumps(data) + ";", encoding="utf-8")

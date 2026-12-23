@@ -293,3 +293,26 @@ def test_cam_maps_and_scores_use_the_same_layer():
     methods = json.loads((Path(__file__).parent / "methods.json").read_text(encoding="utf-8"))
     keys = {m["id"]: m["key"].replace("|", "/") for m in methods if m.get("live", {}).get("kind") == "cam"}
     assert keys and keys == {mid: key for mid, _, key in analysis.METHODS if mid in keys}
+
+
+def test_live_check_reports_files_the_site_serves_in_an_old_version(tmp_path):
+    import deploy
+
+    class Site(BaseHTTPRequestHandler):
+        def do_HEAD(self):  # like the CDN: right without brotli, an old copy with it
+            old = self.path == "/cases/a.js" and self.headers["Accept-Encoding"] == "br"
+            self.send_response(200)
+            self.send_header("ETag", f'W/"{hashlib.md5(b"old" if old else b"new").hexdigest()}"')
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    archive = tmp_path / "site.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("cases/a.js", "new")
+        z.writestr("index.html", "new")
+    with HTTPServer(("127.0.0.1", 0), Site) as site:
+        threading.Thread(target=site.serve_forever, daemon=True).start()
+        assert deploy.stale(archive, f"http://127.0.0.1:{site.server_port}") == ["cases/a.js"]
+        site.shutdown()
