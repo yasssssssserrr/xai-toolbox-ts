@@ -101,9 +101,10 @@ svg text{fill:var(--muted)}
 .doc dl{display:grid;grid-template-columns:220px minmax(0,1fr);margin:0}.doc dt,.doc dd{margin:0;padding:12px 0;border-top:1px solid var(--border)}.doc dt{font-weight:600;padding-right:24px}
 .doc li{max-width:75ch;margin:6px 0}
 
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}#local .card{margin-top:16px}}
 @media(max-width:600px){header,.chooser,.layout,.board,.doc{padding-left:16px;padding-right:16px}footer{padding:0 16px 24px}
- .chooser label.f{flex:1 1 100%}.chooser select,.chooser button{width:100%}.chooser .note{padding:0}.board .card{padding:16px}
+ .chooser{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chooser label.f{min-width:0}.chooser select,.chooser button{width:100%;padding-left:10px}.chooser button{padding-right:10px}.chooser .note{display:none}
+ #local{display:flex;flex-direction:column}#local>.views,#local>.controls,#local>.legend{order:-1}#local>.trust{margin-top:16px}.board .card{padding:16px}
  .row{grid-template-columns:1fr auto}.row>span:first-child{grid-column:1/-1}
  .doc dl{display:block}.doc dd{border:0;padding-top:0}.doc dt{padding-bottom:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

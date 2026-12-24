@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: chest X-ray classification</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=780842d2"></head><body>
+<link rel="stylesheet" href="style.css?v=a4b436ef"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
 <header><h1><a href="index.html"><img src="logo.png" alt="" width="34" height="34">Veriscope</a></h1><nav aria-label="Pages"><a href="index.html" aria-current="page">Viewer</a> <a href="scorecard.html">Scorecard</a> <a href="docs.html">Documentation</a></nav>
 </header>
@@ -44,4 +44,4 @@
 <script>window.PAGE={dir:'xray',scripts:'fetch_xrays.py, then classify.py',score:'Model score for',
  scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'detected':'missed'}, threshold 0.50)`,
  note:(g,shown)=>`${g.targets} boxed targets from ${g.patients} patients; the model detects ${g.detected}. Weight randomisation is measured on the ${shown} images shown per finding; a LIME map that turns blank on the scrambled model counts as 0.`};</script>
-<script src="viewer.js?v=b80abd41"></script></body></html>
+<script src="viewer.js?v=d2c550ef"></script></body></html>

@@ -99,7 +99,7 @@ def test_deploy_zip_has_forward_slash_paths_and_stops_on_a_missing_folder(tmp_pa
     import make_deploy_zip as m
 
     for name in m.FILES:
-        (tmp_path / name).write_text("x")
+        (tmp_path / name).write_text(f'<link href="style.css?v=12ab">dir:\'{m.VIEWERS.get(name)}\'')
     for folder in m.FOLDERS[:-1]:
         (tmp_path / folder).mkdir()
         (tmp_path / folder / "a.js").write_text("x")
@@ -108,8 +108,16 @@ def test_deploy_zip_has_forward_slash_paths_and_stops_on_a_missing_folder(tmp_pa
     (tmp_path / m.FOLDERS[-1]).mkdir()
     (tmp_path / m.FOLDERS[-1] / "a.js").write_text("x")
     assert m.build_zip(tmp_path / "out.zip", tmp_path) == len(m.FILES) + len(m.FOLDERS)
-    names = zipfile.ZipFile(tmp_path / "out.zip").namelist()
+    z = zipfile.ZipFile(tmp_path / "out.zip")
+    names = z.namelist()
     assert "cases/a.js" in names and not any("\\" in n for n in names)
+    # the version is in the names, and the pages ask for exactly those names
+    page = z.read("xray.html").decode()
+    folder = re.search(r"dir:'(xray-\w{8})'", page).group(1)
+    assert 'href="style.12ab.css"' in page and {"style.12ab.css", f"{folder}/a.js"} <= set(names)
+    (tmp_path / "xray" / "a.js").write_text("y")
+    m.build_zip(tmp_path / "out.zip", tmp_path)
+    assert f"{folder}/a.js" not in zipfile.ZipFile(tmp_path / "out.zip").namelist()
 
 
 def test_choice_bar_lists_the_methods_each_page_shows():

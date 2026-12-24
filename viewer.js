@@ -71,4 +71,8 @@ S.method=chooser({current:S.method,show:m=>{S.method=m;tab(false);render()}});
 function tab(g){$('local').hidden=g;$('global').hidden=!g;for(const [b,on] of [['t-local',!g],['t-global',g]]){$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1}title();history.replaceState(null,'',location.pathname+(g?'#global':''))}
 $('t-local').onclick=()=>tab(false);$('t-global').onclick=()=>tab(true);
 document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const g=$('t-local').getAttribute('aria-selected')==='true';tab(g);$(g?'t-global':'t-local').focus()}};
+// narrow screens: the display card comes after the images, in the DOM too, so focus order matches what is seen
+const narrow=matchMedia('(max-width:900px)'),display=$('alpha').closest('.card'),side=display.parentElement;
+const place=()=>narrow.matches?document.querySelector('.legend').after(display):side.append(display);
+narrow.addEventListener('change',place);place();
 images();if(location.hash==='#global')tab(true);
