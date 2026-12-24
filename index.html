@@ -110,11 +110,9 @@ function render(){
  $('c2').parentElement.hidden=!ref||!r.d.maps[ref];$('cap2').textContent=ref?M[ref].label:'';
  if(ref&&r.d.maps[ref])draw($('c2'),r,z,r.d.maps[ref],a,thr,`${M[ref].label} over the CT, ${nm}`);
  const pc=v=>v==null?'n/a':(v*100).toFixed(1)+'%',inside=lv?lv.inside:r.inside_mass&&r.inside_mass[id];
- const t=r.timing_s&&typeof r.timing_s==='object'?(r.timing_s.total??Object.values(r.timing_s).reduce((s,v)=>s+(+v||0),0)).toFixed(1)+' s (whole run)':'n/a';
  const facts=`<div><dt>Organ</dt><dd>${organName(r.organ)}, ${r.mask_voxels} predicted voxels${r.width_mm<=15?` <small class="warn">Thin: at most ${r.width_mm} mm across at 3 mm voxels, so read the maps with care.</small>`:''}${r.kept<.9?` <small class="warn">Partly shown: the maps explain one block of the scan (about 34 x 34 x 38 cm), and the mask there covers ${(r.kept*100).toFixed(0)}% of this organ as found in the whole scan.</small>`:''}</dd></div>
  <div><dt>Dice vs reference segmentation</dt><dd>${r.dice==null?'n/a (no reference mask)':r.dice.toFixed(3)}</dd></div>
- <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>
- <div><dt>Compute</dt><dd>${lv?`live: ${lv.text}`:(r.device||'n/a')+', '+t}</dd></div>`;
+ <div><dt>Attribution inside organ</dt><dd>${pc(inside)}${ref&&r.inside_mass&&r.inside_mass[ref]!=null?` <small>vs ${pc(r.inside_mass[ref])} for ${M[ref].label}</small>`:''}</dd></div>`;
  trust(r,m,!!(lv&&lv.map));title();
  // rewritten only when it changes, so a screen reader is not interrupted on every slice
  if($('facts').dataset.html!==facts){$('facts').dataset.html=facts;$('facts').innerHTML=facts}}
@@ -135,14 +133,14 @@ function query(r){const m=M[S.method],q=new URLSearchParams({method:m.id});
 $('liveBtn').onclick=async()=>{const r=run(),key=liveKey();$('liveBtn').disabled=true;$('liveMsg').className='msg';
  $('liveMsg').textContent='Computing (the first request loads the model)...';
  try{const res=await fetch('/api/explain?'+query(r)),j=await res.json();if(!res.ok)throw new Error(j.error);
-  S.live[key]={map:dec(j.map),inside:j.inside_mass,text:`${j.seconds} s on ${j.device}`};
+  S.live[key]={map:dec(j.map),inside:j.inside_mass};
   $('liveMsg').className='msg ok';$('liveMsg').textContent=`Done in ${j.seconds} s on ${j.device}`+(j.stored_corr==null?'':`; correlation with the stored map ${j.stored_corr.toFixed(3)}`);render();}
  catch(e){$('liveMsg').className='msg err';$('liveMsg').textContent='Failed: '+e.message}finally{$('liveBtn').disabled=false}};
 // ---- upload
 const upMsg=(t,c='')=>{$('upMsg').textContent=t;$('upMsg').className='msg '+c};
 const dropUpload=async id=>(await fetch('/api/upload/delete?id='+id,{method:'POST',headers:{'X-XAI-Local':'1'}})).json();
 function adoptUpload(id,job){const runs={};if(S.up&&S.up.id!==id)dropUpload(S.up.id).catch(()=>{});
- for(const o of Object.keys(job.organs))runs[o]={id:`u:${id}/${o}`,upload:id,case:'uploaded CT',organ:o,dice:null,device:null,timing_s:null,inside_mass:{}};
+ for(const o of Object.keys(job.organs))runs[o]={id:`u:${id}/${o}`,upload:id,case:'uploaded CT',organ:o,dice:null,inside_mass:{}};
  S.up={id,runs};$('upDelete').hidden=false;const n=Object.keys(runs).length;
  upMsg(n?`Found ${n} organ${n>1?'s':''}: ${n>1?'choose one under Organ':organName(Object.keys(runs)[0])}.`:'No supported organ was found in this scan.',n?'ok':'err');
  history.replaceState(null,'','?upload='+id);S.organ='liver';pick();}
