@@ -19,7 +19,11 @@ function banner(tests,method,note){
  const won=here.filter(t=>t.here==='better').length,clear=tests.filter(t=>t.all==='better').length;
  return `<h2>Does the model rely on what this map marks?</h2><p><strong>Here ${method} beats the location-only reference on ${won} of ${here.length} tests; across all cases it is clearly better on ${clear} of ${tests.length}.</strong> The tests hide or restore what the map marks and watch the model. ${note}</p>
  <ul class="tests">${tests.map(t=>`<li><b>${t.label}</b> here ${badge(t.here)} all cases ${badge(t.all)}</li>`).join('')}</ul>`}
-const api={FAITH,scored,show,judge,one,badge,banner};
+// a map for display: its strongest point becomes 255
+const stretch=map=>{const top=map.reduce((a,b)=>Math.max(a,b),0);return top?map.map(v=>Math.round(v*255/top)):map};
+// the slice that shows most of the organ
+const fullest=(mask,[Z,H,W])=>{const n=Array(Z).fill(0);mask.forEach((v,i)=>{if(v)n[Math.floor(i/(H*W))]++});return n.indexOf(Math.max(...n))};
+const api={FAITH,scored,show,judge,one,badge,banner,stretch,fullest};
 if(typeof module!=='undefined'){module.exports=api;return}
 root.V=api;
 // larger images on demand

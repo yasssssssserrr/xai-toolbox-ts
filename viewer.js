@@ -7,7 +7,7 @@ const loading={},S={method:X.methods[0][0]};
 const names=Object.fromEntries(X.methods.map(m=>[m[0],m[1]])),ref='prior';
 const load=id=>loading[id]??=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=`${P.dir}/${id}.js?m=${X.methods.length}`; // a new method changes these files: skip the cached one
 
- s.onload=()=>{const v=window.XRAY_CASES[id];ok({ct:dec(v.ct),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,dec(m)]))})};
+ s.onload=()=>{const v=window.XRAY_CASES[id];ok({ct:dec(v.ct),maps:Object.fromEntries(Object.entries(v.maps).map(([k,m])=>[k,V.stretch(dec(m))]))})};
  s.onerror=()=>{delete loading[id];s.remove();fail()};document.head.append(s)});
 const fill=(sel,items)=>{sel.innerHTML=items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')};
 const rec=()=>X.images[$('find').value][+$('img').value];
@@ -49,7 +49,7 @@ function labelSummary(key,found){const seen=new Map();
  for(const f of key==='all'?X.findings:[key])for(const r of X.images[f])if(r.labels&&(!found||r.detected))seen.set(r.image,r.labels);
  const all=[...seen.values()];if(!all.length)return'';
  const mean=(i,k)=>all.reduce((s,l)=>s+l[i][k],0)/all.length;
- return `<h3>Average over every label</h3><p class="note">${all.length} images: only those shown on the Local tab, not all boxed findings. Relevance is measured against 16 other X-rays, so it shows a pattern, not a probability. <a href="docs.html#labels">More</a></p><div class="scroll">${labelTable(all[0].map((l,i)=>({label:l.label,score:mean(i,'score'),relevance:mean(i,'relevance')})),key,'Mean model score')}</div>`}
+ return `<h3>Average over every label</h3><p class="note">${all.length} images: only those shown on the Local tab, not all boxed findings. Relevance is measured against 16 other X-rays, so it shows a pattern, not a probability. <a href="docs.html#labels">How to read this chart</a></p><div class="scroll">${labelTable(all[0].map((l,i)=>({label:l.label,score:mean(i,'score'),relevance:mean(i,'relevance')})),key,'Mean model score')}</div>`}
 const num=v=>v==null?'n/a':v.toFixed(2);
 const ci=s=>s.lo==null?num(s.mean):`${num(s.mean)} <small>[${num(s.lo)}, ${num(s.hi)}]</small>`;
 // the browser tab names what is on screen

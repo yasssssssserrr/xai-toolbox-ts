@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veriscope: ultrasound classification</title>
+<meta name="description" content="Heat maps for a breast ultrasound classifier, each tested against a map that knows only the location. Research demo, not for medical use.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="stylesheet" href="style.css?v=a4b436ef"></head><body>
 <a class="skip" href="#main">Skip to the viewer</a>
@@ -36,10 +37,10 @@
 </main></div>
 <footer class="note">Images: <a href="https://zenodo.org/records/8231412">BUS-BRA</a> (Gómez-Flores, Gregorio-Calas and Pereira, <em>Medical Physics</em> 51, 3110-3123, 2024, <a href="https://doi.org/10.1002/mp.16812">doi 10.1002/mp.16812</a>; CC BY 4.0), resized to 224 px and overlaid with model outputs. Model: <a href="https://github.com/openmedlab/USFM">USFM</a> ViT-B (Jiao et al., <em>Medical Image Analysis</em> 96, 2024), frozen, with one linear layer trained here. USFM's weights are CC BY-NC 4.0: non-commercial use only. Its pretraining images are not listed, so overlap with BUS-BRA cannot be ruled out. <strong>Research demo. Not for medical use.</strong></footer>
 <script src="ultrasound_data.js?v=d42b604b"></script>
-<script src="verdict.js?v=26e1d24a"></script>
+<script src="verdict.js?v=4361d7cd"></script>
 <script src="bar.js?v=5371c61b"></script>
 <script>window.PAGE={dir:'ultrasound',scripts:'ultrasound.py, then ultrasound.py --explain',score:'Malignant score, true class',words:['classified correctly','classified wrongly'],noun:'ultrasound',region:'tumour outline',
   reference:'Reference: where tumours usually are in the training patients.',allDetected:false,foundLabel:'Only images the model classifies correctly',
   scoreText:r=>`${r.score.toFixed(2)} (${r.detected?'right':'wrong'} side of the threshold, 0.50)`,
   note:(g,shown)=>`${g.targets} test images from ${g.patients} patients; the classifier is right on ${g.detected}. The maps explain the malignant score. Scores use the tumour outline, not the box. Weight randomisation is measured on the ${shown} images shown per class.`};</script>
-<script src="viewer.js?v=d2c550ef"></script></body></html>
+<script src="viewer.js?v=7f9bf822"></script></body></html>
